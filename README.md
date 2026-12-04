@@ -3,14 +3,41 @@
 교수 아카이브에 저장된 네이버 금융 종목 페이지 원본(HTML 2,403,074개, 날짜 폴더 591개)을 직접 읽어 만든 일별 종목 자료로,
 코스피·코스닥 시장이 2년 반 동안 어떻게 바뀌었는지 공통 질문 4개에 답한다. 업종은 WICS 10개 대분류로 묶었다.
 
-> **▶ [발표 슬라이드 바로 보기](https://sykang0225.github.io/finstat-final-project/slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_1%EC%B0%A8.html)** · [깃헙 페이지](https://sykang0225.github.io/finstat-final-project/)
+> **▶ [2차 발표 슬라이드 (은행 업종, 재무제표 질문 5개)](https://sykang0225.github.io/finstat-final-project/slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_2%EC%B0%A8.html)**
+>
+> **▶ [1차 발표 슬라이드](https://sykang0225.github.io/finstat-final-project/slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_1%EC%B0%A8.html)** · [깃헙 페이지](https://sykang0225.github.io/finstat-final-project/)
 >
 > 저장소에서 `slides/기말발표_1차.html`을 누르면 코드만 보이므로 위 링크로 연다. → 키로 넘김, N 키로 발표 대본.
 
 - 발표 자료 원본: [`slides/기말발표_1차.html`](slides/기말발표_1차.html)
 - 분석 결과 원본: [`data/final/analysis.json`](data/final/analysis.json)
 
-## 주요 결과
+## 2차 발표: 은행 업종 재무제표 질문 5개
+
+은행 업종 11개 종목(KB·신한·하나·우리·기업·BNK·iM·JB·카카오뱅크·케이뱅크·제주)을 2024-04-15 ~ 2026-12-03 기간으로 본다.
+9월 2일까지는 교수 아카이브, 그 뒤는 내 수집기(비공개 저장소 bank-stock-daily-mail, Npay 증권 51회 실행)의 자료를 이었다.
+9월 1~2일 두 자료의 종가 22/22건이 같음을 확인했다.
+
+| 질문 | 결과 |
+|---|---|
+| 1. 이익률과 수익률 | 영업이익률과 수익률 순위상관 0.19 (순열검정 p=0.608). ROE로 바꾸면 0.65 (p=0.051) |
+| 2. 실적 발표 반응 | 실적 표가 바뀐 날은 분기 말 후 중앙값 67일 (증권사 리뷰보다 약 6주 늦음). 통상 발표 시기(분기 말+25일) 기준 0~1일 초과수익률: 넘김 +1.69%p, 못 미침 -1.4%p, 못 미침은 이후 9일 -4.66%p 더 하락. 표가 바뀐 날 기준으로는 반응 없음 |
+| 3. 추정치 오차 | 절댓값 중앙값 BNK 15.1%, 우리 14.2% 최대. 62건 중 33건 실제가 추정보다 좋음 (이항 p=0.7035) |
+| 4. 부채비율과 흔들림 | 부채비율과 변동성 순위상관 -0.72 (p=0.024). 은행 부채는 대부분 예금이라 높은 쪽이 큰 은행. 급락일 코스피 평균 -4.87% |
+| 5. 저PBR | 시작 때 9/10곳(시총 89.3%) PBR 1 미만, 9/2까지 KB만 1 돌파, 12/3에는 0곳. 저PBR 은행 수익률 중앙값 +143.5% vs 시장 저PBR 종목 -4.0% |
+
+재현 (저장소 루트에서, 표준 라이브러리만 사용):
+
+```
+python code/bank/bank_analysis.py --out data/bank/bank_analysis.json
+python code/bank/build_slides.py --analysis data/bank/bank_analysis.json --template code/bank/slides_template.html --out slides/기말발표_2차.html
+```
+
+`data/bank/archive/bank_financials_daily.csv.gz`는 서버 가공 자료(financials.sqlite, 1.1GB)에서 은행 종목만 꺼낸 것이다
+(`python code/bank/extract_bank_financials.py --sqlite financials.sqlite --out data/bank/archive/bank_financials_daily.csv.gz`).
+`data/bank/npay/`는 수집 저장소의 실행별 CSV에서 필요한 열만 모은 것이다 (종가는 거래일마다 가장 늦게 본 값, 실적 표는 값이 처음 보인 실행일).
+
+## 1차 발표 주요 결과
 
 | 질문 | 결과 |
 |---|---|

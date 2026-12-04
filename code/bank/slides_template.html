@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>은행 실적 표를 날마다 비교하면 · 금융통계 기말 2차 발표</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 디자인 토큰: getdesign.kr 토스(toss) DESIGN.md 의 colors·typography·spacing·rounded·elevation 을 그대로 옮김 */
+:root{
+  --blue-500:oklch(0.620 0.191 258); --blue-600:oklch(0.522 0.176 257); --blue-700:oklch(0.476 0.174 259); --blue-50:oklch(0.959 0.020 250);
+  --grey-900:oklch(0.237 0.020 258); --grey-800:oklch(0.357 0.028 257); --grey-700:oklch(0.460 0.028 256); --grey-600:oklch(0.562 0.025 254);
+  --grey-500:oklch(0.666 0.021 253); --grey-400:oklch(0.779 0.016 251); --grey-300:oklch(0.874 0.009 248); --grey-200:oklch(0.930 0.005 248);
+  --grey-100:oklch(0.966 0.003 248); --grey-50:oklch(0.985 0.002 248); --white:oklch(1 0 0);
+  --red-500:oklch(0.641 0.208 21); --orange-500:oklch(0.748 0.183 56); --green-500:oklch(0.493 0.143 154); --yellow-500:oklch(0.850 0.154 82);
+  --fg-tertiary:oklch(0.155 0.060 261 / 0.58);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius-s:8px; --radius-m:12px; --radius-xl:16px; --radius-2xl:20px; --radius-3xl:24px; --radius-full:999px;
+  --shadow-2:0 4px 12px oklch(0.155 0.060 261 / 0.06),0 1px 2px oklch(0.155 0.060 261 / 0.04);
+  --shadow-3:0 12px 32px oklch(0.155 0.060 261 / 0.10),0 2px 6px oklch(0.155 0.060 261 / 0.06);
+  --ease:cubic-bezier(0.22,0.61,0.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--grey-100);font-family:var(--font);color:var(--grey-900);letter-spacing:-0.005em;-webkit-font-smoothing:antialiased}
+.num,table,svg text{font-variant-numeric:tabular-nums}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--white);border-radius:var(--radius-3xl);box-shadow:var(--shadow-3);padding:44px 56px 40px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex;animation:fade 200ms var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--radius-full);background:var(--blue-50);color:var(--blue-600);font-size:13px;font-weight:600;align-self:flex-start}
+.chip.grey{background:var(--grey-100);color:var(--grey-700)}
+h1{font-size:30px;font-weight:700;line-height:1.3;letter-spacing:-0.02em;margin-top:12px}
+h2{font-size:22px;font-weight:700;letter-spacing:-0.015em;line-height:1.3}
+h3{font-size:17px;font-weight:600;letter-spacing:-0.01em;line-height:1.45}
+p,li{font-size:15px;line-height:1.5;color:var(--grey-700)}
+.answer{margin-top:16px;background:var(--grey-50);border:1px solid var(--grey-200);border-radius:var(--radius-xl);padding:14px 20px;display:flex;gap:14px;align-items:baseline}
+.answer b{flex:none;font-size:13px;font-weight:600;color:var(--blue-500)}
+.answer span{font-size:19px;font-weight:600;line-height:1.45;color:var(--grey-900);letter-spacing:-0.01em}
+.body{flex:1;display:grid;gap:24px;margin-top:20px;min-height:0;align-items:start}
+.two{grid-template-columns:1fr 340px}
+.card{background:var(--white);border:1px solid var(--grey-200);border-radius:var(--radius-xl);padding:18px 20px;min-height:0}
+.card.soft{background:var(--grey-50)}
+.card h3{margin-bottom:8px}
+.read dt{font-size:12px;font-weight:600;color:var(--grey-500);margin-top:10px}
+.read dt:first-child{margin-top:0}
+.read dd{font-size:14px;line-height:1.5;color:var(--grey-800)}
+.read dd strong{color:var(--blue-600)}
+.src{font-size:11px;color:var(--grey-500);margin-top:auto;padding-top:10px;line-height:1.4}
+.big{display:flex;gap:16px}
+.big .card{flex:1}
+.big .n{font-size:40px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;color:var(--grey-900)}
+.big .n small{font-size:18px;font-weight:600;margin-left:2px}
+.big .l{font-size:14px;color:var(--grey-600);margin-top:4px}
+.blue{color:var(--blue-500)} .red{color:var(--red-500)}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;font-weight:600;color:var(--grey-500);text-align:left;padding:0 8px 6px;border-bottom:1px solid var(--grey-200)}
+td{font-size:14px;padding:6px 8px;border-bottom:1px solid var(--grey-200);color:var(--grey-800)}
+td.r,th.r{text-align:right}
+.tag{display:inline-block;padding:1px 8px;border-radius:var(--radius-s);background:var(--grey-100);color:var(--grey-700);font-size:12px;font-weight:500}
+.tag.bank{background:var(--blue-50);color:var(--blue-600)}
+ul.plain{list-style:none}
+ul.plain li{padding:6px 0;border-bottom:1px solid var(--grey-200);font-size:15px;color:var(--grey-800)}
+ul.plain li:last-child{border-bottom:0}
+table.tight td{padding:3px 8px;font-size:13px}
+svg{display:block;overflow:visible}
+.cap{font-size:13px;color:var(--grey-600);margin-bottom:6px}
+/* 진행 표시 */
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--blue-500);transition:width 200ms var(--ease);z-index:5}
+#hud{position:fixed;right:20px;bottom:16px;display:flex;gap:8px;align-items:center;z-index:6;opacity:.35;transition:opacity 200ms var(--ease)}
+#hud:hover{opacity:1}
+#hud button{height:36px;padding:0 14px;border:0;border-radius:var(--radius-m);background:var(--white);box-shadow:var(--shadow-2);font:600 13px var(--font);color:var(--grey-800);cursor:pointer}
+#hud button.primary{background:var(--blue-500);color:var(--white)}
+#hud .count{font-size:13px;color:var(--grey-600);min-width:52px;text-align:center}
+/* 발표 대본 */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:var(--white);box-shadow:0 -2px 12px oklch(0.155 0.060 261 / 0.06);border-radius:var(--radius-2xl) var(--radius-2xl) 0 0;padding:20px 28px 64px;display:none;z-index:4}
+#notes.on{display:block}
+#notes .meta{font-size:13px;color:var(--grey-500);margin-bottom:6px}
+#notes p{font-size:17px;line-height:1.6;color:var(--grey-900);margin-bottom:6px}
+.notes{display:none}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;width:auto;height:auto}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;border-radius:0;box-shadow:none;page-break-after:always;animation:none}
+  #hud,#bar,#notes{display:none!important}
+}
+</style>
+<style>
+.ctl{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.ctl span{font-size:12px;font-weight:600;color:var(--grey-500);margin-right:4px;min-width:52px}
+.ctl button{height:28px;padding:0 12px;border:1px solid var(--grey-200);border-radius:var(--radius-full);background:var(--white);font:500 13px var(--font);color:var(--grey-700);cursor:pointer}
+.ctl button.on{background:var(--blue-500);border-color:var(--blue-500);color:var(--white)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.four div{background:var(--grey-50);border-radius:var(--radius-m);padding:8px 12px;font-size:12.5px;line-height:1.45;color:var(--grey-800)}
+.four div b{display:block;font-size:11px;font-weight:600;color:var(--blue-500);margin-bottom:2px}
+table.sum td{font-size:16px;padding:13px 6px;line-height:1.45;vertical-align:top;color:var(--grey-800)}
+table.sum td.q{width:330px;font-weight:600;color:var(--grey-900)}
+table.sum tr:last-child td{border-bottom:0}
+table.mini td,table.mini th{font-size:13px;padding:4px 6px}
+.kb{margin-top:10px;font-size:13px;color:var(--blue-600);font-weight:600}
+table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;line-height:1.4}
+</style>
+<style>.card svg{max-width:100%;height:auto} table.sum td{font-size:17px;padding:16px 6px}</style>
+
+</head>
+<body>
+<div id="bar"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1. 표지 -->
+<section class="slide" data-time="15">
+  <span class="chip">금융통계 기말 프로젝트 · 2차 발표</span>
+  <div style="margin-top:auto">
+    <p style="font-size:20px;font-weight:600;color:var(--blue-500)">코스피 은행 업종 11개 종목 · 2024년 4월 ~ 2026년 12월 · 실적 표 3,421일치</p>
+    <h1 style="font-size:48px;line-height:1.25;margin-top:10px">은행 실적 표를 날마다 비교하면<br>무엇이 보이나</h1>
+    <p style="font-size:19px;margin-top:18px;color:var(--grey-700)">재무제표 질문 5개: 이익률과 주가 · 실적 발표 반응 · 추정치 오차 · 부채비율과 흔들림 · 저PBR의 2년 반</p>
+  </div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">
+    <p style="font-size:16px;color:var(--grey-800)">통계학과 202346297 강승윤</p>
+    <p class="src" style="margin:0">→ / 스페이스: 다음 장 · N: 발표 대본 · 버튼이 있는 그림은 눌러서 정의를 바꿔 볼 수 있음</p>
+  </div>
+  <aside class="notes">안녕하세요, 2차 발표를 맡은 강승윤입니다. 1차에서는 시장 전체를 봤고, 오늘은 제가 고른 은행 업종 11개 종목의 실적 표로 재무제표 질문 다섯 개에 답하겠습니다. 교수님 아카이브에 실적 표가 날마다 저장돼 있어서, 표가 언제 바뀌었는지와 추정치가 어떻게 수정됐는지를 직접 볼 수 있었습니다.</aside>
+</section>
+
+<!-- 2. 오늘의 답 -->
+<section class="slide" data-time="40">
+  <span class="chip">한눈에 보기 · 다섯 질문의 답</span>
+  <h1>은행 주가를 움직인 것은 이익률이 아니라 '얼마나 싸게 팔리고 있었나'였다</h1>
+  <div class="card" style="margin-top:18px;padding:6px 22px">
+    <table class="sum">
+      <tr><td class="q">1. 이익률이 높은 종목이 더 올랐나</td><td><b>아니다.</b> 영업이익률과 수익률은 관계가 없었다. 자기자본이익률(ROE)로 바꾸면 높은 종목이 더 올랐다.</td></tr>
+      <tr><td class="q">2. 실적 발표 뒤 며칠 만에 반응이 끝나나</td><td><b>좋은 실적은 이틀, 나쁜 실적은 열흘 넘게</b> 반영됐다. 실적 표가 바뀐 날은 발표 6주 뒤라 그날엔 반응이 없다.</td></tr>
+      <tr><td class="q">3. 추정치는 어디서 가장 빗나갔나</td><td><b>BNK·우리</b>(평균 15%). 업종 전체로는 한쪽으로 쏠리지 않았지만 KB는 7번 중 6번 추정치를 넘었다.</td></tr>
+      <tr><td class="q">4. 부채비율이 높으면 더 흔들렸나</td><td><b>반대다.</b> 부채비율이 높은 은행이 덜 흔들렸다. 은행의 부채는 대부분 예금이라 위험 지표로 읽으면 안 된다.</td></tr>
+      <tr><td class="q">5. PBR 1 미만 종목은 어떻게 됐나</td><td><b>10개 중 9개가 1 미만이었고, 주가는 평균 두 배</b>가 됐다. 그래도 지금 1을 넘은 종목은 없다.</td></tr>
+    </table>
+  </div>
+  <p class="src">기간: 2024-04-15 ~ 2026-12-03 (교수 아카이브 ~9/2 + 내 수집분 9/3~12/3). 케이뱅크는 2026년 3월 상장이라 기간 수익률 질문(1·4·5)에서 제외.</p>
+  <aside class="notes">결론부터 말씀드리겠습니다. 다섯 질문을 이어 보면 한 문장이 됩니다. 은행 주가를 움직인 것은 이익률이 아니라 얼마나 싸게 팔리고 있었는가였습니다. 2년 반 전 은행 10개 중 9개가 장부가치보다 싸게 거래됐고, 밸류업 정책과 주주환원 기대 속에 주가가 두 배가 됐습니다. 그리고 실적 표를 날마다 비교하다가, 표가 바뀌는 날이 실제 발표일보다 두 달 넘게 늦다는 것도 발견했습니다. 하나씩 보겠습니다.</aside>
+</section>
+
+<!-- 3. 업종 위치 -->
+<section class="slide" data-time="45">
+  <span class="chip">1차와 연결 · 시장 안에서 은행의 위치</span>
+  <h1>은행은 2년 반 동안 115% 올라 업종 4위권, 다만 코스피(142%)보다는 덜 올랐다</h1>
+  <div class="body two" style="grid-template-columns:1fr 360px">
+    <div class="card"><p class="cap">2024-04-11 → 2026-09-02 누적 수익률 (시가총액 가중, 1차 발표와 같은 규칙)</p><div id="pos-chart"></div></div>
+    <div class="card soft read">
+      <dl>
+        <dt>그림 읽는 법</dt><dd>막대 하나 = 업종 하나의 2년 반 수익률. 파란 막대가 은행 11개 종목, 진한 회색이 코스피 지수.</dd>
+        <dt>은행은 시장과 따로 움직이는 편</dt><dd>코스피가 1% 움직일 때 은행 주가는 평균 <strong id="pos-beta"></strong>%만 움직였다 (베타). 2026년 10~11월 코스피가 <strong id="pos-crash"></strong>% 빠질 때 은행은 평균 <strong id="pos-crash-bank"></strong>%.</dd>
+        <dt>12월 3일까지 늘려 보면</dt><dd>은행 <strong id="pos-b"></strong>%, 코스피 <strong id="pos-kb"></strong>%. 내 수집분으로 이은 결과.</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="src">업종 수익률: 1차 결과(data/final/analysis.json). 은행: 같은 규칙으로 계산한 11개 종목 시총가중 지수. 베타는 일별 수익률을 코스피 일별 수익률에 회귀한 기울기.</p>
+  <aside class="notes">1차 발표와 연결하면, 은행은 2년 반 동안 115% 올라 금융 업종이 10개 중 4위에 들어가는 데 기여했습니다. 하지만 반도체가 이끈 코스피 142%보다는 덜 올랐습니다. 특징은 시장과 따로 움직인다는 점입니다. 코스피가 1% 움직일 때 은행은 0.3% 정도만 움직였고, 10~11월 코스피가 22% 빠질 때도 은행은 훨씬 덜 빠졌습니다. 이 성격이 질문 4의 답과도 이어집니다.</aside>
+</section>
+
+<!-- 4. 자료 -->
+<section class="slide" data-time="35">
+  <span class="chip grey">자료와 결합 · 제출 코드와 대조용</span>
+  <h1>교수 아카이브(~9월 2일)와 내 수집기(9월~12월)를 겹치는 날로 확인하고 이었다</h1>
+  <div class="card" style="margin-top:14px;padding:14px 18px"><div id="data-chart"></div></div>
+  <div class="body" style="grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px">
+    <div class="card soft"><h3>겹치는 날 대조</h3><p style="font-size:13px">9월 1~2일 두 자료의 종가를 11개 종목 모두 비교: <b id="ov"></b>건이 원 단위까지 같음. 그래서 9월 3일부터 수집분 종가를 그대로 이어 붙임.</p></div>
+    <div class="card soft"><h3>실적 표</h3><p style="font-size:13px">아카이브: 종목별로 날마다 저장한 기업실적분석 표 <b id="fin-rows"></b>개(종목·날짜). 수집분: 51번의 실행마다 표를 받아, 값이 처음 보인 날을 기록.</p></div>
+    <div class="card soft"><h3>결함과 처리</h3><p style="font-size:13px">제주은행은 실적 표가 10일치뿐 → 질문 2·3에서 제외. 케이뱅크는 2026-03 상장 → 기간 수익률에서 제외. 9/3~10/12 코스피 종가 없음 → 그 구간은 시장 대비 계산에서 뺌.</p></div>
+  </div>
+  <p class="src">코드: code/bank/extract_bank_financials.py (아카이브 실적 표 추출), code/bank/bank_analysis.py (질문 1~5). 수집분: data/bank/npay (비공개 수집 저장소 bank-stock-daily-mail의 51회 실행에서 필요한 열만 모음).</p>
+  <aside class="notes">자료는 두 가지를 이었습니다. 9월 2일까지는 교수님 아카이브, 그 뒤는 제가 10월부터 매일 돌린 수집기 자료입니다. 9월 1일과 2일 이틀이 겹쳐서 종가를 비교했는데 22건 모두 원 단위까지 같았습니다. 세부 처리 규칙은 슬라이드와 코드에 남겨 두었습니다.</aside>
+</section>
+
+<!-- 5. 은행 실적표 읽는 법 -->
+<section class="slide" data-time="30">
+  <span class="chip grey">미리 알아 둘 것 · 은행의 실적 표는 제조업과 뜻이 다르다</span>
+  <h1>같은 '부채비율 1,200%'도 은행에서는 위험 신호가 아니다</h1>
+  <div class="body" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
+    <div class="card"><p class="cap">매출액</p><h2>은행은 '영업수익'</h2><p style="margin-top:8px">이자수익·수수료·유가증권 이익을 모두 더한 값. 제조업의 '물건 판 돈'과 달리 금리가 오르면 함께 커진다.</p><p class="kb" id="ex-rev"></p></div>
+    <div class="card"><p class="cap">영업이익률 = 영업이익 ÷ 매출액</p><h2>은행 대부분 6~12%</h2><p style="margin-top:8px">분모(영업수익)에 이자비용 전의 금액이 들어가 제조업보다 낮게 나온다. JB금융·카카오뱅크만 20% 안팎.</p><p class="kb" id="ex-margin"></p></div>
+    <div class="card"><p class="cap">부채비율 = 부채 ÷ 자기자본</p><h2>은행은 모두 1,000% 넘음</h2><p style="margin-top:8px">고객이 맡긴 예금이 은행 장부에서는 부채다. 예금을 많이 받은 큰 은행일수록 부채비율이 높다. 은행의 건전성은 보통 BIS 비율로 본다.</p><p class="kb" id="ex-debt"></p></div>
+  </div>
+  <div class="answer" style="margin-top:16px"><b>그래서</b><span>질문 1·4는 제조업 기준으로 만든 지표를 은행에 던지는 질문이라, 지표의 뜻부터 확인하고 답했다.</span></div>
+  <p class="src">값은 아카이브 마지막 날(2026-09-02) 실적 표의 2025년 연간 실제치. 단위: 매출액 억 원.</p>
+  <aside class="notes">질문에 들어가기 전에 하나만 짚겠습니다. 은행 실적 표는 제조업과 같은 칸 이름을 쓰지만 뜻이 다릅니다. 특히 부채비율이 모두 1,000%를 넘는데, 고객 예금이 장부에서 부채이기 때문입니다. 그래서 부채비율이 높다는 건 위험하다는 뜻이 아니라 예금을 많이 받는 큰 은행이라는 뜻에 가깝습니다. 이걸 알고 보면 질문 4의 결과가 이해됩니다.</aside>
+</section>
+
+<!-- 6. Q1 -->
+<section class="slide" data-time="60">
+  <span class="chip">재무 질문 1 · 이익률과 주가 수익률</span>
+  <h1>영업이익률이 높은 은행이 더 오르지는 않았다</h1>
+  <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span>영업이익률은 수익률과 관계가 없었고(ρ=0.19), 이익률을 ROE로 바꾸면 ROE가 높은 은행이 더 올랐다(ρ=0.65).</span></div>
+  <div class="body two" style="grid-template-columns:1fr 330px;margin-top:12px">
+    <div class="card" style="padding:12px 16px">
+      <div class="ctl" id="q1-x"><span>가로축</span><button data-v="m23" class="on">영업이익률 2023</button><button data-v="dm">이익률 변화 23→25</button><button data-v="roe23">ROE 2023</button></div>
+      <div class="ctl" id="q1-y"><span>기간 끝</span><button data-v="ret_a" class="on">2026-09-02 (아카이브)</button><button data-v="ret_b">2026-12-03 (수집분까지)</button></div>
+      <div id="q1-chart"></div>
+    </div>
+    <div class="card soft read">
+      <dl>
+        <dt>지금 고른 정의의 답</dt><dd id="q1-stat"></dd>
+        <dt>그림 읽는 법</dt><dd>점 하나 = 종목 하나. 오른쪽일수록 이익률이 높고, 위쪽일수록 2024-04-15 이후 많이 올랐다.</dd>
+        <dt>원래 높았던 종목 vs 올라간 종목</dt><dd id="q1-groups"></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="four" id="q1-four"></div>
+  <aside class="notes">질문 1입니다. 영업이익률이 높은 은행이 더 올랐는지 보면, 그렇지 않았습니다. 이익률이 가장 높은 카카오뱅크는 오히려 떨어졌고, 이익률이 중간쯤인 4대 금융지주가 가장 많이 올랐습니다. 순위상관이 0.19인데, 종목을 무작위로 섞어도 이 정도는 61% 확률로 나옵니다. 그런데 이익률 대신 ROE, 즉 자본 대비 이익으로 바꾸면 상관이 0.65로 커집니다. 은행 주가를 평가할 때 시장은 매출 대비 이익보다 자본 대비 이익을 봤다는 뜻이고, 이건 질문 5의 PBR 이야기와 연결됩니다.</aside>
+</section>
+
+<!-- 7. Q2-1 -->
+<section class="slide" data-time="50">
+  <span class="chip">재무 질문 2 · 먼저 확인한 것: 표가 바뀐 날은 언제인가</span>
+  <h1>실적 표가 바뀐 날은 분기가 끝나고 50~79일 뒤, 실제 발표보다 6주가량 늦었다</h1>
+  <div class="body two" style="grid-template-columns:1fr 380px">
+    <div class="card"><p class="cap">은행 실적 표에서 분기 추정치(E)가 실제치로 바뀐 날: 분기 말로부터 며칠 뒤였나 (62건)</p><div id="lag-chart"></div></div>
+    <div class="card soft read">
+      <dl>
+        <dt>표가 바뀐 날을 찾은 방법</dt><dd>종목마다 날짜순으로 표를 나란히 놓고, 어떤 분기의 영업이익이 (E)에서 실제치로 처음 바뀐 날을 찾음. 직전 저장일과 14일 넘게 떨어진 30건은 날짜를 특정할 수 없어 제외.</dd>
+        <dt>실제 발표는 훨씬 빠르다</dt><dd>증권사 '2Q26 Review'는 <strong>7월 24일~8월 6일</strong>에 나왔는데, 아카이브 마지막 날(9월 2일)에도 2분기는 (E)였다. '3Q26 Review'는 <strong>10월 26일~11월 5일</strong>, 내 수집분 마지막 날(12월 3일)에도 3분기는 (E).</dd>
+        <dt>그래서</dt><dd>표가 바뀐 날 = 실적이 처음 알려진 날이 아니다. 분기보고서가 나온 뒤 표가 갱신되는 것으로 보인다.</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="src">분기 말 대비 지연 중앙값: 1분기 71일, 2분기 65일, 3분기 66일. 4분기 실적은 연간 실적과 함께 바뀌어 분기 사건에서 따로 잡히지 않음.</p>
+  <aside class="notes">질문 2는 실적 발표 뒤 반응을 묻습니다. 가이드대로 실적 표가 바뀐 날을 발표일로 보고 찾았는데, 바뀐 날이 모두 분기가 끝나고 50일에서 79일 뒤였습니다. 그런데 제 수집기가 모은 증권사 보고서를 보면 실적 리뷰는 분기 끝나고 3~4주 안에 나옵니다. 9월 2일에도 2분기가 추정치로 남아 있었고, 12월 3일에도 3분기가 추정치였습니다. 그래서 표가 바뀐 날은 발표일이 아니라 발표 후 6주쯤 뒤라는 걸 먼저 확인했습니다.</aside>
+</section>
+
+<!-- 8. Q2-2 -->
+<section class="slide" data-time="55">
+  <span class="chip">재무 질문 2 · 실적 발표 뒤 주가 반응</span>
+  <h1>좋은 실적은 이틀, 나쁜 실적은 열흘 넘게 주가에 반영됐다</h1>
+  <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span id="q2-answer"></span></div>
+  <div class="body two" style="grid-template-columns:1fr 330px;margin-top:12px">
+    <div class="card" style="padding:12px 16px">
+      <div class="ctl" id="q2-def"><span>발표일 정의</span><button data-v="proxy" class="on">통상 발표 시기 (분기 말 +25일)</button><button data-v="table">실적 표가 바뀐 날</button></div>
+      <p class="cap">발표일(0일) 전후 10거래일의 누적 초과수익률 = 종목 누적 수익률 − 코스피 누적 수익률</p>
+      <div id="q2-chart"></div>
+    </div>
+    <div class="card soft read">
+      <dl>
+        <dt>구간별 평균 (%p)</dt><dd><table class="mini" id="q2-seg"></table></dd>
+        <dt>비교 기준</dt><dd>아무 날짜나 2,000번 골라 같은 계산: 0~1일 움직임 크기의 중앙값 <strong id="q2-plac"></strong>%p.</dd>
+        <dt>내 수집분의 실제 사례</dt><dd>BNK는 3분기 실적 직후 10/26 하루 <strong>−14%</strong>(코스피 −1.5%), iM은 10/28 시장 대비 <strong>−6%</strong>. 표는 끝까지 안 바뀜.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="four" id="q2-four"></div>
+  <aside class="notes">그래서 발표일 정의를 두 가지로 놓고 비교했습니다. 통상 발표 시기, 즉 분기 말 25일 뒤를 0일로 잡으면 추정치를 넘긴 경우 0~1일에 1.7% 오르고 그 뒤로는 거의 움직이지 않습니다. 좋은 소식은 이틀이면 끝납니다. 못 미친 경우는 0~1일에 1.4% 떨어지고, 그 뒤 9일 동안 4.7% 더 빠집니다. 나쁜 소식은 천천히 반영된 셈입니다. 반면 표가 바뀐 날을 0일로 잡으면 두 그룹 모두 움직임이 없습니다. 무작위로 고른 날보다도 작습니다. 이미 6주 전에 반응이 끝났기 때문입니다. 정의 하나로 결론이 뒤집히는 사례입니다. 제 수집분에서도 BNK가 실적 직후 하루 14% 빠졌는데, 표는 끝까지 바뀌지 않았습니다.</aside>
+</section>
+
+<!-- 9. Q3 -->
+<section class="slide" data-time="60">
+  <span class="chip">재무 질문 3 · 추정치 오차</span>
+  <h1>추정치가 가장 많이 빗나간 곳은 BNK·우리, 가장 꾸준히 넘긴 곳은 KB였다</h1>
+  <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span id="q3-answer"></span></div>
+  <div class="body two" style="grid-template-columns:1fr 360px;margin-top:12px">
+    <div class="card" style="padding:12px 16px"><p class="cap">추정 오차 = (실제 영업이익 − 표가 바뀌기 직전 추정치) ÷ 추정치. 점 하나 = 한 분기 (오른쪽 = 실제가 추정보다 좋았음). 직전 추정치는 발표 뒤 거의 고정돼 있어 발표 직전 값과 같다 (부록 D)</p><div id="q3-chart"></div></div>
+    <div class="card soft read">
+      <dl>
+        <dt>빗나간 방향이 쏠렸나</dt><dd id="q3-dir"></dd>
+        <dt>발표 전 몇 달 동안의 수정</dt><dd><div id="q3-path"></div><span style="font-size:12px;color:var(--grey-600)">발표 n일 전 추정치가 실제치보다 몇 % 높았나 (중앙값). 음수 = 추정이 실제보다 낮았음.</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="four" id="q3-four"></div>
+  <aside class="notes">질문 3입니다. 발표 직전 추정치와 실제 영업이익의 차이를 종목별로 놓으면 BNK와 우리금융이 평균 15% 안팎으로 가장 많이 빗나갔고, 신한과 기업은행은 3% 수준으로 가장 정확했습니다. 업종 전체로 보면 62번 중 33번 넘겨서 한쪽으로 쏠리지 않았습니다. 하지만 종목별로는 달라서, KB는 7번 중 6번 추정치를 넘었고 iM은 6번 중 4번 못 미쳤습니다. 추정치는 발표 석 달 전에 실제보다 6% 낮았다가 발표가 가까워질수록 올라왔습니다. 미국 연구에서 말하는 추정치를 조금씩 낮춰 가는 모습과는 반대였습니다.</aside>
+</section>
+
+<!-- 10. Q4 -->
+<section class="slide" data-time="55">
+  <span class="chip">재무 질문 4 · 부채비율과 흔들림</span>
+  <h1>부채비율이 높은 은행이 더 흔들리지 않았다. 오히려 덜 흔들렸다</h1>
+  <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span>부채비율과 변동성은 반대로 움직였고(ρ=−0.72), 시장 급락일에도 은행은 코스피의 3분의 1만 떨어졌다.</span></div>
+  <div class="body two" style="grid-template-columns:1fr 330px;margin-top:12px">
+    <div class="card" style="padding:12px 16px">
+      <div class="ctl" id="q4-y"><span>세로축</span><button data-v="vol" class="on">하루 변동성 (전체)</button><button data-v="vol_crash">급락일 변동성</button><button data-v="beta">베타</button><button data-v="crash_win">10~11월 하락 구간 수익률</button></div>
+      <div id="q4-chart"></div>
+    </div>
+    <div class="card soft read">
+      <dl>
+        <dt>지금 고른 정의의 답</dt><dd id="q4-stat"></dd>
+        <dt>급락일 vs 보통 날</dt><dd id="q4-crash"></dd>
+        <dt>왜 반대인가</dt><dd>부채비율이 낮은 쪽에 제주은행(작은 회사)과 카카오뱅크(성장주)가 있다. 두 곳을 빼면 관계가 약해진다(ρ=<span id="q4-nosmall"></span>). 흔들림을 정한 것은 부채비율이 아니라 회사의 크기와 성격이다.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="four" id="q4-four"></div>
+  <aside class="notes">질문 4입니다. 부채비율이 높은 은행이 더 흔들렸는지 보면 반대였습니다. 부채비율이 높을수록 하루 변동성이 오히려 작았습니다. 앞에서 말씀드렸듯 은행의 부채비율은 예금 규모라서, 높은 쪽에 4대 금융지주 같은 큰 은행이 있고 낮은 쪽에 작은 제주은행과 성장주인 카카오뱅크가 있습니다. 두 곳을 빼면 관계가 약해집니다. 시장이 급락한 날은 모든 은행이 평소보다 더 흔들렸지만, 코스피가 평균 4.9% 빠질 때 은행은 1.5% 정도만 빠졌습니다.</aside>
+</section>
+
+<!-- 11. Q5 -->
+<section class="slide" data-time="60">
+  <span class="chip">재무 질문 5 · PBR 1 미만 종목의 2년 반</span>
+  <h1>PBR 1 미만이던 은행 9곳, 주가는 두 배가 됐지만 지금 1을 넘은 곳은 없다</h1>
+  <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span id="q5-answer"></span></div>
+  <div class="body two" style="grid-template-columns:1fr 380px;margin-top:12px">
+    <div class="card" style="padding:12px 16px"><p class="cap">종목별 PBR 월말 값 (1 아래 = 주가가 장부상 순자산보다 싸다). 파란 선 KB, 점선 = 1</p><div id="q5-chart"></div></div>
+    <div class="card soft">
+      <p class="cap">비교 기준: 같은 기간 시장 전체의 저PBR 종목</p>
+      <table class="mini" id="q5-table"></table>
+      <p style="font-size:13px;margin-top:10px" id="q5-roe"></p>
+    </div>
+  </div>
+  <div class="four" id="q5-four"></div>
+  <aside class="notes">질문 5입니다. 2년 반 전 은행 10개 중 9개, 시가총액으로는 89%가 PBR 1 미만이었습니다. 주가가 장부상 순자산보다 싸게 팔렸다는 뜻입니다. 이 시기에 정부의 밸류업 정책과 주주환원 확대가 이어졌고, 저PBR 은행의 주가는 중앙값 기준 144% 올랐습니다. 같은 기간 시장 전체의 저PBR 종목은 오히려 4% 떨어졌으니, 은행은 특별했습니다. 그런데도 1을 넘은 건 9월 초 KB 한 곳뿐이었고, 10~11월 급락 뒤 지금은 다시 1 아래입니다. ROE가 마이너스인 은행이 없어서, 가이드의 양수·음수 비교 대신 ROE 중앙값으로 나눴고, ROE가 높은 쪽이 더 올랐습니다.</aside>
+</section>
+
+<!-- 12. 보고서와 데이터 -->
+<section class="slide" data-time="50">
+  <span class="chip">보고서와 데이터 · 내 수집기가 모은 증권사 보고서 95건과 비교</span>
+  <h1>보고서가 말한 것과 데이터가 보인 것: 맞은 곳, 절반만 맞은 곳, 어긋난 곳</h1>
+  <div class="body" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
+    <div class="card"><span class="tag bank">맞음</span><h3 style="margin-top:8px">"주주환원 확대가 은행 주가를 끌어올린다"</h3><p style="margin-top:8px;font-size:14px">7~11월 보고서 제목 다수가 '총주주환원율 50%'를 강조. 데이터에서도 주가와 함께 움직인 것은 이익률(질문 1)이 아니라 ROE와 PBR 해소(질문 5)였고, 저PBR 은행은 시장의 저PBR 종목(중앙값 −4%)과 전혀 다른 길(+144%)을 갔다.</p></div>
+    <div class="card"><span class="tag" style="background:oklch(0.96 0.05 85);color:oklch(0.5 0.12 75)">절반만 맞음</span><h3 style="margin-top:8px">"BNK 급락은 과민 반응, 낙폭 과대" (10/27, 3곳)</h3><p style="margin-top:8px;font-size:14px" id="rep-bnk"></p></div>
+    <div class="card"><span class="tag" style="background:oklch(0.95 0.04 30);color:oklch(0.5 0.15 30)">어긋남</span><h3 style="margin-top:8px">실적이 알려진 날 ≠ 실적 표가 바뀐 날</h3><p style="margin-top:8px;font-size:14px" id="rep-lag"></p></div>
+  </div>
+  <div class="card soft" style="margin-top:14px;padding:10px 16px"><p class="cap">보고서 제목 예 (주주환원·신뢰·낙폭 관련)</p><table class="tight" id="rep-titles"></table></div>
+  <div class="answer" style="margin-top:12px"><b>아직 판단 못 함</b><span id="rep-cons" style="font-size:16px"></span></div>
+  <p class="src" id="rep-src"></p>
+  <aside class="notes">마지막으로 보고서와 데이터를 비교했습니다. 제 수집기가 모은 증권사 보고서 95건입니다. 주주환원이 은행 주가를 끌어올린다는 주장은 데이터와 맞았습니다. BNK 급락을 과민 반응이라고 본 보고서는 절반만 맞았습니다. 사흘 만에 15% 회복했지만 같은 기간 시장도 9% 올라서, 시장 대비로는 낙폭의 절반만 되돌렸습니다. 그리고 보고서는 실적 다음 날 리뷰를 내는데, 네이버 실적 표에는 6주 넘게 반영되지 않았습니다. 그래서 표가 바뀐 날을 발표일로 쓰면 은행에서는 6주 늦은 날을 잡게 됩니다.</aside>
+</section>
+
+<!-- 13. 정리 -->
+<section class="slide" data-time="40">
+  <span class="chip">정리 · 이 분석이 왜 유용한가</span>
+  <h1>날마다 저장한 실적 표는 '언제 알려졌나'를 알려 준다</h1>
+  <div class="body" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card">
+      <h3>얻은 것</h3>
+      <ul class="plain">
+        <li>은행 주가는 이익률보다 <b>ROE와 PBR</b>, 즉 자본을 얼마나 잘 쓰고 얼마나 싸게 팔렸나에 반응했다.</li>
+        <li>좋은 실적은 <b>이틀</b>, 나쁜 실적은 <b>열흘 넘게</b> 주가에 반영된다. 표가 바뀐 날로 분석하면 반응이 없다는 틀린 결론이 나온다.</li>
+        <li>추정치의 정확도는 <b>종목마다 성격</b>이 있다. KB는 꾸준히 넘기고 BNK·iM은 자주 못 미친다.</li>
+        <li>제조업 지표(부채비율)를 은행에 그대로 쓰면 <b>반대 결론</b>이 나온다.</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <h3>한계</h3>
+      <ul class="plain">
+        <li>종목이 10개 안팎이라 상관 하나가 종목 한두 개에 크게 흔들린다. 그래서 무작위 기준선과 정의 바꾸기를 함께 봤다.</li>
+        <li>'통상 발표 시기'는 분기 말 +25일로 정한 근사값이다. 종목별 실제 발표일을 넣으면 더 정확해진다. 못 미친 경우의 하락 지속은 29건이라 확신하기 이르다.</li>
+        <li>종가만 써서 배당이 빠졌다. 고배당인 은행의 실제 수익은 이보다 크다.</li>
+        <li>9/3~10/12 코스피 종가가 없어 그 구간은 시장 대비 계산에서 빠졌다.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">코드·데이터·이 슬라이드: github.com/sykang0225/finstat-final-project (code/bank, data/bank). 재현: python code/bank/bank_analysis.py</p>
+  <aside class="notes">정리하겠습니다. 날마다 저장한 실적 표 덕분에 실적이 언제 알려졌는지를 따질 수 있었고, 그 과정에서 표가 바뀐 날을 발표일로 쓰면 반응이 없다는 틀린 결론이 나온다는 걸 확인했습니다. 은행 주가는 이익률보다 ROE와 PBR에 반응했고, 제조업 지표를 은행에 그대로 쓰면 반대 결론이 나온다는 것도 배웠습니다. 종목 수가 적다는 한계는 무작위 기준선과 정의 바꾸기로 보완했습니다. 감사합니다.</aside>
+</section>
+
+<!-- 부록 A. 정의 메모 -->
+<section class="slide" data-time="0">
+  <span class="chip grey">부록 A · 정의 메모 (교수님 양식)</span>
+  <h1 style="font-size:28px">질문마다 핵심 양, 고른 계산법, 뺀 것, 바꾸면 달라지는 것</h1>
+  <div class="card" style="margin-top:12px;padding:10px 14px"><table class="tight" id="memo"></table></div>
+  <aside class="notes">정의 메모입니다.</aside>
+</section>
+
+<!-- 부록 B. 변환 단계 -->
+<section class="slide" data-time="0">
+  <span class="chip grey">부록 B · 표의 모양이 바뀌는 단계 (한 행의 뜻)</span>
+  <h1 style="font-size:28px">원자료에서 답까지: 단계마다 한 행이 무엇인가</h1>
+  <div class="card" style="margin-top:12px;padding:10px 14px"><table class="tight" id="steps"></table></div>
+  <aside class="notes">변환 단계입니다.</aside>
+</section>
+
+<!-- 부록 C. 사건 목록 -->
+<section class="slide" data-time="0">
+  <span class="chip grey">부록 C · 실적 표가 바뀐 62건</span>
+  <h1 style="font-size:28px">종목 · 분기 · 표가 바뀐 날 · 추정 오차 · 0~1일 초과수익률</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px" id="events"></div>
+  <aside class="notes">사건 목록입니다.</aside>
+</section>
+
+<!-- 부록 D. 추정치 경로 (인터랙티브) -->
+<section class="slide" data-time="0">
+  <span class="chip grey">부록 D · 종목을 골라 추정치 수정 경로 보기</span>
+  <h1 style="font-size:28px">같은 분기의 영업이익 추정치가 발표 전 어떻게 바뀌었나</h1>
+  <div class="card" style="margin-top:12px;padding:12px 16px">
+    <div class="ctl" id="q3-pick"></div>
+    <div id="q3-detail"></div>
+  </div>
+  <p class="src">선: 날짜별로 저장된 실적 표의 (E) 값을 실제치로 나눈 비율. 0일에 실제치(0%)로 바뀜. 선 왼쪽 끝 숫자 = 분기(연.월).</p>
+  <aside class="notes">추정치 경로입니다.</aside>
+</section>
+
+<!-- 부록 E. 결함과 보고서 -->
+<section class="slide" data-time="0">
+  <span class="chip grey">부록 E · 자료 결함 기록과 참고한 보고서</span>
+  <h1 style="font-size:28px">결함을 어떻게 다뤘나 · 보고서 제목</h1>
+  <div class="body" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:10px">
+    <div class="card"><table class="tight" id="defects"></table></div>
+    <div class="card"><table class="tight" id="titles"></table></div>
+  </div>
+  <aside class="notes">결함 기록과 보고서 목록입니다.</aside>
+</section>
+
+</div></div>
+
+<div id="notes"><div class="meta" id="notes-meta"></div><div id="notes-body"></div></div>
+<div id="hud">
+  <button id="notes-btn">대본 N</button>
+  <button id="prev">이전</button>
+  <span class="count num" id="count"></span>
+  <button id="next" class="primary">다음</button>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const C = {blue:"oklch(0.620 0.191 258)", blueD:"oklch(0.476 0.174 259)", blueL:"oklch(0.80 0.09 255)", grey:"oklch(0.930 0.005 248)", grey3:"oklch(0.874 0.009 248)",
+  grey5:"oklch(0.666 0.021 253)", grey7:"oklch(0.460 0.028 256)", ink:"oklch(0.237 0.020 258)", red:"oklch(0.641 0.208 21)", orange:"oklch(0.748 0.183 56)", green:"oklch(0.493 0.143 154)"};
+const $ = id => document.getElementById(id);
+const f1 = v => (v>0?"+":"")+v.toFixed(1);
+const comma = v => Math.round(v).toLocaleString("ko-KR");
+const short = s => ({"반도체와반도체장비":"반도체","가스유틸리티":"가스","건강관리업체및서비스":"건강관리서비스","생명과학도구및서비스":"생명과학도구","백화점과일반상점":"백화점"}[s]||s);
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs={}, parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function text(parent,x,y,s,a={}){const t=el("text",{x,y,"font-size":13,fill:C.grey7,...a},parent);t.textContent=s;return t}
+function svg(host,w,h){const s=el("svg",{width:w,height:h,viewBox:`0 0 ${w} ${h}`});$(host).appendChild(s);return s}
+
+/* 가로 막대: 토스 bar-chart 규칙(기본 grey-200, 강조만 blue-500, 축선 없음) */
+function hbars(host,items,{w=700,row=30,label=150,max,unit="%"}={}){
+  const h=items.length*row, s=svg(host,w,h);
+  const vals=items.filter(i=>!i.gap).map(i=>i.value), lo=Math.min(0,...vals), hi=max??Math.max(...vals);
+  const span=w-label-70, x=v=>label+(v-lo)/(hi-lo)*span, x0=x(0);
+  items.forEach((it,i)=>{
+    const y=i*row, bw=Math.abs(x(it.value)-x0), bx=Math.min(x(it.value),x0);
+    if(it.gap){text(s,0,y+row*0.62,it.label,{"font-size":12,fill:C.grey5,"font-weight":600});return}
+    text(s,label-10,y+row*0.62,it.label,{"text-anchor":"end",fill:it.hl?C.ink:C.grey7,"font-weight":it.hl?700:400,"font-size":14});
+    el("rect",{x:bx,y:y+row*0.2,width:Math.max(bw,2),height:row*0.6,rx:6,fill:it.color||(it.hl?C.blue:C.grey3)},s);
+    const tx=it.value>=0?x(it.value)+8:x0+8;
+    text(s,tx,y+row*0.62,it.display??(it.value.toFixed(1)+unit),{"text-anchor":"start",fill:it.hl?C.blue:C.grey7,"font-weight":600,"font-size":13});
+  });
+  if(lo<0) el("line",{x1:x0,x2:x0,y1:0,y2:h,stroke:C.grey3},s);
+}
+
+/* 선 그래프 */
+function lines(host,dates,series,{w=740,h=330,pad=[16,90,28,44],yfmt=v=>v+"%",zero=true,ticks}={}){
+  const s=svg(host,w,h), [t,r,b,l]=pad, all=series.flatMap(x=>x.values);
+  let lo=Math.min(...all), hi=Math.max(...all); if(zero) lo=Math.min(lo,0);
+  const step=ticks||niceStep((hi-lo)/4); lo=Math.floor(lo/step)*step; hi=Math.ceil(hi/step)*step;
+  const X=i=>l+i/(dates.length-1)*(w-l-r), Y=v=>t+(hi-v)/(hi-lo)*(h-t-b);
+  for(let v=lo;v<=hi+1e-9;v+=step){el("line",{x1:l,x2:w-r,y1:Y(v),y2:Y(v),stroke:v===0?C.grey3:C.grey,"stroke-width":1},s);text(s,l-8,Y(v)+4,yfmt(+v.toFixed(2)),{"text-anchor":"end","font-size":12,fill:C.grey5})}
+  dates.forEach((d,i)=>{if(d.endsWith("-01")||i===0||i===dates.length-1){} });
+  [...new Set(dates.map(d=>d.slice(0,4)))].forEach(y=>{const i=dates.findIndex(d=>d.startsWith(y));text(s,X(i),h-6,y+"년",{"font-size":12,fill:C.grey5,"text-anchor":i===0?"start":"middle"})});
+  const labels=[];
+  series.forEach(se=>{
+    const d=se.values.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(" ");
+    if(se.area) el("path",{d:d+` L${X(se.values.length-1)} ${Y(Math.max(lo,0))} L${X(0)} ${Y(Math.max(lo,0))} Z`,fill:"oklch(0.959 0.020 250)"},s);
+    el("path",{d,fill:"none",stroke:se.color,"stroke-width":se.width||2,"stroke-linejoin":"round"},s);
+    if(se.label) labels.push({y:Y(se.values.at(-1)),se});
+  });
+  labels.sort((a,b)=>a.y-b.y); for(let i=1;i<labels.length;i++) if(labels[i].y-labels[i-1].y<16) labels[i].y=labels[i-1].y+16;
+  labels.forEach(({y,se})=>text(s,w-r+8,y+4,se.label,{fill:se.color,"font-weight":700,"font-size":13}));
+  return {s,X,Y};
+}
+function niceStep(raw){const p=10**Math.floor(Math.log10(raw)),m=raw/p;return (m<1.5?1:m<3?2:m<7?5:10)*p}
+
+const D = JSON.parse(document.getElementById("data").textContent);
+const fx = (v,k=1) => (v>0?"+":"")+v.toFixed(k);
+const mean = a => a.reduce((x,y)=>x+y,0)/a.length;
+const median = a => {const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const set = (id,html) => { const e=$(id); if(e) e.innerHTML=html; };
+
+/* 공통: 축이 있는 산점도 */
+function scatter(host,pts,{w=760,h=330,pad=[14,30,40,58],xlab="",ylab="",xfmt=v=>v,yfmt=v=>v}={}){
+  $(host).innerHTML="";
+  const s=svg(host,w,h),[t,r,b,l]=pad;
+  let x0=Math.min(...pts.map(p=>p.x)),x1=Math.max(...pts.map(p=>p.x)),y0=Math.min(0,...pts.map(p=>p.y)),y1=Math.max(...pts.map(p=>p.y));
+  const xs=niceStep((x1-x0)/5||1), ys=niceStep((y1-y0)/4||1);
+  x0=Math.floor(x0/xs)*xs; x1=Math.ceil(x1/xs)*xs; y0=Math.floor(y0/ys)*ys; y1=Math.ceil(y1/ys)*ys;
+  const X=v=>l+(v-x0)/(x1-x0)*(w-l-r), Y=v=>t+(y1-v)/(y1-y0)*(h-t-b);
+  for(let v=y0;v<=y1+1e-9;v+=ys){el("line",{x1:l,x2:w-r,y1:Y(v),y2:Y(v),stroke:Math.abs(v)<1e-9?C.grey3:C.grey},s);text(s,l-8,Y(v)+4,yfmt(+v.toFixed(3)),{"text-anchor":"end","font-size":12,fill:C.grey5})}
+  for(let v=x0;v<=x1+1e-9;v+=xs){text(s,X(v),h-b+18,xfmt(+v.toFixed(3)),{"text-anchor":"middle","font-size":12,fill:C.grey5})}
+  text(s,(l+w-r)/2,h-4,xlab,{"text-anchor":"middle","font-size":12,fill:C.grey7,"font-weight":600});
+  const yl=text(s,14,(t+h-b)/2,ylab,{"text-anchor":"middle","font-size":12,fill:C.grey7,"font-weight":600}); yl.setAttribute("transform",`rotate(-90 14 ${(t+h-b)/2})`);
+  const placed=[];
+  pts.forEach(p=>{
+    el("circle",{cx:X(p.x),cy:Y(p.y),r:p.hl?7:6,fill:p.color||(p.hl?C.blue:C.grey5),stroke:"white","stroke-width":1.5},s);
+    const cands=[[10,4,"start"],[-10,4,"end"],[0,-11,"middle"],[0,19,"middle"],[10,-10,"start"],[10,18,"start"],[-10,-10,"end"],[-10,18,"end"]];
+    const clash=(x,y,a)=>{const x0=a==="start"?x:a==="end"?x-60:x-30;return placed.some(q=>Math.abs(q.y-y)<13&&x0<q.x1&&x0+60>q.x0)||pts.some(o=>o!==p&&Math.abs(X(o.x)-(x0+30))<34&&Math.abs(Y(o.y)-(y-4))<9)};
+    let [dx,dy,anchor]=cands.find(([dx,dy,a])=>!clash(X(p.x)+dx,Y(p.y)+dy,a)&&X(p.x)+dx<w-r+40&&X(p.x)+dx>l+20)||cands[0];
+    if(X(p.x)+dx>w-r-50&&anchor==="start"){dx=-10;anchor="end"}
+    const lx=X(p.x)+dx, ly=Y(p.y)+dy, bx=anchor==="start"?lx:anchor==="end"?lx-60:lx-30;
+    placed.push({y:ly,x0:bx,x1:bx+60});
+    text(s,lx,ly,p.label,{"font-size":13,fill:p.hl?C.blue:C.grey7,"font-weight":p.hl?700:500,"text-anchor":anchor});
+  });
+  return {s,X,Y};
+}
+function verdict(c){return c.p<0.1?`우연으로 보기 어렵다 (무작위로 섞어 이만큼 나올 확률 ${(c.p*100).toFixed(0)}%)`:`무작위로 섞어도 ${(c.p*100).toFixed(0)}% 확률로 나오는 크기 → 관계가 있다고 말할 수 없다`}
+function four(id,cells){$(id).innerHTML=cells.map(([k,v])=>`<div><b>${k}</b>${v}</div>`).join("")}
+function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=>b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));cb(b.dataset.v)})}
+
+/* ---------- 3. 업종 위치 ---------- */
+(()=>{
+  const P=D.position, items=P.sectors.map(([k,v])=>({label:k,value:v}));
+  items.push({label:"은행 (11개 종목)",value:P.bank_a,hl:true},{label:"코스피 지수",value:P.kospi_a,color:C.grey7});
+  items.sort((a,b)=>b.value-a.value);
+  hbars("pos-chart",items,{w:780,row:31,label:150});
+  const q4=D.q4.rows;
+  set("pos-beta",mean(q4.map(r=>r.beta)).toFixed(2));
+  set("pos-crash",fx(D.q4.kospi_crash_win));
+  set("pos-crash-bank",fx(mean(q4.map(r=>r.crash_win))));
+  set("pos-b",fx(P.bank_b)); set("pos-kb",fx(P.kospi_b));
+})();
+
+/* ---------- 4. 자료 결합 ---------- */
+(()=>{
+  const w=1140,h=150,l=170,r=20,s=svg("data-chart",w,h);
+  const t0=Date.parse("2024-03-27"),t1=Date.parse("2026-12-03"),X=d=>l+(Date.parse(d)-t0)/(t1-t0)*(w-l-r);
+  const row=(y,a,b,label,sub,color,txt)=>{el("rect",{x:X(a),y,width:Math.max(X(b)-X(a),3),height:22,rx:6,fill:color},s);
+    text(s,l-12,y+15,label,{"text-anchor":"end","font-size":14,fill:C.ink,"font-weight":600});
+    if(txt) text(s,X(a)+10,y+15,txt,{"font-size":12,fill:"white","font-weight":600});
+    if(sub) text(s,X(b)+8,y+15,sub,{"font-size":12,fill:C.grey7})};
+  row(10,"2024-03-27","2026-09-02","교수 아카이브","","oklch(0.80 0.09 255)","네이버 금융 HTML · 550일 · 종가·시총·PBR·실적 표(종목마다 날마다)");
+  row(44,"2026-09-01","2026-12-03","내 수집기 (Npay)","51회 실행",C.blue,"");
+  row(78,"2024-03-27","2026-09-02","코스피 종가","",C.grey3,"");
+  row(78,"2026-10-13","2026-12-03","","",C.grey3,"");
+  text(s,X("2026-09-03")-4,94,"9/3~10/12 없음",{"font-size":11,fill:C.red,"text-anchor":"end"});
+  el("line",{x1:X("2026-09-01"),x2:X("2026-09-01"),y1:4,y2:72,stroke:C.red,"stroke-dasharray":"3 3"},s);
+  text(s,X("2026-09-01")-6,140,"9/1~9/2 두 자료가 겹침 → 종가 대조",{"font-size":12,fill:C.red,"text-anchor":"end","font-weight":600});
+  ["2024-07-01","2025-01-01","2025-07-01","2026-01-01","2026-07-01"].forEach(d=>{el("line",{x1:X(d),x2:X(d),y1:4,y2:104,stroke:C.grey,"stroke-width":1},s);text(s,X(d),120,d.slice(0,7).replace("-","."),{"font-size":11,fill:C.grey5,"text-anchor":"middle"})});
+  set("ov",`${D.data.overlap_match} / ${D.data.overlap.length}`);
+  set("fin-rows",comma(D.data.fin_rows));
+})();
+
+/* ---------- 5. 은행 실적표 예시 ---------- */
+(()=>{
+  const q1=Object.fromEntries(D.q1.rows.map(r=>[r.name,r])), q4=Object.fromEntries(D.q4.rows.map(r=>[r.name,r]));
+  set("ex-margin",`2025년: KB ${q1.KB.m25}% · 기업 ${q1["기업"].m25}% · JB ${q1.JB.m25}% · 카카오뱅크 ${q1["카카오뱅크"].m25}%`);
+  set("ex-debt",`2025년: KB ${comma(q4.KB.debt)}% · 우리 ${comma(q4["우리"].debt)}% · 카카오뱅크 ${comma(q4["카카오뱅크"].debt)}%`);
+  set("ex-rev","금리가 바뀌면 분모가 함께 바뀌어, 이익률만 보면 실적의 크기를 놓친다.");
+})();
+
+/* ---------- 6. 질문 1 ---------- */
+(()=>{
+  const Q=D.q1, st={x:"m23",y:"ret_a"};
+  const xl={m23:"2023년 영업이익률 (%)",dm:"영업이익률 변화 2023→2025 (%p)",roe23:"2023년 ROE (%)"};
+  const yl={ret_a:"2024-04-15 → 2026-09-02 수익률 (%)",ret_b:"2024-04-15 → 2026-12-03 수익률 (%)"};
+  const draw=()=>{
+    scatter("q1-chart",Q.rows.map(r=>({x:r[st.x],y:r[st.y],label:r.name,hl:r.kind==="대형 금융지주"})),{w:780,h:300,xlab:xl[st.x],ylab:"수익률 (%)",yfmt:v=>v+"%"});
+    const c=Q.corr[st.x+"|"+st.y];
+    set("q1-stat",`순위상관 <strong>ρ = ${c.rho.toFixed(2)}</strong> (종목 ${c.n}개)<br>${verdict(c)}`);
+  };
+  toggle("q1-x",v=>{st.x=v;draw()}); toggle("q1-y",v=>{st.y=v;draw()}); draw();
+  const g=Q.groups;
+  set("q1-groups",`이익률이 원래 높았던 5곳(${g.level.join("·")}) 평균 <strong>${fx(g.level_ret_b,0)}%</strong>, 나머지 ${fx(g.rest_level_ret_b,0)}%.<br>이익률이 가장 많이 오른 5곳(${g.change.join("·")}) 평균 <strong>${fx(g.change_ret_b,0)}%</strong>, 나머지 ${fx(g.rest_change_ret_b,0)}%. 둘 다 더 오르지 않았다. (12/3 기준, 파란 점 = 4대 금융지주)`);
+  four("q1-four",[["관찰","영업이익률 1위권 카카오뱅크 −8%, 중간인 4대 금융지주 +108~134%"],["비교 기준","수익률을 종목끼리 2만 번 무작위로 섞은 분포"],["그래서","은행 주가는 매출 대비 이익률로 설명되지 않는다"],["확인","ROE로 바꾸면 ρ=0.65, 기간을 12/3로 늘려도 영업이익률은 관계없음(ρ=−0.05)"]]);
+})();
+
+/* ---------- 7. 질문 2: 지연 ---------- */
+(()=>{
+  const H=D.q2.lag_hist, w=780,h=300,l=50,r=20,t=50,b=46, s=svg("lag-chart",w,h);
+  const lo=0,hi=120, X=v=>l+(v-lo)/(hi-lo)*(w-l-r), mx=Math.max(...H.map(x=>x[1])), Y=v=>t+(1-v/mx)*(h-t-b);
+  el("rect",{x:X(24),y:t,width:X(37)-X(24),height:h-t-b,fill:"oklch(0.959 0.020 250)"},s);
+  text(s,(X(24)+X(37))/2,t-24,"증권사 실적 리뷰",{"text-anchor":"middle","font-size":12,fill:C.blueD,"font-weight":700});
+  text(s,(X(24)+X(37))/2,t-8,"분기 말 +24~37일",{"text-anchor":"middle","font-size":12,fill:C.blueD});
+  H.forEach(([a,n])=>{if(!n)return; el("rect",{x:X(a)+2,y:Y(n),width:X(a+10)-X(a)-4,height:h-b-Y(n),rx:5,fill:C.grey5},s);text(s,(X(a)+X(a+10))/2,Y(n)-6,n+"건",{"text-anchor":"middle","font-size":13,fill:C.ink,"font-weight":700})});
+  for(let v=0;v<=120;v+=10) text(s,X(v),h-b+18,v,{"text-anchor":"middle","font-size":12,fill:C.grey5});
+  text(s,(l+w-r)/2,h-6,"분기 말로부터 지난 날 수 (달력 기준)",{"text-anchor":"middle","font-size":12,fill:C.grey7,"font-weight":600});
+  text(s,X(65),Y(mx)-28,"실적 표가 바뀐 날 (중앙값 "+D.q2.lag_median+"일)",{"text-anchor":"middle","font-size":13,fill:C.ink,"font-weight":700});
+})();
+
+/* ---------- 8. 질문 2: 반응 ---------- */
+(()=>{
+  const Q=D.q2;
+  const draw=v=>{
+    $("q2-chart").innerHTML="";
+    const pb=v==="proxy"?Q.proxy.path_beat:Q.path_beat, pm=v==="proxy"?Q.proxy.path_miss:Q.path_miss;
+    const w=780,h=250,l=50,r=110,t=12,b=34,s=svg("q2-chart",w,h);
+    const all=[...pb,...pm,0], y0=Math.floor(Math.min(...all)/2)*2, y1=Math.ceil(Math.max(...all)/2)*2, X=k=>l+(k+10)/20*(w-l-r), Y=y=>t+(y1-y)/(y1-y0)*(h-t-b);
+    for(let y=y0;y<=y1;y++){el("line",{x1:l,x2:w-r,y1:Y(y),y2:Y(y),stroke:y===0?C.grey3:C.grey},s);if(y%2===0)text(s,l-8,Y(y)+4,y+"%p",{"text-anchor":"end","font-size":12,fill:C.grey5})}
+    el("rect",{x:X(-0.5),y:t,width:X(1.5)-X(-0.5),height:h-t-b,fill:"oklch(0.959 0.020 250)"},s);
+    text(s,X(0.5),h-b+30,"0~1일",{"text-anchor":"middle","font-size":11,fill:C.blueD,"font-weight":700});
+    [-10,-5,0,5,10].forEach(k=>text(s,X(k),h-b+16,(k>0?"+":"")+k+"일",{"text-anchor":"middle","font-size":12,fill:C.grey5}));
+    [[pb,C.blue,`넘김 (${Q.n_beat}건)`],[pm,C.red,`못 미침 (${Q.n_miss}건)`]].forEach(([p,c,lab])=>{
+      el("path",{d:p.map((y,i)=>(i?"L":"M")+X(i-10)+" "+Y(y)).join(" "),fill:"none",stroke:c,"stroke-width":2.5},s);
+      text(s,w-r+8,Y(p.at(-1))+4,lab,{fill:c,"font-weight":700,"font-size":13});
+    });
+    const sb=v==="proxy"?Q.proxy.seg_beat:Q.seg_beat, sm=v==="proxy"?Q.proxy.seg_miss:Q.seg_miss, sp=Q.placebo_seg;
+    $("q2-seg").innerHTML=`<tr><th></th><th class="r">−10~−1일</th><th class="r">0~1일</th><th class="r">2~10일</th></tr>`+
+      [["넘김",sb,C.blue],["못 미침",sm,C.red],["무작위 날짜",sp,C.grey7]].map(([k,x,c])=>`<tr><td style="color:${c};font-weight:600">${k}</td><td class="r">${fx(x.before)}</td><td class="r"><b>${fx(x.day01)}</b></td><td class="r">${fx(x.after)}</td></tr>`).join("");
+    set("q2-answer",v==="proxy"?`추정치를 넘긴 발표는 0~1일에 ${fx(sb.day01)}%p 오른 뒤 멈췄고(이틀), 못 미친 발표는 ${fx(sm.day01)}%p 뒤에도 9일간 ${fx(sm.after)}%p 더 빠졌다.`
+      :`실적 표가 바뀐 날을 0일로 잡으면 0~1일 움직임이 넘김 ${fx(sb.day01)}%p, 못 미침 ${fx(sm.day01)}%p로 무작위 날짜와 다르지 않다. 반응은 이미 끝난 뒤다.`);
+  };
+  toggle("q2-def",draw); draw("proxy");
+  set("q2-plac",Q.placebo_abs01_median.toFixed(2));
+  four("q2-four",[["관찰","표가 바뀐 날 기준 0~1일 움직임 중앙값 "+Q.event_abs01_median+"%p, 통상 발표 시기 기준 "+Q.proxy.abs01_median+"%p"],["비교 기준","같은 종목에서 날짜만 무작위로 고른 2,000번: "+Q.placebo_abs01_median+"%p"],["그래서","표가 바뀐 날은 반응이 끝난 6주 뒤. 발표일을 제대로 잡아야 반응이 보인다"],["확인","0일을 30거래일(약 6주) 앞당기면 넘김−못 미침 0~1일 차이가 "+fx(Q.shift[0][2])+" → "+fx(Q.shift[3][2])+"%p로 가장 커짐 (부록 A)"]]);
+})();
+
+/* ---------- 9. 질문 3 ---------- */
+(()=>{
+  const Q=D.q3, rows=Q.stocks, w=800,h=34*rows.length+40,l=96,r=110,t=8,b=30, s=svg("q3-chart",w,h);
+  const lo=-70,hi=30, X=v=>l+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(w-l-r);
+  for(let v=lo;v<=hi;v+=10){el("line",{x1:X(v),x2:X(v),y1:t,y2:h-b,stroke:v===0?C.grey5:C.grey,"stroke-width":v===0?1.5:1},s);text(s,X(v),h-b+18,(v>0?"+":"")+v+"%",{"text-anchor":"middle","font-size":12,fill:C.grey5})}
+  text(s,w-r+10,t+12,"|오차| 중앙값",{"font-size":11,fill:C.grey5});
+  rows.forEach(([name,mabs,mean_,n,errs],i)=>{
+    const y=t+20+i*34;
+    text(s,l-12,y+5,name,{"text-anchor":"end","font-size":14,fill:C.ink,"font-weight":600});
+    errs.forEach(e=>el("circle",{cx:X(e),cy:y,r:6,fill:e>0?C.blue:C.orange,"fill-opacity":0.8,stroke:"white"},s));
+    text(s,w-r+10,y+5,mabs.toFixed(1)+"%",{"font-size":14,fill:i<2?C.red:C.grey7,"font-weight":700});
+  });
+  text(s,X(-68),h-b-4,"◀ 실제가 추정보다 나빴음",{"font-size":11,fill:C.orange,"font-weight":600});
+  text(s,X(28),h-b-4,"좋았음 ▶",{"font-size":11,fill:C.blue,"font-weight":600,"text-anchor":"end"});
+  const kb=rows.find(r=>r[0]==="KB")[4], im=rows.find(r=>r[0]==="iM")[4];
+  set("q3-answer",`발표 직전 추정치와의 차이(절댓값 중앙값)는 ${rows[0][0]} ${rows[0][1]}%·${rows[1][0]} ${rows[1][1]}%로 가장 컸고, ${rows.at(-1)[0]} ${rows.at(-1)[1]}%로 가장 작았다.`);
+  set("q3-dir",`62번 중 <strong>${Q.positive}번</strong>(${(Q.positive/Q.n*100).toFixed(0)}%) 실제가 추정보다 좋았다. 반반이라면 이 정도 차이는 ${(Q.binom_p*100).toFixed(0)}% 확률로 나온다 → 업종 전체로는 쏠림 없음. 종목별로는 KB ${kb.filter(x=>x>0).length}/${kb.length}번 넘김, iM ${im.filter(x=>x<0).length}/${im.length}번 못 미침.`);
+  $("q3-path").innerHTML=`<table class="mini" style="margin:4px 0"><tr><th>발표 전</th>${Q.path.filter(p=>p[1]!==null).map(p=>`<th class="r">${p[0]}일</th>`).join("")}</tr><tr><td>추정−실제</td>${Q.path.filter(p=>p[1]!==null).map(p=>`<td class="r">${fx(p[1])}%</td>`).join("")}</tr><tr><td>건수</td>${Q.path.filter(p=>p[1]!==null).map(p=>`<td class="r">${p[2]}</td>`).join("")}</tr></table>`;
+  four("q3-four",[["관찰","BNK·우리 15% 안팎, 신한·기업 3% 수준. 62번 중 33번 넘김"],["비교 기준","넘김과 못 미침이 반반인 경우(이항분포)"],["그래서","업종 전체의 편향은 없고, 종목마다 '잘 맞는 정도'가 다르다"],["확인","가장 처음 본 추정치로 바꾸면 오차 중앙값 "+Q.median_abs_last+"% → "+Q.median_abs_first+"% (처음 추정은 발표 약 "+Math.round(Q.median_first_days)+"일 전)"]]);
+})();
+
+/* ---------- 10. 질문 4 ---------- */
+(()=>{
+  const Q=D.q4, yl={vol:"하루 수익률 표준편차 (%)",vol_crash:"급락일 표준편차 (%)",beta:"베타 (코스피 1%당)",crash_win:"10/13~11/25 수익률 (%)"};
+  const draw=v=>{
+    scatter("q4-chart",Q.rows.map(r=>({x:r.debt,y:r[v],label:r.name,hl:r.kind==="대형 금융지주"})),{w:780,h:300,xlab:"부채비율 (2025년, %)",ylab:yl[v],xfmt:v=>comma(v),yfmt:x=>v==="beta"?x.toFixed(2):x+(v==="crash_win"?"%":"")});
+    const c=Q.corr[v]; set("q4-stat",`순위상관 <strong>ρ = ${c.rho.toFixed(2)}</strong> (종목 ${c.n}개)<br>${verdict(c)}`);
+  };
+  toggle("q4-y",draw); draw("vol");
+  const R=Q.rows;
+  set("q4-crash",`급락일 = 코스피 하루 ${Q.crash_cut}% 이하 (${Q.n_crash_days}일). 그날 코스피 평균 <strong>${Q.kospi_vol_crash}%</strong>, 은행 평균 <strong>${mean(R.map(r=>r.mean_crash)).toFixed(1)}%</strong>. 하루 변동성은 모든 은행에서 급락일이 더 컸다 (평균 ${mean(R.map(r=>r.vol_norm)).toFixed(1)}% → ${mean(R.map(r=>r.vol_crash)).toFixed(1)}%).`);
+  set("q4-nosmall",Q.corr_no_small.vol.rho.toFixed(2));
+  four("q4-four",[["관찰","부채비율 상위(우리·iM·하나) 변동성 2.0~2.3%, 하위(카카오뱅크·JB·제주) 2.5~3.8%"],["비교 기준","변동성을 종목끼리 무작위로 섞은 분포 (p="+Q.corr.vol.p+")"],["그래서","은행의 부채비율은 위험이 아니라 예금 규모. 덜 흔들린 쪽은 큰 은행"],["확인","베타·급락 구간 수익률로 바꾸면 관계 없음, 2023년 부채비율로 바꿔도 ρ="+Q.corr23.vol.rho]]);
+})();
+
+/* ---------- 11. 질문 5 ---------- */
+(()=>{
+  const Q=D.q5, names=Object.keys(Q.path), months=Q.path[names[0]].map(x=>x[0]);
+  const series=names.map(n=>({values:Q.path[n].map(x=>x[1]),color:n==="KB"?C.blue:(n==="카카오뱅크"||n==="제주")?C.grey5:C.grey3,width:n==="KB"?3:1.6,label:["KB","카카오뱅크","제주","기업","JB"].includes(n)?n:""}));
+  const g=lines("q5-chart",months,series.sort((a,b)=>(a.color===C.blue)-(b.color===C.blue)),{w:780,h:290,yfmt:v=>v.toFixed(1),zero:true,ticks:0.5});
+  el("line",{x1:44,x2:690,y1:g.Y(1),y2:g.Y(1),stroke:C.ink,"stroke-dasharray":"5 4","stroke-width":1.2},g.s);
+  text(g.s,56,g.Y(1)-6,"PBR 1",{"font-size":12,fill:C.ink,"font-weight":700});
+  const low=Q.rows.filter(r=>r.pbr0<1), m=Q.market;
+  $("q5-table").innerHTML=`<tr><th></th><th class="r">은행</th><th class="r">시장 전체</th></tr>
+   <tr><td>시작 때 PBR 1 미만</td><td class="r"><b>${Q.n_low}/${Q.n}</b> (시총 ${Q.cap_low_share}%)</td><td class="r">${m.share_low}%</td></tr>
+   <tr><td>9/2까지 1을 넘은 비율</td><td class="r"><b>${Q.bank_resolved_a_pct}%</b> (KB)</td><td class="r">${m.resolved}%</td></tr>
+   <tr><td>12/3에 1 이상</td><td class="r"><b>${Q.resolved_b.length}곳</b></td><td class="r">—</td></tr>
+   <tr><td>수익률 중앙값 (→9/2)</td><td class="r"><b>${fx(Q.bank_median_ret_a)}%</b></td><td class="r">${fx(m.median_ret)}%</td></tr>`;
+  set("q5-roe",`ROE가 음수인 은행이 <b>${Q.n_roe_neg}곳</b>이라 가이드의 양수·음수 비교는 할 수 없었다. 대신 2023년 ROE 중앙값(${Q.roe_median}%)으로 나누면 높은 ${Q.roe_hi.length}곳 평균 <b>${fx(Q.roe_hi_ret_b,0)}%</b>, 낮은 ${Q.roe_lo.length}곳 ${fx(Q.roe_lo_ret_b,0)}% (12/3까지).`);
+  set("q5-answer",`시작 때 ${Q.n_low}곳(시총 ${Math.round(Q.cap_low_share)}%)이 PBR 1 미만. 주가는 중앙값 ${fx(median(low.map(r=>r.ret_b)),0)}% 올랐지만 1을 넘은 건 9월 초 KB뿐, 12월엔 0곳.`);
+  four("q5-four",[["관찰","저PBR 은행 9곳 PBR 평균 "+mean(low.map(r=>r.pbr0)).toFixed(2)+" → "+mean(low.map(r=>r.pbr_a)).toFixed(2)+" (9/2) → "+mean(low.map(r=>r.pbr_b)).toFixed(2)+" (12/3)"],["비교 기준","같은 기간 시장의 저PBR 종목 "+comma(m.n_low)+"개: 1 넘은 비율 "+m.resolved+"%, 수익률 중앙값 "+fx(m.median_ret)+"%"],["그래서","밸류업 시기의 은행은 시장의 저PBR 종목과 달랐다. 그래도 '싸다'는 평가는 남아 있다"],["확인","끝을 9/2로 하면 KB 1곳 해소, 12/3으로 늘리면 0곳 (10~11월 급락)"]]);
+})();
+
+/* ---------- 12. 보고서와 데이터 ---------- */
+(()=>{
+  const R=D.reports, b=R.bnk_calc;
+  set("rep-bnk",`10/23→10/26 BNK <b>${fx(b.drop)}%</b>(코스피 ${fx(b.k_drop)}%). 사흘 뒤 10/29까지 ${fx(b.rebound)}% 회복했지만 같은 기간 코스피도 ${fx(b.k_rebound)}% 올랐다. 시장 대비로는 ${fx(b.ex_drop)}%p 빠지고 ${fx(b.ex_rebound)}%p만 되돌렸다.`);
+  set("rep-lag",`보고서는 2분기 실적을 <b>${R.q2_review_dates[0].slice(5).replace("-","/")}~${R.q2_review_dates[1].slice(5).replace("-","/")}</b>, 3분기 실적을 <b>${R.q3_review_dates[0].slice(5).replace("-","/")}~${R.q3_review_dates[1].slice(5).replace("-","/")}</b>에 리뷰했다. 네이버 실적 표는 9/2에도 2분기가, 12/3에도 3분기가 (E) 추정치였다. 아카이브 62건의 표 변경은 분기 말 50~79일 뒤.`);
+  const c=R.consensus, ups=c.map(x=>x[5]);
+  set("rep-cons",`12/2 기준 ${c.length}개 종목 모두 '매수' 의견(평균 ${mean(c.map(x=>x[3])).toFixed(1)}/5), 목표주가는 12/3 종가보다 ${Math.min(...ups).toFixed(0)}~${Math.max(...ups).toFixed(0)}% 위. 맞았는지는 이후 주가를 더 모아야 알 수 있다.`);
+  $("rep-titles").innerHTML=D.reports.titles.filter(r=>/주주환원|신뢰|낙폭/.test(r[3])).slice(0,6).map(r=>`<tr><td>${r[0].slice(5)}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+  set("rep-src",`보고서: 내 수집기의 research.csv (Npay 종목별 리서치 목록) ${R.first}~${R.last}, 증권사 ${R.brokers}곳 ${R.n}건. 목표주가: consensus.csv. 주가: 수집분 종가.`);
+})();
+
+/* ---------- 부록 A. 정의 메모 ---------- */
+(()=>{
+  const Q2=D.q2, sh=Q2.shift.map(r=>`${r[0]}일: ${fx(r[2])}`).join(" · ");
+  const rows=[
+    ["질문","핵심 양","고른 계산 (이유)","다른 계산","뺀 것 (이유)","바꾸면"],
+    ["1. 이익률·수익률","종목별 영업이익률, 기간 수익률","2023년 연간 영업이익률(시작 전 마지막 확정치) vs 2024-04-15 종가 대비 수익률. 순위상관(종목 10개라 극단값에 덜 흔들림)","이익률 변화 23→25, ROE","케이뱅크(2026-03 상장)","ROE로 바꾸면 ρ 0.19 → 0.65"],
+    ["2. 발표 반응","발표 전후 10거래일 누적 초과수익률","초과 = 종목 − 코스피 (시장 전체 움직임 제거). 넘김/못 미침 = 실제 vs 바뀌기 직전 (E)","표가 바뀐 날 vs 통상 발표 시기(분기 말+25일, 4분기 +38일)","직전 저장일과 14일 넘게 떨어진 30건, 제주(표 10일치)",`0일을 앞당길 때 넘김−못 미침 0~1일 차이: ${sh}`],
+    ["3. 추정 오차","(실제 − 발표 직전 추정) ÷ |추정|","분기 영업이익. 직전 추정 = 표가 바뀌기 전 마지막 (E)","처음 본 추정치 기준","질문 2와 같음",`오차 중앙값 ${D.q3.median_abs_last}% → ${D.q3.median_abs_first}%`],
+    ["4. 부채비율·흔들림","부채비율, 하루 수익률 표준편차","2025년 연간 부채비율. 2024-04-15~12-03 연속 거래일 수익률","급락일 표준편차, 베타, 10~11월 하락 구간 수익률","케이뱅크. 5일 넘게 빈 구간의 수익률",`ρ: 변동성 ${D.q4.corr.vol.rho} · 베타 ${D.q4.corr.beta.rho} · 하락 구간 ${D.q4.corr.crash_win.rho}`],
+    ["5. 저PBR","시작 PBR, 끝 PBR, 기간 수익률","처음·마지막 20거래일 PBR 평균(하루 값의 출렁임 완화). ROE는 2023년 연간","ROE 부호 → 중앙값으로 나누기, 끝을 9/2 vs 12/3","케이뱅크",`해소: 9/2 KB 1곳 → 12/3 0곳`],
+  ];
+  $("memo").innerHTML=rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join("")}</tr>`).join("");
+})();
+
+/* ---------- 부록 B. 변환 단계 ---------- */
+(()=>{
+  const n=D.data.fin_rows;
+  const rows=[["질문","출발 표 (한 행)","거치는 변환","마지막 표 (한 행)"],
+    ["공통 준비",`일별 종목 표 (종목의 하루) · 실적 표 ${comma(n)}개 (종목의 하루의 표 한 장)`,"실적 표를 기간×지표 칸으로 펼침 → 종목·날짜·기간·추정 여부 한 칸이 한 행","종목의 하루의 표 한 칸"],
+    ["1",`종목의 하루 + 실적 표`,"2023·2025 연간 이익률만 꺼냄(종목×1) ← 붙이기 → 기간 수익률(종목×1)","종목 (이익률, 수익률) 10행"],
+    ["2·3","종목의 하루의 표 한 칸","분기 (E)→실제 전환 찾기(종목×분기 92건) → 날짜 확실한 62건 → 전후 21거래일 붙여 펴기(62×21) → 넘김/못 미침으로 묶기","상대일 −10~+10 (평균 초과수익률) 21행 × 2"],
+    ["4","종목의 하루 + 실적 표","연속 거래일 수익률 → 급락일 표시 → 종목별 표준편차·베타(종목×1) ← 붙이기 → 부채비율","종목 (부채비율, 변동성) 10행"],
+    ["5","종목의 하루 (PBR)","처음·마지막 20거래일 평균(종목×1) → PBR<1만 → ROE로 나누기 / 시장 전체 1,092개와 비교","종목 또는 ROE 그룹"]];
+  $("steps").innerHTML=rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join("")}</tr>`).join("");
+})();
+
+/* ---------- 부록 C. 사건 목록 ---------- */
+(()=>{
+  const E=D.q2.events, per=Math.ceil(E.length/3);
+  $("events").innerHTML=[0,1,2].map(k=>`<div class="card" style="padding:6px 10px"><table class="tight"><tr><th>종목</th><th>분기</th><th>바뀐 날</th><th class="r">오차</th><th class="r">0~1일</th></tr>${E.slice(k*per,(k+1)*per).map(e=>`<tr><td>${e.name}</td><td>${e.period.slice(2).replace("-",".")}</td><td>${e.date.slice(2)}</td><td class="r" style="color:${e.surprise>0?C.blue:C.orange}">${fx(e.surprise)}%</td><td class="r">${fx(e.car01)}</td></tr>`).join("")}</table></div>`).join("");
+  $("events").querySelectorAll("td,th").forEach(c=>{c.style.fontSize="11px";c.style.padding="1px 4px"});
+})();
+
+/* ---------- 부록 D. 추정치 경로 ---------- */
+(()=>{
+  const P=D.q3.paths, names=Object.keys(P);
+  $("q3-pick").innerHTML=`<span>종목</span>`+names.map((n,i)=>`<button data-v="${n}" class="${i?"":"on"}">${n}</button>`).join("");
+  const draw=n=>{
+    $("q3-detail").innerHTML="";
+    const evs=P[n], w=1140,h=380,l=60,r=150,t=14,b=34, s=svg("q3-detail",w,h);
+    const pts=evs.flatMap(e=>e.hist.map(([d,v])=>[(Date.parse(d)-Date.parse(e.date))/864e5,(v/e.actual-1)*100]));
+    const x0=Math.min(-100,...pts.map(p=>p[0])), y0=Math.min(-20,...pts.map(p=>p[1])), y1=Math.max(20,...pts.map(p=>p[1]));
+    const X=v=>l+(v-x0)/(0-x0)*(w-l-r), Y=v=>t+(y1-v)/(y1-y0)*(h-t-b);
+    for(let v=Math.ceil(y0/10)*10;v<=y1;v+=10){el("line",{x1:l,x2:w-r,y1:Y(v),y2:Y(v),stroke:v===0?C.grey5:C.grey},s);text(s,l-8,Y(v)+4,(v>0?"+":"")+v+"%",{"text-anchor":"end","font-size":12,fill:C.grey5})}
+    for(let v=Math.ceil(x0/30)*30;v<=0;v+=30) text(s,X(v),h-b+18,v+"일",{"text-anchor":"middle","font-size":12,fill:C.grey5});
+    text(s,w-r+8,Y(0)+4,"실제치",{"font-size":12,fill:C.grey7,"font-weight":700});
+    const pal=[C.blue,C.red,C.green,C.orange,C.blueD,C.grey7,"oklch(0.55 0.15 300)"];
+    evs.forEach((e,i)=>{const p=e.hist.map(([d,v])=>[(Date.parse(d)-Date.parse(e.date))/864e5,(v/e.actual-1)*100]);
+      el("path",{d:p.map((q,j)=>(j?"L":"M")+X(q[0])+" "+Y(q[1])).join(" ")+` L${X(0)} ${Y(0)}`,fill:"none",stroke:pal[i%7],"stroke-width":2},s);
+      text(s,X(p[0][0])-4,Y(p[0][1])+4,e.period.slice(2).replace("-","."),{"text-anchor":"end","font-size":11,fill:pal[i%7],"font-weight":700});});
+    text(s,(l+w-r)/2,h-2,"표가 바뀐 날까지 남은 날 (달력)  ·  세로축: (그날의 추정치 ÷ 실제치 − 1)",{"text-anchor":"middle","font-size":12,fill:C.grey7});
+  };
+  toggle("q3-pick",draw); draw(names[0]);
+})();
+
+/* ---------- 부록 E. 결함·보고서 ---------- */
+(()=>{
+  const cov=D.data.coverage;
+  const def=[["결함","처리"],
+    ["제주은행 실적 표가 550일 중 "+cov.find(c=>c[0]==="제주")[5]+"일만 읽힘","질문 2·3에서 제외, 질문 1·4·5는 연간 값만 사용"],
+    ["케이뱅크 2026-03-05 상장","기간 수익률 질문(1·4·5)에서 제외"],
+    ["실적 표가 없는 날이 섞여 있어 표 변경일을 특정 못 한 30건","직전 저장일과 14일 넘게 떨어지면 제외"],
+    ["코스피 종가 9/3~10/12 없음, 4일은 수집 시점의 전일대비로 역산","해당 구간은 초과수익률·베타에서 빠짐"],
+    ["수집분 9월 1~29일은 9/30 실행의 과거 20거래일 자료","9/1·9/2 아카이브와 22건 모두 같음을 확인"],
+    ["수집분 PBR은 실행 시점의 값(장중 수집 포함)","끝 PBR은 마지막 20개 관측 평균으로 완화"],
+    ["종가만 사용 (배당 미포함)","고배당 은행의 수익은 과소평가됨"]];
+  $("defects").innerHTML=def.map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join("")}</tr>`).join("");
+  $("titles").innerHTML=`<tr><th>날짜</th><th>종목</th><th>증권사</th><th>제목</th></tr>`+D.reports.titles.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+})();
+
+/* ---------- 넘기기 · 대본 ---------- */
+const slides=[...document.querySelectorAll(".slide")];
+let cur=Math.min(Math.max(0,(+location.hash.slice(1)||1)-1),slides.length-1), t0=Date.now();
+const total=slides.reduce((a,s)=>a+(+s.dataset.time||0),0);
+function show(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle("on",k===cur));
+  $("count").textContent=`${cur+1} / ${slides.length}`;
+  $("bar").style.width=((cur+1)/slides.length*100)+"%";
+  try{history.replaceState(null,"","#"+(cur+1))}catch(e){} /* 미리보기 iframe에서는 주소 변경이 막혀 있어 무시 */
+  const n=slides[cur].querySelector(".notes"), sec=+slides[cur].dataset.time;
+  $("notes-body").innerHTML=n?`<p>${n.innerHTML}</p>`:"";
+  meta();
+}
+function meta(){const el=Math.floor((Date.now()-t0)/1000), sec=+slides[cur].dataset.time;
+  $("notes-meta").textContent=`슬라이드 ${cur+1} · 권장 ${sec?sec+"초":"부록"} · 전체 권장 약 ${Math.round(total/60*10)/10}분 · 경과 ${Math.floor(el/60)}:${String(el%60).padStart(2,"0")} (T 키로 초기화)`}
+setInterval(meta,1000);
+function fit(){const sc=Math.min(innerWidth/1320,innerHeight/760);$("stage").style.transform=`scale(${sc})`}
+addEventListener("resize",fit); fit();
+addEventListener("keydown",e=>{
+  if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==="Home")show(0); else if(e.key==="End")show(slides.length-1);
+  else if(e.key.toLowerCase()==="n")$("notes").classList.toggle("on");
+  else if(e.key.toLowerCase()==="t"){t0=Date.now();meta()}
+  else if(e.key.toLowerCase()==="f")document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+});
+$("next").onclick=()=>show(cur+1); $("prev").onclick=()=>show(cur-1); $("notes-btn").onclick=()=>$("notes").classList.toggle("on");
+show(cur);
+
+</script>
+</body>
+</html>
