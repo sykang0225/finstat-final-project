@@ -7,7 +7,7 @@
 >
 > **▶ [1차 발표 슬라이드](https://sykang0225.github.io/finstat-final-project/slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_1%EC%B0%A8.html)** · [깃헙 페이지](https://sykang0225.github.io/finstat-final-project/)
 >
-> 저장소에서 `slides/기말발표_1차.html`을 누르면 코드만 보이므로 위 링크로 연다. → 키로 넘김, N 키로 발표 대본.
+> 저장소에서 `slides/기말발표_1차.html`을 누르면 코드만 보이므로 위 링크로 연다. → 키로 넘김.
 
 - 발표 자료 원본: [`slides/기말발표_1차.html`](slides/기말발표_1차.html)
 - 분석 결과 원본: [`data/final/analysis.json`](data/final/analysis.json)

@@ -86,7 +86,7 @@ svg{display:block;overflow:visible}
   .slide{display:flex!important;position:relative;width:1280px;height:720px;border-radius:0;box-shadow:none;page-break-after:always;animation:none}
   #hud,#bar,#notes{display:none!important}
 }
-</style>
+#notes,#notes-btn{display:none!important}</style>
 
 </head>
 <body>
@@ -103,9 +103,8 @@ svg{display:block;overflow:visible}
   </div>
   <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">
     <p style="font-size:16px;color:var(--grey-800)">통계학과 강승윤 · 2차 발표 업종: <b>은행</b></p>
-    <p class="src" style="margin:0">→ / 스페이스: 다음 장 · N: 발표 대본 · 코드와 데이터: GitHub 저장소(마지막 장)</p>
+    <p class="src" style="margin:0">→ / 스페이스: 다음 장 · 코드와 데이터: GitHub 저장소(마지막 장)</p>
   </div>
-  <aside class="notes">안녕하세요, 금융통계 기말 프로젝트 1차 발표를 맡은 강승윤입니다. 교수님 아카이브의 2년 반 치 전 종목 자료로, 코스피가 2,670에서 6,560까지 오는 동안 시장 안에서 무엇이 바뀌었는지를 실제 뉴스와 함께 살펴보겠습니다.</aside>
 </section>
 
 <!-- 2. 타임라인 -->
@@ -116,7 +115,6 @@ svg{display:block;overflow:visible}
     <div class="card" style="padding:14px 18px"><div id="tl-chart"></div></div>
   </div>
   <p class="src" id="tl-src"></p>
-  <aside class="notes">먼저 전체 흐름입니다. 2년 반은 크게 네 시기로 나뉩니다. 2024년에는 8월 블랙먼데이 같은 충격 속에 지수가 제자리였습니다. 2025년 4월 미국 상호관세로 한 번 더 흔들렸지만, 6월 새 정부의 상법 개정과 코스피 5000 정책으로 흐름이 바뀌었습니다. 하반기에는 조선·방산·원전과 반도체가 시장을 끌어올렸고, 2026년 1월 처음으로 5,000을 넘었습니다. 그리고 2026년은 완전히 다른 시장이었습니다. 이란 전쟁으로 하루 12% 폭락, 7월 말에는 하루 18% 폭등이 나왔습니다. 이 네 시기를 기억해 두시면 뒤의 분석이 쉽게 연결됩니다.</aside>
 </section>
 
 <!-- 3. 자료와 방법 -->
@@ -144,7 +142,6 @@ svg{display:block;overflow:visible}
     </div>
   </div>
   <p class="src">코드: code/final/analysis.py (WICS 집계·질문 1~4), code/final/wics.py (매핑), code/week2 (원본 추출·2주차 규칙). 결과: data/final/analysis.json</p>
-  <aside class="notes">자료는 교수님 아카이브의 원본 HTML 240만 개를 모두 읽어 만들었고, 피드백대로 업종은 WICS 10개 대분류로 묶었습니다. 세부 규칙은 슬라이드와 제출 코드에 정리해 두었습니다.</aside>
 </section>
 
 <!-- 4. Q1 시총 지형 -->
@@ -161,7 +158,7 @@ svg{display:block;overflow:visible}
     </div>
   </div>
   <p class="src" id="q1-src"></p>
-  <aside class="notes" id="q1-notes"></aside>
+  <aside class="notes" id="q1-notes" hidden></aside>
 </section>
 
 <!-- 5. Q1 진입·이탈 -->
@@ -174,7 +171,7 @@ svg{display:block;overflow:visible}
       <p style="font-size:12px;margin-top:8px" id="q1-out-note"></p></div>
   </div>
   <p class="src" id="q1b-src"></p>
-  <aside class="notes" id="q1b-notes"></aside>
+  <aside class="notes" id="q1b-notes" hidden></aside>
 </section>
 
 <!-- 6. Q2 누적 수익률 -->
@@ -194,7 +191,7 @@ svg{display:block;overflow:visible}
     </div>
   </div>
   <p class="src" id="q2-src"></p>
-  <aside class="notes" id="q2-notes"></aside>
+  <aside class="notes" id="q2-notes" hidden></aside>
 </section>
 
 <!-- 7. Q2 격차 -->
@@ -214,7 +211,7 @@ svg{display:block;overflow:visible}
     </div>
   </div>
   <p class="src" id="q2b-src"></p>
-  <aside class="notes" id="q2b-notes"></aside>
+  <aside class="notes" id="q2b-notes" hidden></aside>
 </section>
 
 <!-- 8. Q2 가중 방식 -->
@@ -232,7 +229,7 @@ svg{display:block;overflow:visible}
     </div>
   </div>
   <p class="src" id="q2c-src"></p>
-  <aside class="notes" id="q2c-notes"></aside>
+  <aside class="notes" id="q2c-notes" hidden></aside>
 </section>
 
 <!-- 9. Q3 동조 -->
@@ -252,7 +249,7 @@ svg{display:block;overflow:visible}
     </div>
   </div>
   <p class="src" id="q3-src"></p>
-  <aside class="notes" id="q3-notes"></aside>
+  <aside class="notes" id="q3-notes" hidden></aside>
 </section>
 
 <!-- 10. Q4 거래량 -->
@@ -269,7 +266,7 @@ svg{display:block;overflow:visible}
     </div>
   </div>
   <p class="src" id="q4-src"></p>
-  <aside class="notes" id="q4-notes"></aside>
+  <aside class="notes" id="q4-notes" hidden></aside>
 </section>
 
 <!-- 11. 재무 준비 -->
@@ -290,7 +287,6 @@ svg{display:block;overflow:visible}
     </div>
   </div>
   <p class="src">earnings_transitions.csv (2주차 추출). 재무 질문 1~5의 그림과 결론은 작업 중.</p>
-  <aside class="notes">재무제표 질문은 실적 발표일을 찾는 것부터 시작했습니다. 추정치가 확정치로 바뀐 날을 6,186건 찾아 두었고, 이 날짜를 기준으로 실적 발표 전후 주가 반응을 분석할 예정입니다.</aside>
 </section>
 
 <!-- 12. 정리 -->
@@ -308,7 +304,7 @@ svg{display:block;overflow:visible}
     </div>
   </div>
   <p class="src">GitHub: <span id="repo-url">__REPO__</span> · 남은 일: 재무 질문 1~5 그림·결론, 2차 발표에서 은행 종목 단위 분석</p>
-  <aside class="notes" id="sum-notes"></aside>
+  <aside class="notes" id="sum-notes" hidden></aside>
 </section>
 
 <!-- 부록 A. 정의 메모 -->
@@ -317,7 +313,6 @@ svg{display:block;overflow:visible}
   <h1 style="font-size:28px">질문별로 무엇을, 어떻게 쟀는지</h1>
   <div class="card" style="margin-top:14px;padding:12px 16px"><table id="ap-table" style="font-size:13px"></table></div>
   <p class="src">모든 값은 data/final/analysis.json에서 재현 가능. 수익률은 종가 기준 산술 수익률(배당 미포함).</p>
-  <aside class="notes">질의응답용 부록입니다.</aside>
 </section>
 
 <!-- 부록 B. WICS 매핑 -->
@@ -326,7 +321,6 @@ svg{display:block;overflow:visible}
   <h1 style="font-size:28px">네이버 업종 → WICS 10개 대분류</h1>
   <div class="card" style="margin-top:14px;padding:12px 16px"><table id="map-table" class="tight"></table></div>
   <p class="src">code/final/wics.py. 업종이 없는 행(ETF·ETN 등)은 분석에서 제외.</p>
-  <aside class="notes">업종 매핑표입니다.</aside>
 </section>
 
 <!-- 부록 C. 급변일과 뉴스 -->
@@ -335,7 +329,6 @@ svg{display:block;overflow:visible}
   <h1 style="font-size:28px">데이터에서 찾은 급변일, 그날의 뉴스</h1>
   <div class="card" style="margin-top:14px;padding:12px 16px"><table id="news-table" class="tight"></table></div>
   <p class="src">등락률은 아카이브 코스피 종가 기준이며 보도된 종가와 일치함을 확인.</p>
-  <aside class="notes">급변일과 원인 보도 목록입니다.</aside>
 </section>
 
 <!-- 부록 D. 종목 근거 -->
@@ -344,7 +337,6 @@ svg{display:block;overflow:visible}
   <h1 style="font-size:28px">종목별 이유를 확인한 기사</h1>
   <div class="card" style="margin-top:14px;padding:12px 16px"><table id="stock-table" class="tight"></table></div>
   <p class="src">'올랐지만 시장보다 덜 오름'으로 분류한 종목(메리츠금융지주, 한미반도체, 한국전력, LG)은 데이터만으로 판단.</p>
-  <aside class="notes">종목별 근거 보도입니다.</aside>
 </section>
 
 </div></div>
@@ -485,7 +477,7 @@ const kret = d => { const i=KD.indexOf(d); return i>0 ? pct(K[KD[i-1]],K[d]) : n
   $("q1-two").innerHTML=`<b>${two[0].name}·${two[1].name}</b> 두 종목이 늘어난 ${comma(inc)}조 원 중 <b>${comma(twoSum)}조 원(${(100*twoSum/inc).toFixed(1)}%)</b>을 차지.`;
   $("q1-answer").textContent=`상장사 시총은 ${comma(Q1.total_jo[0])}조 → ${comma(Q1.total_jo[1])}조 원(+${pct(Q1.total_jo[0],Q1.total_jo[1]).toFixed(0)}%). 늘어난 금액의 ${(100*sec.IT.contrib_jo/inc).toFixed(0)}%가 IT이고, IT 비중은 ${sec.IT.share[0]}% → ${sec.IT.share[1]}%가 됐다.`;
   $("q1-src").textContent=`분석 방법: 매월 마지막 품질 통과일에 업종이 있는 코스피·코스닥 전 종목(ETF·ETN 제외) 시총을 WICS 대분류별로 합산. 기여 = 업종 시총(${Q1.dates[1]}) − 업종 시총(${Q1.dates[0]}). 2025년 7월은 자료 누락으로 7/1 값.`;
-  $("q1-notes").textContent=`첫 번째 질문은 시가총액입니다. 피드백대로 종목 개수가 아니라 금액으로 봤습니다. 상장사 시가총액은 ${comma(Q1.total_jo[0])}조에서 ${comma(Q1.total_jo[1])}조 원으로 2.3배가 됐는데, 늘어난 돈의 ${(100*sec.IT.contrib_jo/inc).toFixed(0)}%가 IT로 갔고, 그중에서도 삼성전자와 SK하이닉스 두 종목이 ${(100*twoSum/inc).toFixed(0)}%를 차지합니다. 흥미로운 점은 처음부터 IT가 독주한 게 아니라는 겁니다. 2025년 중반까지는 IT 비중이 오히려 ${lowIT.share.IT.toFixed(0)}%까지 떨어지고 조선·방산·전력기기 같은 산업재가 커졌습니다. 그러다 2026년 메모리 슈퍼사이클이 오면서 IT 비중이 ${hiIT.share.IT.toFixed(0)}%까지 치솟았습니다. 시장이 커지는 동안 '어디로 돈이 갔는지'가 두 번 바뀐 셈입니다.`;
+  $("q1-notes").textContent="";
 })();
 
 /* ---------- 5. 상위 30 진입·이탈 ---------- */
@@ -505,7 +497,7 @@ const R={"402340":["SK하이닉스 지분 20% 가치 재평가·주주환원","�
   $("q1-out-note").innerHTML=`이탈 10개 중 <b>${fell}개만 실제로 시총이 줄었다</b>. 나머지 ${10-fell}개는 올랐지만 시장 전체(+${mkt.toFixed(0)}%)보다 덜 올라 밀려났다. 이탈 = 하락이 아니다.`;
   const inSum=Q1.entries.reduce((a,r)=>a+r.cap_jo-r.other_cap_jo,0);
   $("q1b-src").textContent=`분석 방법: ${Q1.dates[0]}·${Q1.dates[1]} 업종이 있는 상장사(ETF 제외)를 시총 순으로 정렬해 상위 30 비교. 이유는 해당 종목 보도로 확인(출처 링크는 부록 D). 진입 10개의 시총 증가 합계 ${comma(inSum)}조 원.`;
-  $("q1b-notes").textContent=`그럼 상위 30위는 어떻게 바뀌었을까요. 새로 들어온 10개는 두 갈래입니다. 하나는 AI 인프라입니다. SK하이닉스 지분을 가진 SK스퀘어, AI 서버 부품을 만드는 삼성전기, 그리고 데이터센터 전력 수요로 변압기 주문이 몰린 전력기기 3사입니다. 다른 하나는 안보입니다. 방산 수출의 한화에어로스페이스, 미국과의 조선 협력인 MASGA의 HD현대중공업, 원전의 두산에너빌리티, 미국 정부가 참여한 전략광물 제련소의 고려아연입니다. 나간 쪽은 전기차 수요 둔화를 맞은 2차전지 4개와 사법리스크의 카카오, FDA 승인이 계속 막힌 HLB입니다. 다만 나간 10개 중 ${10-fell}개는 실제로 시총이 늘었습니다. 시장 전체가 ${mkt.toFixed(0)}% 오르는 동안 덜 올라서 밀려난 것이라, 순위만 보면 놓치는 부분입니다.`;
+  $("q1b-notes").textContent="";
 })();
 
 /* ---------- 6. 업종 누적 수익률 ---------- */
@@ -519,7 +511,7 @@ const R={"402340":["SK하이닉스 지분 20% 가치 재평가·주주환원","�
   $("q2-answer").textContent=`누적 수익률은 IT ${f1(fin[0].v)}%, ${W(fin[1].s)} ${f1(fin[1].v)}%, ${W(fin[2].s)} ${f1(fin[2].v)}% 순. ${W(fin.at(-2).s)}(${f1(fin.at(-2).v)}%)와 ${W(fin.at(-1).s)}(${f1(fin.at(-1).v)}%)는 2년 반 동안 오히려 하락.`;
   $("q2-ex").innerHTML=`파란 선 끝 <strong>${f1(fin[0].v)}%</strong>: 시작일 IT 업종에 100만 원을 넣었다면 약 ${comma(100+fin[0].v)}만 원(배당 제외).`;
   $("q2-src").textContent=`${S.dates[0]} ~ ${S.dates[1]} 중 10개 업종이 모두 계산된 ${S.days}일. 색칠: 상위 4개·하위 2개, 회색: 나머지.`;
-  $("q2-notes").textContent=`두 번째 질문은 업종별 수익률입니다. IT가 ${Math.round(fin[0].v)}%로 가장 많이 올랐고, 조선·방산·전력기기가 속한 산업재가 ${Math.round(fin[1].v)}%로 뒤를 이었습니다. 반대로 화학·2차전지 소재가 속한 소재와, 카카오·NAVER가 속한 커뮤니케이션은 2년 반 동안 오히려 마이너스였습니다. 같은 시장 안에서도 업종에 따라 결과가 정반대였다는 뜻입니다.`;
+  $("q2-notes").textContent="";
 })();
 
 /* ---------- 7. 업종 간 격차 ---------- */
@@ -538,7 +530,7 @@ const R={"402340":["SK하이닉스 지분 20% 가치 재평가·주주환원","�
   $("q2b-ex").innerHTML=`${pk[0].slice(0,7)}의 <strong>${pk[1]}%p</strong>: 그달 말 업종 누적 수익률이 평균에서 보통 ${Math.round(pk[1])}%p 떨어져 있었다는 의미.`;
   $("q2b-method").textContent=`월말 비교일 ${sp.length}개를 절반씩 나눠 가운데값 비교. 극단값에 덜 민감한 사분위 범위로도 ${S.iqr_half[0]} → ${S.iqr_half[1]}%p로 같은 방향.`;
   $("q2b-src").textContent=`10개 업종 · 시총 가중 누적 수익률. 사건 시점은 부록 C 보도 기준.`;
-  $("q2b-notes").textContent=`그럼 업종 간 차이는 벌어졌을까요. 벌어졌습니다. 전반부와 후반부를 비교하면 약 세 배입니다. 그런데 벌어진 시점이 앞에서 본 뉴스와 정확히 맞물립니다. 2025년 6월 정책 전환 이후 한 단계, 2026년 1월 5,000 돌파 이후 또 한 단계 커졌고, 반도체 쏠림이 가장 심했던 2026년 6월에 정점을 찍었습니다. 그리고 6월 23일 반도체 급락 이후에는 격차가 다시 줄었습니다.`;
+  $("q2b-notes").textContent="";
 })();
 
 /* ---------- 8. 시총 가중 vs 동일 가중 ---------- */
@@ -550,7 +542,7 @@ const R={"402340":["SK하이닉스 지분 20% 가치 재평가·주주환원","�
   $("q2c-answer").textContent=`큰 회사 비중을 키우면 IT가 ${f1(itc.v)}%로 1위지만, 모든 종목을 똑같이 보면 IT는 ${f1(ite.v)}%(${ri}위)이고 1위는 ${W(e[0].s)}(${f1(e[0].v)}%)다.`;
   $("q2c-read").innerHTML=`IT 업종 수익률은 <b>삼성전자·SK하이닉스 두 종목</b>이 대부분 만들었다. 동일 가중 1위 ${W(e[0].s)}는 조선·방산·전력기기가 고르게 올라 순위가 유지됐다. 6월 급락 직후에도 지수와 달리 대다수 종목은 1년 전 수준까지 내려왔다는 보도가 있었다.`;
   $("q2c-src").textContent=`기준일 ${S.dates[1]} 누적 수익률. 보도: 인베스팅닷컴 2026-06-23 '반도체 폭락에 서킷브레이커 발동된 증시'.`;
-  $("q2c-notes").textContent=`이 장은 가이드의 '정의를 바꾸면 결론이 바뀌는 경우'입니다. 왼쪽처럼 큰 회사에 큰 비중을 주면 IT가 ${Math.round(itc.v)}%로 1위인데, 오른쪽처럼 모든 종목에 같은 비중을 주면 IT는 ${Math.round(ite.v)}%로 ${ri}위까지 내려갑니다. IT의 성과는 사실상 삼성전자와 SK하이닉스 두 종목의 성과였다는 뜻입니다. 지수는 사상 최고를 썼지만, IT 업종의 보통 종목을 가진 투자자는 그만큼 벌지 못했습니다. 반면 산업재는 어느 방식으로 봐도 상위라서, 업종 전체가 고르게 오른 경우입니다.`;
+  $("q2c-notes").textContent="";
 })();
 
 /* ---------- 9. 업종 동조 ---------- */
@@ -572,7 +564,7 @@ const R={"402340":["SK하이닉스 지분 20% 가치 재평가·주주환원","�
   $("q3-answer").textContent=`급변일에는 업종 간 평균 상관이 ${fast.toFixed(2)}로 보통일(${norm.toFixed(2)})의 2배 이상. 급변일 ${nf}일 중 ${ys["2026"]}일이 2026년에 몰려, 분산투자 효과가 약한 날이 크게 늘었다.`;
   $("q3-method").textContent=`급변일 = 코스피 하루 등락 절댓값 상위 10%(±${S.threshold.toFixed(2)}% 이상). 10개 업종 45쌍 상관의 평균. 업종 수익률은 6장과 동일.`;
   $("q3-src").textContent=`상관은 함께 움직이는 정도일 뿐 인과가 아님. 급변일별 원인 보도는 부록 C.`;
-  $("q3-notes").textContent=`세 번째 질문은 업종들이 같이 움직이느냐입니다. 시장이 크게 흔들린 날에는 업종 간 상관이 ${fast.toFixed(2)}로, 보통 날의 두 배가 넘습니다. 여러 업종에 나눠 담는 효과가 정작 필요할 때 약해진다는 뜻입니다. 더 중요한 건 그런 날이 언제였느냐입니다. 급변일 ${nf}일 중 ${ys["2026"]}일이 2026년에 몰려 있습니다. 워시 쇼크, 이란 전쟁, 6월과 7월의 반도체 급락, 그리고 7월 31일 하루 18% 폭등까지, 2026년의 한국 시장은 업종을 나눠 담아도 함께 출렁이는 시장이었습니다.`;
+  $("q3-notes").textContent="";
 })();
 
 /* ---------- 10. 거래량 ---------- */
@@ -593,7 +585,7 @@ const R={"402340":["SK하이닉스 지분 20% 가치 재평가·주주환원","�
   const [b2,b3]=V, top=Q4.top_days[0];
   $("q4-answer").textContent=`주가가 먼저 오르고(급증 전 5일 ${f1(b2.returns[0])}%) 거래량이 뒤따랐다. 급증 뒤 20일 가운데값은 ${f1(b2.returns[3])}%. 급증 종목이 가장 많았던 날은 ${top[0]} 이란 전쟁 폭락일(${comma(top[1])}개, 평소 ${comma(Q4.per_day_median)}개).`;
   $("q4-src").textContent=`품질 통과일 · 코스피·코스닥. 같은 종목의 다른 날 급증은 별도 사건, 3배 사건은 2배 사건에 포함. 급증 당일 수익률은 전후 어디에도 넣지 않음. 전후 비교라 인과관계 아님.`;
-  $("q4-notes").textContent=`네 번째 질문은 거래량입니다. 거래량이 평소의 두 배 이상 터진 날을 보면, 그 전 5일 동안 주가가 이미 올라 있었고 그 뒤에는 오히려 조금 내려갔습니다. 거래량이 가격을 예고했다기보다, 가격이 움직인 뒤 사람들이 몰려든 모습에 가깝습니다. 그리고 거래량 급증 종목이 가장 많았던 날은 상승장이 아니라 이란 전쟁으로 12% 폭락한 3월 4일이었습니다. 평소 하루 ${comma(Q4.per_day_median)}개 정도인데 그날은 ${comma(top[1])}개였습니다. 거래가 가장 몰린 날은 공포의 날이었습니다.`;
+  $("q4-notes").textContent="";
 })();
 
 /* ---------- 11. 재무 ---------- */
@@ -624,7 +616,7 @@ const R={"402340":["SK하이닉스 지분 20% 가치 재평가·주주환원","�
     `KB금융 1분기 영업이익 확정치가 추정 대비 ${f1(pct(+kb.operating_profit_estimate,+kb.operating_profit_actual))}%`,
     `2차 발표: 은행 종목 단위로 밸류업 정책 전후의 수익률·주주환원 비교`,
   ].map(x=>`<li style="font-size:14px">${x}</li>`).join("");
-  $("sum-notes").textContent=`정리하겠습니다. 2년 반 동안 한국 시장은 2.3배 커졌지만, 늘어난 돈은 IT, 그중에서도 두 종목에 몰려 더 좁아졌고, 2026년에는 급변일이 ${ys}일이나 나올 만큼 더 거칠어졌습니다. 제 2차 발표 업종인 은행이 속한 금융은 시장과 비슷한 속도로 컸고, 동일 가중으로 봐도 상위권이라 대형 금융지주만이 아니라 업종 전반이 올랐습니다. 상법 개정과 주주환원 정책이 배경으로 보이는데, 2차 발표에서는 은행 종목 하나하나로 들어가 이 정책 효과를 확인하겠습니다. 감사합니다.`;
+  $("sum-notes").textContent="";
   // 부록 A
   const it=S.sectors.indexOf("IT"), fcap=S.returns.at(-1)[1], feq=S.equal_returns.at(-1)[1];
   const top=a=>S.sectors[a.indexOf(Math.max(...a))];

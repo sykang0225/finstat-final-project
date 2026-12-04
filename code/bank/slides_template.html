@@ -86,7 +86,7 @@ svg{display:block;overflow:visible}
   .slide{display:flex!important;position:relative;width:1280px;height:720px;border-radius:0;box-shadow:none;page-break-after:always;animation:none}
   #hud,#bar,#notes{display:none!important}
 }
-</style>
+#notes,#notes-btn{display:none!important}</style>
 <style>
 .ctl{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .ctl span{font-size:12px;font-weight:600;color:var(--grey-500);margin-right:4px;min-width:52px}
@@ -119,9 +119,8 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
   </div>
   <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">
     <p style="font-size:16px;color:var(--grey-800)">통계학과 202346297 강승윤</p>
-    <p class="src" style="margin:0">→ / 스페이스: 다음 장 · N: 발표 대본 · 버튼이 있는 그림은 눌러서 정의를 바꿔 볼 수 있음</p>
+    <p class="src" style="margin:0">→ / 스페이스: 다음 장 · 버튼이 있는 그림은 눌러서 정의를 바꿔 볼 수 있음</p>
   </div>
-  <aside class="notes">안녕하세요, 2차 발표를 맡은 강승윤입니다. 1차에서는 시장 전체를 봤고, 오늘은 제가 고른 은행 업종 11개 종목의 실적 표로 재무제표 질문 다섯 개에 답하겠습니다. 교수님 아카이브에 실적 표가 날마다 저장돼 있어서, 표가 언제 바뀌었는지와 추정치가 어떻게 수정됐는지를 직접 볼 수 있었습니다.</aside>
 </section>
 
 <!-- 2. 오늘의 답 -->
@@ -138,7 +137,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     </table>
   </div>
   <p class="src">기간: 2024-04-15 ~ 2026-12-03 (교수 아카이브 ~9/2 + 내 수집분 9/3~12/3). 케이뱅크는 2026년 3월 상장이라 기간 수익률 질문(1·4·5)에서 제외.</p>
-  <aside class="notes">결론부터 말씀드리겠습니다. 다섯 질문을 이어 보면 한 문장이 됩니다. 은행 주가를 움직인 것은 이익률이 아니라 얼마나 싸게 팔리고 있었는가였습니다. 2년 반 전 은행 10개 중 9개가 장부가치보다 싸게 거래됐고, 밸류업 정책과 주주환원 기대 속에 주가가 두 배가 됐습니다. 그리고 실적 표를 날마다 비교하다가, 표가 바뀌는 날이 실제 발표일보다 두 달 넘게 늦다는 것도 발견했습니다. 하나씩 보겠습니다.</aside>
 </section>
 
 <!-- 3. 업종 위치 -->
@@ -156,7 +154,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     </div>
   </div>
   <p class="src">업종 수익률: 1차 결과(data/final/analysis.json). 은행: 같은 규칙으로 계산한 11개 종목 시총가중 지수. 베타는 일별 수익률을 코스피 일별 수익률에 회귀한 기울기.</p>
-  <aside class="notes">1차 발표와 연결하면, 은행은 2년 반 동안 115% 올라 금융 업종이 10개 중 4위에 들어가는 데 기여했습니다. 하지만 반도체가 이끈 코스피 142%보다는 덜 올랐습니다. 특징은 시장과 따로 움직인다는 점입니다. 코스피가 1% 움직일 때 은행은 0.3% 정도만 움직였고, 10~11월 코스피가 22% 빠질 때도 은행은 훨씬 덜 빠졌습니다. 이 성격이 질문 4의 답과도 이어집니다.</aside>
 </section>
 
 <!-- 4. 자료 -->
@@ -170,7 +167,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     <div class="card soft"><h3>결함과 처리</h3><p style="font-size:13px">제주은행은 실적 표가 10일치뿐 → 질문 2·3에서 제외. 케이뱅크는 2026-03 상장 → 기간 수익률에서 제외. 9/3~10/12 코스피 종가 없음 → 그 구간은 시장 대비 계산에서 뺌.</p></div>
   </div>
   <p class="src">코드: code/bank/extract_bank_financials.py (아카이브 실적 표 추출), code/bank/bank_analysis.py (질문 1~5). 수집분: data/bank/npay (비공개 수집 저장소 bank-stock-daily-mail의 51회 실행에서 필요한 열만 모음).</p>
-  <aside class="notes">자료는 두 가지를 이었습니다. 9월 2일까지는 교수님 아카이브, 그 뒤는 제가 10월부터 매일 돌린 수집기 자료입니다. 9월 1일과 2일 이틀이 겹쳐서 종가를 비교했는데 22건 모두 원 단위까지 같았습니다. 세부 처리 규칙은 슬라이드와 코드에 남겨 두었습니다.</aside>
 </section>
 
 <!-- 5. 은행 실적표 읽는 법 -->
@@ -184,7 +180,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
   </div>
   <div class="answer" style="margin-top:16px"><b>그래서</b><span>질문 1·4는 제조업 기준으로 만든 지표를 은행에 던지는 질문이라, 지표의 뜻부터 확인하고 답했다.</span></div>
   <p class="src">값은 아카이브 마지막 날(2026-09-02) 실적 표의 2025년 연간 실제치. 단위: 매출액 억 원.</p>
-  <aside class="notes">질문에 들어가기 전에 하나만 짚겠습니다. 은행 실적 표는 제조업과 같은 칸 이름을 쓰지만 뜻이 다릅니다. 특히 부채비율이 모두 1,000%를 넘는데, 고객 예금이 장부에서 부채이기 때문입니다. 그래서 부채비율이 높다는 건 위험하다는 뜻이 아니라 예금을 많이 받는 큰 은행이라는 뜻에 가깝습니다. 이걸 알고 보면 질문 4의 결과가 이해됩니다.</aside>
 </section>
 
 <!-- 6. Q1 -->
@@ -207,7 +202,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     </div>
   </div>
   <div class="four" id="q1-four"></div>
-  <aside class="notes">질문 1입니다. 영업이익률이 높은 은행이 더 올랐는지 보면, 그렇지 않았습니다. 이익률이 가장 높은 카카오뱅크는 오히려 떨어졌고, 이익률이 중간쯤인 4대 금융지주가 가장 많이 올랐습니다. 순위상관이 0.19인데, 종목을 무작위로 섞어도 이 정도는 61% 확률로 나옵니다. 그런데 이익률 대신 ROE, 즉 자본 대비 이익으로 바꾸면 상관이 0.65로 커집니다. 은행 주가를 평가할 때 시장은 매출 대비 이익보다 자본 대비 이익을 봤다는 뜻이고, 이건 질문 5의 PBR 이야기와 연결됩니다.</aside>
 </section>
 
 <!-- 7. Q2-1 -->
@@ -225,7 +219,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     </div>
   </div>
   <p class="src">분기 말 대비 지연 중앙값: 1분기 71일, 2분기 65일, 3분기 66일. 4분기 실적은 연간 실적과 함께 바뀌어 분기 사건에서 따로 잡히지 않음.</p>
-  <aside class="notes">질문 2는 실적 발표 뒤 반응을 묻습니다. 가이드대로 실적 표가 바뀐 날을 발표일로 보고 찾았는데, 바뀐 날이 모두 분기가 끝나고 50일에서 79일 뒤였습니다. 그런데 제 수집기가 모은 증권사 보고서를 보면 실적 리뷰는 분기 끝나고 3~4주 안에 나옵니다. 9월 2일에도 2분기가 추정치로 남아 있었고, 12월 3일에도 3분기가 추정치였습니다. 그래서 표가 바뀐 날은 발표일이 아니라 발표 후 6주쯤 뒤라는 걸 먼저 확인했습니다.</aside>
 </section>
 
 <!-- 8. Q2-2 -->
@@ -248,7 +241,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     </div>
   </div>
   <div class="four" id="q2-four"></div>
-  <aside class="notes">그래서 발표일 정의를 두 가지로 놓고 비교했습니다. 통상 발표 시기, 즉 분기 말 25일 뒤를 0일로 잡으면 추정치를 넘긴 경우 0~1일에 1.7% 오르고 그 뒤로는 거의 움직이지 않습니다. 좋은 소식은 이틀이면 끝납니다. 못 미친 경우는 0~1일에 1.4% 떨어지고, 그 뒤 9일 동안 4.7% 더 빠집니다. 나쁜 소식은 천천히 반영된 셈입니다. 반면 표가 바뀐 날을 0일로 잡으면 두 그룹 모두 움직임이 없습니다. 무작위로 고른 날보다도 작습니다. 이미 6주 전에 반응이 끝났기 때문입니다. 정의 하나로 결론이 뒤집히는 사례입니다. 제 수집분에서도 BNK가 실적 직후 하루 14% 빠졌는데, 표는 끝까지 바뀌지 않았습니다.</aside>
 </section>
 
 <!-- 9. Q3 -->
@@ -266,7 +258,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     </div>
   </div>
   <div class="four" id="q3-four"></div>
-  <aside class="notes">질문 3입니다. 발표 직전 추정치와 실제 영업이익의 차이를 종목별로 놓으면 BNK와 우리금융이 평균 15% 안팎으로 가장 많이 빗나갔고, 신한과 기업은행은 3% 수준으로 가장 정확했습니다. 업종 전체로 보면 62번 중 33번 넘겨서 한쪽으로 쏠리지 않았습니다. 하지만 종목별로는 달라서, KB는 7번 중 6번 추정치를 넘었고 iM은 6번 중 4번 못 미쳤습니다. 추정치는 발표 석 달 전에 실제보다 6% 낮았다가 발표가 가까워질수록 올라왔습니다. 미국 연구에서 말하는 추정치를 조금씩 낮춰 가는 모습과는 반대였습니다.</aside>
 </section>
 
 <!-- 10. Q4 -->
@@ -288,7 +279,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     </div>
   </div>
   <div class="four" id="q4-four"></div>
-  <aside class="notes">질문 4입니다. 부채비율이 높은 은행이 더 흔들렸는지 보면 반대였습니다. 부채비율이 높을수록 하루 변동성이 오히려 작았습니다. 앞에서 말씀드렸듯 은행의 부채비율은 예금 규모라서, 높은 쪽에 4대 금융지주 같은 큰 은행이 있고 낮은 쪽에 작은 제주은행과 성장주인 카카오뱅크가 있습니다. 두 곳을 빼면 관계가 약해집니다. 시장이 급락한 날은 모든 은행이 평소보다 더 흔들렸지만, 코스피가 평균 4.9% 빠질 때 은행은 1.5% 정도만 빠졌습니다.</aside>
 </section>
 
 <!-- 11. Q5 -->
@@ -305,7 +295,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     </div>
   </div>
   <div class="four" id="q5-four"></div>
-  <aside class="notes">질문 5입니다. 2년 반 전 은행 10개 중 9개, 시가총액으로는 89%가 PBR 1 미만이었습니다. 주가가 장부상 순자산보다 싸게 팔렸다는 뜻입니다. 이 시기에 정부의 밸류업 정책과 주주환원 확대가 이어졌고, 저PBR 은행의 주가는 중앙값 기준 144% 올랐습니다. 같은 기간 시장 전체의 저PBR 종목은 오히려 4% 떨어졌으니, 은행은 특별했습니다. 그런데도 1을 넘은 건 9월 초 KB 한 곳뿐이었고, 10~11월 급락 뒤 지금은 다시 1 아래입니다. ROE가 마이너스인 은행이 없어서, 가이드의 양수·음수 비교 대신 ROE 중앙값으로 나눴고, ROE가 높은 쪽이 더 올랐습니다.</aside>
 </section>
 
 <!-- 12. 보고서와 데이터 -->
@@ -320,7 +309,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
   <div class="card soft" style="margin-top:14px;padding:10px 16px"><p class="cap">보고서 제목 예 (주주환원·신뢰·낙폭 관련)</p><table class="tight" id="rep-titles"></table></div>
   <div class="answer" style="margin-top:12px"><b>아직 판단 못 함</b><span id="rep-cons" style="font-size:16px"></span></div>
   <p class="src" id="rep-src"></p>
-  <aside class="notes">마지막으로 보고서와 데이터를 비교했습니다. 제 수집기가 모은 증권사 보고서 95건입니다. 주주환원이 은행 주가를 끌어올린다는 주장은 데이터와 맞았습니다. BNK 급락을 과민 반응이라고 본 보고서는 절반만 맞았습니다. 사흘 만에 15% 회복했지만 같은 기간 시장도 9% 올라서, 시장 대비로는 낙폭의 절반만 되돌렸습니다. 그리고 보고서는 실적 다음 날 리뷰를 내는데, 네이버 실적 표에는 6주 넘게 반영되지 않았습니다. 그래서 표가 바뀐 날을 발표일로 쓰면 은행에서는 6주 늦은 날을 잡게 됩니다.</aside>
 </section>
 
 <!-- 13. 정리 -->
@@ -348,7 +336,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     </div>
   </div>
   <p class="src">코드·데이터·이 슬라이드: github.com/sykang0225/finstat-final-project (code/bank, data/bank). 재현: python code/bank/bank_analysis.py</p>
-  <aside class="notes">정리하겠습니다. 날마다 저장한 실적 표 덕분에 실적이 언제 알려졌는지를 따질 수 있었고, 그 과정에서 표가 바뀐 날을 발표일로 쓰면 반응이 없다는 틀린 결론이 나온다는 걸 확인했습니다. 은행 주가는 이익률보다 ROE와 PBR에 반응했고, 제조업 지표를 은행에 그대로 쓰면 반대 결론이 나온다는 것도 배웠습니다. 종목 수가 적다는 한계는 무작위 기준선과 정의 바꾸기로 보완했습니다. 감사합니다.</aside>
 </section>
 
 <!-- 부록 A. 정의 메모 -->
@@ -356,7 +343,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
   <span class="chip grey">부록 A · 정의 메모 (교수님 양식)</span>
   <h1 style="font-size:28px">질문마다 핵심 양, 고른 계산법, 뺀 것, 바꾸면 달라지는 것</h1>
   <div class="card" style="margin-top:12px;padding:10px 14px"><table class="tight" id="memo"></table></div>
-  <aside class="notes">정의 메모입니다.</aside>
 </section>
 
 <!-- 부록 B. 변환 단계 -->
@@ -364,7 +350,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
   <span class="chip grey">부록 B · 표의 모양이 바뀌는 단계 (한 행의 뜻)</span>
   <h1 style="font-size:28px">원자료에서 답까지: 단계마다 한 행이 무엇인가</h1>
   <div class="card" style="margin-top:12px;padding:10px 14px"><table class="tight" id="steps"></table></div>
-  <aside class="notes">변환 단계입니다.</aside>
 </section>
 
 <!-- 부록 C. 사건 목록 -->
@@ -372,7 +357,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
   <span class="chip grey">부록 C · 실적 표가 바뀐 62건</span>
   <h1 style="font-size:28px">종목 · 분기 · 표가 바뀐 날 · 추정 오차 · 0~1일 초과수익률</h1>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px" id="events"></div>
-  <aside class="notes">사건 목록입니다.</aside>
 </section>
 
 <!-- 부록 D. 추정치 경로 (인터랙티브) -->
@@ -384,7 +368,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     <div id="q3-detail"></div>
   </div>
   <p class="src">선: 날짜별로 저장된 실적 표의 (E) 값을 실제치로 나눈 비율. 0일에 실제치(0%)로 바뀜. 선 왼쪽 끝 숫자 = 분기(연.월).</p>
-  <aside class="notes">추정치 경로입니다.</aside>
 </section>
 
 <!-- 부록 E. 결함과 보고서 -->
@@ -395,7 +378,6 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     <div class="card"><table class="tight" id="defects"></table></div>
     <div class="card"><table class="tight" id="titles"></table></div>
   </div>
-  <aside class="notes">결함 기록과 보고서 목록입니다.</aside>
 </section>
 
 </div></div>
