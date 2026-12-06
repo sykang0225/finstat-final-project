@@ -120,6 +120,14 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
 .stats3 b{display:block;font-size:17px;color:var(--blue-600)}
 .stats3 span{font-size:11.5px;color:var(--grey-700);line-height:1.35;display:block}
 </style>
+<style>
+.four.three{grid-template-columns:repeat(3,1fr)}
+.four.three div{font-size:13px}
+table.sum3 th{font-size:12px;padding:10px 6px}
+table.sum3 td{font-size:16px;padding:13px 8px}
+table.sum3 td.q{width:200px}
+table.sum3 td:last-child{color:var(--blue-700);font-weight:600}
+</style>
 
 </head>
 <body>
@@ -131,8 +139,8 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
   <span class="chip">금융통계 기말 프로젝트 · 2차 발표</span>
   <div style="margin-top:auto">
     <p style="font-size:20px;font-weight:600;color:var(--blue-500)">코스피 은행 업종 11개 종목 · 2024년 4월 ~ 2026년 12월 · 실적 표 3,421일치</p>
-    <h1 style="font-size:48px;line-height:1.25;margin-top:10px">은행 실적 표를 날마다 비교하면<br>무엇이 보이나</h1>
-    <p style="font-size:19px;margin-top:18px;color:var(--grey-700)">재무제표 질문 5개: 이익률과 주가 · 실적 발표 반응 · 추정치 오차 · 부채비율과 흔들림 · 저PBR의 2년 반</p>
+    <h1 style="font-size:48px;line-height:1.25;margin-top:10px">은행주는 왜 두 배가 됐고,<br>왜 아직 장부가치보다 싸게 팔리나</h1>
+    <p style="font-size:19px;margin-top:18px;color:var(--grey-700)">재무제표 질문 5개의 답을 은행을 둘러싼 정책과 경제 이슈로 읽는다</p>
   </div>
   <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">
     <p style="font-size:16px;color:var(--grey-800)">통계학과 202346297 강승윤</p>
@@ -161,33 +169,35 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
 </section>
 
 <!-- 2. 오늘의 답 -->
-<section class="slide" data-time="30">
-  <span class="chip">한눈에 보기 · 다섯 질문의 답</span>
-  <h1>은행 주가를 움직인 것은 이익률이 아니라 '자본으로 얼마나 벌고, 얼마나 싸게 팔렸나'였다</h1>
-  <div class="card" style="margin-top:18px;padding:6px 22px">
-    <table class="sum">
-      <tr><td class="q">1. 이익률이 높은 종목이 더 올랐나</td><td><b>아니다.</b> 영업이익률과 수익률은 관계가 없었다. 자기자본이익률(ROE)로 바꾸면 높은 종목이 더 올랐다.</td></tr>
-      <tr><td class="q">2. 실적 발표 뒤 며칠 만에 반응이 끝나나</td><td><b>좋은 실적은 이틀, 나쁜 실적은 열흘 넘게</b> 반영됐다. 실적 표가 바뀐 날은 발표 6주 뒤라 그날엔 반응이 없다.</td></tr>
-      <tr><td class="q">3. 추정치는 어디서 가장 빗나갔나</td><td><b>BNK·우리</b>(평균 15%). 업종 전체로는 한쪽으로 쏠리지 않았지만 KB는 7번 중 6번 추정치를 넘었다.</td></tr>
-      <tr><td class="q">4. 부채비율이 높으면 더 흔들렸나</td><td><b>반대다.</b> 부채비율이 높은 은행이 덜 흔들렸다. 은행의 부채는 대부분 예금이라 위험 지표로 읽으면 안 된다.</td></tr>
-      <tr><td class="q">5. PBR 1 미만 종목은 어떻게 됐나</td><td><b>10개 중 9개가 1 미만이었고, 주가는 평균 두 배</b>가 됐다. 그래도 지금 1을 넘은 종목은 없다.</td></tr>
+<section class="slide" data-time="35">
+  <span class="chip">한눈에 보기 · 데이터가 보인 것과 그것이 말해 주는 것</span>
+  <h1>은행주는 '성장하는 주식'이 아니라 '돌려주는 주식'으로 다시 평가받았다</h1>
+  <div class="card" style="margin-top:16px;padding:4px 20px">
+    <table class="sum sum3">
+      <tr><th>질문</th><th>데이터가 보인 것</th><th>그것이 말해 주는 것</th></tr>
+      <tr><td class="q">1. 이익률과 주가</td><td>이익률과는 무관, ROE가 높을수록 더 올랐다</td><td>시장은 '얼마나 버나'보다 '자본을 굴려 얼마나 돌려주나'를 샀다</td></tr>
+      <tr><td class="q">2. 실적 발표 반응</td><td>좋은 실적은 이틀, 나쁜 실적은 열흘 넘게 반영</td><td>시장은 실적 악화를 '숨은 부실'의 신호로 의심한다</td></tr>
+      <tr><td class="q">3. 추정치 오차</td><td>BNK·우리·iM에서 크게 빗나가고 KB는 늘 넘김</td><td>지방은행의 이익은 지역 경기와 부동산 PF에 묶여 있다</td></tr>
+      <tr><td class="q">4. 부채비율과 흔들림</td><td>부채비율 높아도 덜 흔들림, 하락장 −22% vs −6%</td><td>규제가 지켜 주는 이익과 배당 → 위기 때 돈이 피하는 곳</td></tr>
+      <tr><td class="q">5. 저PBR</td><td>9곳이 PBR 1 미만, 주가는 두 배, 지금 1 넘은 곳 0</td><td>밸류업이 재평가를 열었지만 PBR 1의 벽은 ROE 10%의 벽</td></tr>
     </table>
   </div>
   <p class="src">기간: 2024-04-15 ~ 2026-12-03 (교수 아카이브 ~9/2 + 내 수집분 9/3~12/3). 케이뱅크는 2026년 3월 상장이라 기간 수익률 질문(1·4·5)에서 제외.</p>
 </section>
 
 <!-- 3. 업종 위치 -->
-<section class="slide" data-time="50">
+<section class="slide" data-time="55">
   <span class="chip">1차와 연결 · 시장 안에서 은행의 위치</span>
-  <h1>은행은 구조상 시장만큼 오를 수 없다. 대신 덜 떨어진다</h1>
+  <h1>은행은 정부가 이익의 크기를 정하는 규제 산업이다</h1>
   <div class="body two" style="grid-template-columns:1fr 520px">
     <div class="card">
-      <p class="cap">은행 이익이 만들어지는 구조와, 각 칸을 묶어 두는 것</p>
+      <p class="cap">은행 이익이 만들어지는 구조와, 각 칸을 묶어 두는 규제 (이익의 90% 이상이 이자)</p>
       <div class="eq"><span class="eqb">이익</span><span class="eqo">=</span><span class="eqb">대출 잔액</span><span class="eqo">×</span><span class="eqb">NIM<small>예대금리차</small></span><span class="eqo">−</span><span class="eqb">충당금·비용</span></div>
       <ul class="plain" style="margin-top:10px">
         <li><b>대출 잔액</b>: 가계대출 총량규제로 분기마다 1~2%씩만 는다. 보고서 기준 3분기 원화대출 +1.5~1.7%.</li>
         <li><b>NIM</b>: 예금금리와 금리 경쟁에 묶여 분기마다 몇 bp씩만 움직인다. 3분기에는 오히려 2~3bp 하락.</li>
         <li><b>자본</b>: CET1 비율 13% 이상을 지켜야 해서 번 돈을 모두 대출에 굴릴 수 없다.</li>
+        <li><b>사회적 압력</b>: '이자장사' 비판 속에 금융사 교육세가 0.5%→1.0%로 올랐고(2026년 수익분부터), 가산금리 손질·상생금융 요구가 이어진다.</li>
       </ul>
       <div class="answer" style="margin-top:12px"><b>그래서</b><span style="font-size:16px">이익이 해마다 몇 %씩만 늘 수 있는 업종이라, 주가를 크게 끌어올릴 재료도 크게 끌어내릴 재료도 적다. 같은 기간 코스피는 AI 반도체의 이익 급증이 끌어올렸다 (1차: 시총 증가분의 73%가 IT).</span></div>
     </div>
@@ -199,6 +209,7 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
       </div>
     </div>
   </div>
+  <p class="src">교육세: 2025.12.2 국회 통과, 연 수익 1조 원 초과분 세율 0.5→1.0% (이투데이·비즈워치). 이자이익 비중: 비즈워치 2025.8. 대출·NIM·CET1: 중간시험 보고서(하나증권 9/14).</p>
 </section>
 
 <!-- 4. 자료 -->
@@ -215,9 +226,9 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
 </section>
 
 <!-- 6. Q1 -->
-<section class="slide" data-time="45">
+<section class="slide" data-time="50">
   <span class="chip">재무 질문 1 · 이익률과 주가 수익률</span>
-  <h1>영업이익률이 높은 은행이 더 오르지는 않았다</h1>
+  <h1>시장은 은행에 '얼마나 버나'가 아니라 '자본으로 얼마나 벌어 돌려주나'를 물었다</h1>
   <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span>영업이익률은 수익률과 관계가 없었고(ρ=0.19), 이익률을 ROE로 바꾸면 ROE가 높은 은행이 더 올랐다(ρ=0.65).</span></div>
   <div class="body two" style="grid-template-columns:1fr 330px;margin-top:12px">
     <div class="card" style="padding:12px 16px">
@@ -233,30 +244,13 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
       </dl>
     </div>
   </div>
-  <div class="four" id="q1-four"></div>
-</section>
-
-<!-- 7. Q2-1 -->
-<section class="slide" data-time="25">
-  <span class="chip">재무 질문 2 · 먼저 확인한 것: 표가 바뀐 날은 언제인가</span>
-  <h1>실적 표가 바뀐 날은 분기가 끝나고 50~79일 뒤, 실제 발표보다 6주가량 늦었다</h1>
-  <div class="body two" style="grid-template-columns:1fr 380px">
-    <div class="card"><p class="cap">은행 실적 표에서 분기 추정치(E)가 실제치로 바뀐 날: 분기 말로부터 며칠 뒤였나 (62건)</p><div id="lag-chart"></div></div>
-    <div class="card soft read">
-      <dl>
-        <dt>표가 바뀐 날을 찾은 방법</dt><dd>종목마다 날짜순으로 표를 나란히 놓고, 어떤 분기의 영업이익이 (E)에서 실제치로 처음 바뀐 날을 찾음. 직전 저장일과 14일 넘게 떨어진 30건은 날짜를 특정할 수 없어 제외.</dd>
-        <dt>실제 발표는 훨씬 빠르다</dt><dd>증권사 '2Q26 Review'는 <strong>7월 24일~8월 6일</strong>에 나왔는데, 아카이브 마지막 날(9월 2일)에도 2분기는 (E)였다. '3Q26 Review'는 <strong>10월 26일~11월 5일</strong>, 내 수집분 마지막 날(12월 3일)에도 3분기는 (E).</dd>
-        <dt>그래서</dt><dd>표가 바뀐 날 = 실적이 처음 알려진 날이 아니다. 분기보고서가 나온 뒤 표가 갱신되는 것으로 보인다.</dd>
-      </dl>
-    </div>
-  </div>
-  <p class="src">분기 말 대비 지연 중앙값: 1분기 71일, 2분기 65일, 3분기 66일. 4분기 실적은 연간 실적과 함께 바뀌어 분기 사건에서 따로 잡히지 않음.</p>
+  <div class="four three" id="q1-four"></div>
 </section>
 
 <!-- 8. Q2-2 -->
-<section class="slide" data-time="40">
+<section class="slide" data-time="50">
   <span class="chip">재무 질문 2 · 실적 발표 뒤 주가 반응</span>
-  <h1>좋은 실적은 이틀, 나쁜 실적은 열흘 넘게 주가에 반영됐다</h1>
+  <h1>좋은 소식은 이틀, 나쁜 소식은 열흘: 시장은 실적 악화를 '숨은 부실'의 신호로 읽는다</h1>
   <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span id="q2-answer"></span></div>
   <div class="body two" style="grid-template-columns:1fr 330px;margin-top:12px">
     <div class="card" style="padding:12px 16px">
@@ -272,13 +266,13 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
       </dl>
     </div>
   </div>
-  <div class="four" id="q2-four"></div>
+  <div class="four three" id="q2-four"></div>
 </section>
 
 <!-- 9. Q3 -->
-<section class="slide" data-time="40">
+<section class="slide" data-time="45">
   <span class="chip">재무 질문 3 · 추정치 오차</span>
-  <h1>추정치가 가장 많이 빗나간 곳은 BNK·우리, 가장 꾸준히 넘긴 곳은 KB였다</h1>
+  <h1>추정치가 크게 빗나간 곳은 지방은행: 이익이 지역 경기와 부동산 PF에 묶여 있다</h1>
   <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span id="q3-answer"></span></div>
   <div class="body two" style="grid-template-columns:1fr 360px;margin-top:12px">
     <div class="card" style="padding:12px 16px"><p class="cap">추정 오차 = (실제 영업이익 − 표가 바뀌기 직전 추정치) ÷ 추정치. 점 하나 = 한 분기 (오른쪽 = 실제가 추정보다 좋았음). 직전 추정치는 발표 뒤 거의 고정돼 있어 발표 직전 값과 같다 (부록 D)</p><div id="q3-chart"></div></div>
@@ -289,13 +283,13 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
       </dl>
     </div>
   </div>
-  <div class="four" id="q3-four"></div>
+  <div class="four three" id="q3-four"></div>
 </section>
 
 <!-- 10. Q4 -->
-<section class="slide" data-time="35">
+<section class="slide" data-time="40">
   <span class="chip">재무 질문 4 · 부채비율과 흔들림</span>
-  <h1>부채비율이 높은 은행이 더 흔들리지 않았다. 오히려 덜 흔들렸다</h1>
+  <h1>은행은 위기 때 돈이 피하는 곳이었다: 규제가 지켜 주는 이익과 배당 덕분이다</h1>
   <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span>부채비율과 변동성은 반대로 움직였고(ρ=−0.72), 시장 급락일에도 은행은 코스피의 3분의 1만 떨어졌다.</span></div>
   <div class="body two" style="grid-template-columns:1fr 330px;margin-top:12px">
     <div class="card" style="padding:12px 16px">
@@ -310,13 +304,13 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
       </dl>
     </div>
   </div>
-  <div class="four" id="q4-four"></div>
+  <div class="four three" id="q4-four"></div>
 </section>
 
 <!-- 11. Q5 -->
-<section class="slide" data-time="45">
+<section class="slide" data-time="50">
   <span class="chip">재무 질문 5 · PBR 1 미만 종목의 2년 반</span>
-  <h1>PBR 1 미만이던 은행 9곳, 주가는 두 배가 됐지만 지금 1을 넘은 곳은 없다</h1>
+  <h1>밸류업이 은행을 다시 평가하게 했지만, PBR 1의 벽은 'ROE 10%'의 벽이었다</h1>
   <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span id="q5-answer"></span></div>
   <div class="body two" style="grid-template-columns:1fr 380px;margin-top:12px">
     <div class="card" style="padding:12px 16px"><p class="cap">종목별 PBR 월말 값 (1 아래 = 주가가 장부상 순자산보다 싸다). 파란 선 KB, 점선 = 1</p><div id="q5-chart"></div></div>
@@ -326,11 +320,11 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
       <p style="font-size:13px;margin-top:10px" id="q5-roe"></p>
     </div>
   </div>
-  <div class="four" id="q5-four"></div>
+  <div class="four three" id="q5-four"></div>
 </section>
 
 <!-- 12. 보고서와 데이터 -->
-<section class="slide" data-time="40">
+<section class="slide" data-time="30">
   <span class="chip">보고서와 데이터 · 중간시험 때 읽은 보고서 12편과 비교</span>
   <h1>보고서가 말한 것과 데이터가 보인 것: 맞은 곳, 절반만 맞은 곳, 어긋난 곳</h1>
   <div class="body" style="grid-template-columns:1fr 1fr;gap:16px;align-content:start;margin-top:22px">
@@ -343,27 +337,46 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
 </section>
 
 <!-- 13. 정리: 얻은 것 -->
-<section class="slide" data-time="35">
-  <span class="chip">정리 · 이 분석으로 얻은 것</span>
-  <h1>은행 주가는 '얼마나 버나'보다 '자본으로 얼마나 벌고, 얼마나 싸게 팔렸나'에 반응했다</h1>
+<section class="slide" data-time="40">
+  <span class="chip">정리 · 이 분석이 말해 주는 것과 앞으로</span>
+  <h1>은행은 '성장하는 업종'에서 '정책 속에서 돌려주는 업종'으로 다시 정의됐다</h1>
   <div class="body" style="grid-template-columns:1fr 1fr;gap:16px">
     <div class="card">
-      <h3>질문을 이어 보면 보이는 것</h3>
+      <h3>다섯 질문이 함께 말해 주는 것</h3>
       <ul class="plain">
-        <li><b>질문 1 + 5</b>: 이익률은 주가와 무관했고 ROE와 PBR이 주가와 함께 움직였다. 밸류업 시기 은행의 상승은 '너무 싸게 팔리던 것이 풀린 과정'이었고, PBR이 아직 1 아래라 그 과정은 끝나지 않았다.</li>
-        <li><b>질문 2 + 3</b>: 좋은 실적은 이틀, 나쁜 실적은 열흘 넘게 반영됐다. 추정치는 업종 전체로는 공정했지만 KB는 늘 넘기고 iM은 자주 못 미쳤다.</li>
-        <li><b>질문 4 + 업종 위치</b>: 은행은 코스피의 3분의 1만 따라 움직였다. 부채비율이 아니라 회사의 크기와 성격이 흔들림을 정했다.</li>
+        <li>은행 주가는 <b>이익의 크기보다 자본의 쓰임</b>에 반응했다. 시장은 ROE와 주주환원을 샀다 (질문 1·5).</li>
+        <li>정책이 <b>양쪽에서 당긴다</b>. 밸류업·상법·배당 세제는 환원을 밀고, 교육세·가산금리·대출 규제는 이익을 누른다.</li>
+        <li>은행 안에서도 <b>양극화</b>가 진행 중이다. 대형 지주는 안정적으로 넘기고, 지방은행은 지역 경기와 PF에 흔들린다 (질문 2·3).</li>
+        <li>규제로 지켜지는 이익 덕분에 <b>하락장의 피난처</b> 역할을 했다 (질문 4).</li>
       </ul>
     </div>
     <div class="card soft">
-      <h3>왜 유용한가</h3>
+      <h3>앞으로 볼 세 가지</h3>
       <ul class="plain">
-        <li><b>은행주를 볼 때</b>: 제조업처럼 영업이익률·부채비율을 보면 틀린 결론이 나온다. ROE·PBR·베타를 본다.</li>
-        <li><b>실적 사건을 분석할 때</b>: 자료에 기록된 날과 실제로 일이 일어난 날은 다를 수 있다. 실적 표는 발표 6주 뒤에 바뀌었다. 날짜부터 확인해야 한다.</li>
-        <li><b>결과를 해석할 때</b>: 종목이 10개뿐이면 상관 하나가 한두 종목에 흔들린다. 무작위 기준선과 정의 바꾸기로 우연인지 먼저 확인한다.</li>
+        <li><b>ROE가 10%를 넘을 수 있나</b>: PBR 1의 조건. 교육세·가산금리 규제를 이겨 낼 비이자이익과 비용 절감이 필요하다.</li>
+        <li><b>돌려줄 자본이 남는가</b>: 환원의 재료는 CET1 여유. 환율과 자본규제 완화가 변수다.</li>
+        <li><b>지방은행 건전성</b>: 연체율과 PF 충당금이 지방 지주의 주가와 지역 금융을 함께 흔든다.</li>
       </ul>
     </div>
   </div>
+  <div class="answer" style="margin-top:14px"><b>내가 얻은 것</b><span style="font-size:16px">ROE와 PBR은 누구나 계산할 수 있다. 그 숫자가 왜 움직였는지는 금리·규제·정책을 함께 볼 때 읽힌다.</span></div>
+</section>
+
+<!-- 7. Q2-1 -->
+<section class="slide" data-time="0">
+  <span class="chip grey">부록 · 재무 질문 2 준비: 실적 표가 바뀐 날은 언제인가</span>
+  <h1>실적 표가 바뀐 날은 분기가 끝나고 50~79일 뒤, 실제 발표보다 6주가량 늦었다</h1>
+  <div class="body two" style="grid-template-columns:1fr 380px">
+    <div class="card"><p class="cap">은행 실적 표에서 분기 추정치(E)가 실제치로 바뀐 날: 분기 말로부터 며칠 뒤였나 (62건)</p><div id="lag-chart"></div></div>
+    <div class="card soft read">
+      <dl>
+        <dt>표가 바뀐 날을 찾은 방법</dt><dd>종목마다 날짜순으로 표를 나란히 놓고, 어떤 분기의 영업이익이 (E)에서 실제치로 처음 바뀐 날을 찾음. 직전 저장일과 14일 넘게 떨어진 30건은 날짜를 특정할 수 없어 제외.</dd>
+        <dt>실제 발표는 훨씬 빠르다</dt><dd>증권사 '2Q26 Review'는 <strong>7월 24일~8월 6일</strong>에 나왔는데, 아카이브 마지막 날(9월 2일)에도 2분기는 (E)였다. '3Q26 Review'는 <strong>10월 26일~11월 5일</strong>, 내 수집분 마지막 날(12월 3일)에도 3분기는 (E).</dd>
+        <dt>그래서</dt><dd>표가 바뀐 날 = 실적이 처음 알려진 날이 아니다. 분기보고서가 나온 뒤 표가 갱신되는 것으로 보인다.</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="src">분기 말 대비 지연 중앙값: 1분기 71일, 2분기 65일, 3분기 66일. 4분기 실적은 연간 실적과 함께 바뀌어 분기 사건에서 따로 잡히지 않음.</p>
 </section>
 
 <!-- 5. 은행 실적표 읽는 법 -->
@@ -448,6 +461,22 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
     <div class="card"><table class="tight" id="titles"></table></div>
   </div>
 </section>
+<!-- 부록 F. 이슈 출처 -->
+<section class="slide" data-time="0">
+  <span class="chip grey">부록 F · 사회·경제 이슈의 출처</span>
+  <h1 style="font-size:28px">슬라이드에 쓴 정책·이슈와 출처</h1>
+  <div class="card" style="margin-top:12px;padding:10px 14px"><table class="tight">
+    <tr><th>이슈</th><th>내용</th><th>출처</th></tr>
+    <tr><td>금융사 교육세 인상</td><td>연 수익 1조 원 초과분 세율 0.5%→1.0%, 2026년 수익분부터 적용, 2025.12.2 국회 통과</td><td>이투데이, 비즈워치(2025.12.3), 뉴스토마토</td></tr>
+    <tr><td>'이자장사' 비판과 생산적 금융</td><td>주담대 위험가중치 하한 15%→20%(2026년 1분기), 기업 주식 위험가중치 400%→250%</td><td>한국경제(2025.9.19), 금융위원회(2026.4.16)</td></tr>
+    <tr><td>은행 이익 구조</td><td>전체 이익 중 이자이익 비중 90% 이상, 밸류업 이후 1년 만에 환원율 13%p 상승</td><td>비즈워치(2025.8.20)</td></tr>
+    <tr><td>평가 잣대의 변화</td><td>은행주 가치평가 척도가 외형성장에서 자본효율성으로 이동</td><td>비즈워치(2025.11.12), 흥국증권</td></tr>
+    <tr><td>밸류업 정책의 흐름</td><td>상법 개정(이사 충실의무 확대), 배당소득 분리과세, 자사주 소각 의무화(3차 상법 개정) 추진, 금융지주 환원율 50% 시대</td><td>아시아경제(2025.10.28), 비즈워치(2026.2.25)</td></tr>
+    <tr><td>지방은행 건전성</td><td>5개 지방은행 2026년 상반기 말 연체율 평균 1.05%(전년 0.61%), 시중은행 0.3% 안팎. 지방금융 주가는 실적보다 PF 건전성에 민감</td><td>데일리안, 뉴데일리(2025.11.13), 딜사이트(2026.7.16)</td></tr>
+    <tr><td>지방금융 실적 양극화</td><td>2026년 상반기 JB 사상 최대, BNK −13.5%, iM 후퇴</td><td>머니투데이(2026.7.28)</td></tr>
+  </table></div>
+</section>
+
 
 </div></div>
 
@@ -598,7 +627,7 @@ function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=
   toggle("q1-x",v=>{st.x=v;draw()}); toggle("q1-y",v=>{st.y=v;draw()}); draw();
   const g=Q.groups;
   set("q1-groups",`이익률이 원래 높았던 5곳(${g.level.join("·")}) 평균 <strong>${fx(g.level_ret_b,0)}%</strong>, 나머지 ${fx(g.rest_level_ret_b,0)}%.<br>이익률이 가장 많이 오른 5곳(${g.change.join("·")}) 평균 <strong>${fx(g.change_ret_b,0)}%</strong>, 나머지 ${fx(g.rest_change_ret_b,0)}%. 둘 다 더 오르지 않았다. (12/3 기준, 파란 점 = 4대 금융지주)`);
-  four("q1-four",[["관찰","영업이익률 1위권 카카오뱅크 −8%, 중간인 4대 금융지주 +108~134%"],["비교 기준","수익률을 종목끼리 2만 번 무작위로 섞은 분포"],["왜 그런가","은행 매출(이자수익)은 금리 따라 부풀어 이익률은 금리 수준을 반영한다. 은행은 자본으로 값을 매기므로 ROE가 주가와 맞물린다"],["확인","ROE로 바꾸면 ρ=0.65, 기간을 12/3로 늘려도 영업이익률은 관계없음(ρ=−0.05)"]]);
+  four("q1-four",[["데이터가 보인 것","이익률 1위권 카카오뱅크 −8%, 이익률이 중간인 4대 지주 +108~134%. 잣대를 ROE로 바꾸면 순위상관 0.19 → 0.65"],["왜 그런가","은행 이익의 90% 이상이 이자라 매출·이익률은 금리를 따라 출렁인다. 밸류업 이후 시장의 잣대가 외형 성장에서 자본효율(ROE)과 주주환원으로 옮겨 갔다"],["그래서 앞으로","금리가 올라 이자이익이 늘어도 주가로 바로 이어지지 않는다. ROE를 올려 더 돌려줄 수 있느냐가 은행 주가를 정한다"]]);
 })();
 
 /* ---------- 7. 질문 2: 지연 ---------- */
@@ -638,7 +667,7 @@ function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=
   };
   toggle("q2-def",draw); draw("proxy");
   set("q2-plac",Q.placebo_abs01_median.toFixed(2));
-  four("q2-four",[["관찰","표가 바뀐 날 기준 0~1일 움직임 중앙값 "+Q.event_abs01_median+"%p, 통상 발표 시기 기준 "+Q.proxy.abs01_median+"%p"],["비교 기준","같은 종목에서 날짜만 무작위로 고른 2,000번: "+Q.placebo_abs01_median+"%p"],["왜 그런가","리뷰는 발표 다음 날, 표는 분기보고서(분기 말 45일 이내) 뒤 갱신. 나쁜 실적은 충당금처럼 다음 분기로 이어질 원인이 많아 천천히 반영된 것으로 보인다"],["확인","0일을 30거래일(약 6주) 앞당기면 넘김−못 미침 0~1일 차이가 "+fx(Q.shift[0][2])+" → "+fx(Q.shift[3][2])+"%p로 가장 커짐 (부록 A)"]]);
+  four("q2-four",[["데이터가 보인 것","넘김: 0~1일 "+fx(Q.proxy.seg_beat.day01)+"%p 뒤 멈춤. 못 미침: "+fx(Q.proxy.seg_miss.day01)+"%p 뒤 9일간 "+fx(Q.proxy.seg_miss.after)+"%p 더. 무작위 날짜의 같은 구간은 "+fx(Q.placebo_seg.after)+"%p"],["왜 그런가","2025~26년 은행 실적을 깎은 것은 주로 부동산 PF·자영업 대출의 충당금이었다. 충당금은 한 번으로 끝나지 않는 경우가 많아, 시장은 다음 분기까지 의심을 거두지 않는다"],["그래서 앞으로","이익의 크기만큼 '믿을 수 있는 이익인가'가 중요하다. 연체율·충당금 같은 건전성 지표가 실적 발표의 핵심 변수가 된다"]]);
 })();
 
 /* ---------- 9. 질문 3 ---------- */
@@ -659,7 +688,7 @@ function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=
   set("q3-answer",`발표 직전 추정치와의 차이(절댓값 중앙값)는 ${rows[0][0]} ${rows[0][1]}%·${rows[1][0]} ${rows[1][1]}%로 가장 컸고, ${rows.at(-1)[0]} ${rows.at(-1)[1]}%로 가장 작았다.`);
   set("q3-dir",`62번 중 <strong>${Q.positive}번</strong>(${(Q.positive/Q.n*100).toFixed(0)}%) 실제가 추정보다 좋았다. 반반이라면 이 정도 차이는 ${(Q.binom_p*100).toFixed(0)}% 확률로 나온다 → 업종 전체로는 쏠림 없음. 종목별로는 KB ${kb.filter(x=>x>0).length}/${kb.length}번 넘김, iM ${im.filter(x=>x<0).length}/${im.length}번 못 미침.`);
   $("q3-path").innerHTML=`<table class="mini" style="margin:4px 0"><tr><th>발표 전</th>${Q.path.filter(p=>p[1]!==null).map(p=>`<th class="r">${p[0]}일</th>`).join("")}</tr><tr><td>추정−실제</td>${Q.path.filter(p=>p[1]!==null).map(p=>`<td class="r">${fx(p[1])}%</td>`).join("")}</tr><tr><td>건수</td>${Q.path.filter(p=>p[1]!==null).map(p=>`<td class="r">${p[2]}</td>`).join("")}</tr></table>`;
-  four("q3-four",[["관찰","BNK·우리 15% 안팎, 신한·기업 3% 수준. 62번 중 33번 넘김"],["비교 기준","넘김과 못 미침이 반반인 경우(이항분포)"],["왜 그런가","대형 지주는 이익원이 은행·증권·카드로 나뉘어 안정적이고, 지방 지주는 한 지역 경기와 충당금에 이익이 흔들린다"],["확인","가장 처음 본 추정치로 바꾸면 오차 중앙값 "+Q.median_abs_last+"% → "+Q.median_abs_first+"% (처음 추정은 발표 약 "+Math.round(Q.median_first_days)+"일 전)"]]);
+  four("q3-four",[["데이터가 보인 것","추정 오차 BNK 15%·우리 14%·iM 10%, 신한·기업 3%. KB는 7번 중 6번 넘김, iM은 6번 중 4번 미달"],["왜 그런가","지방은행 연체율은 2026년 상반기 평균 1.05%로 1년 새 0.44%p 상승(시중은행 0.3% 안팎). 지역 경기와 PF 충당금이 분기마다 다르게 터진다. 대형 지주는 은행·증권·카드로 이익원이 나뉜다"],["그래서 앞으로","대형 지주와 지방 지주의 격차가 커진다. 지방 지주 주가는 실적보다 PF 건전성에 흔들리고, 지역 기업·주민이 기댈 지역 금융이 약해질 수 있다"]]);
 })();
 
 /* ---------- 10. 질문 4 ---------- */
@@ -673,7 +702,7 @@ function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=
   const R=Q.rows;
   set("q4-crash",`급락일 = 코스피 하루 ${Q.crash_cut}% 이하 (${Q.n_crash_days}일). 그날 코스피 평균 <strong>${Q.kospi_vol_crash}%</strong>, 은행 평균 <strong>${mean(R.map(r=>r.mean_crash)).toFixed(1)}%</strong>. 하루 변동성은 모든 은행에서 급락일이 더 컸다 (평균 ${mean(R.map(r=>r.vol_norm)).toFixed(1)}% → ${mean(R.map(r=>r.vol_crash)).toFixed(1)}%).`);
   set("q4-nosmall",Q.corr_no_small.vol.rho.toFixed(2));
-  four("q4-four",[["관찰","부채비율 상위(우리·iM·하나) 변동성 2.0~2.3%, 하위(카카오뱅크·JB·제주) 2.5~3.8%"],["비교 기준","변동성을 종목끼리 무작위로 섞은 분포 (p="+Q.corr.vol.p+")"],["왜 그런가","은행 부채는 대부분 예금이라 부채비율은 규모를 뜻한다. 위험은 자본비율(CET1)로 관리되고, 출렁임은 회사 크기와 성격이 정한다"],["확인","베타·급락 구간 수익률로 바꾸면 관계 없음, 2023년 부채비율로 바꿔도 ρ="+Q.corr23.vol.rho]]);
+  four("q4-four",[["데이터가 보인 것","부채비율이 높을수록 덜 흔들림(ρ=−0.72). 급락일 코스피 평균 "+Q.kospi_vol_crash+"%일 때 은행 "+mean(R.map(r=>r.mean_crash)).toFixed(1)+"%, 10~11월 하락장 "+fx(Q.kospi_crash_win,0)+"% vs "+fx(mean(R.map(r=>r.crash_win)),0)+"%"],["왜 그런가","은행 부채는 예금이라 부채비율이 높다는 건 '크고 안정적'이라는 뜻이다. 이익은 금리·규제 안에서 움직여 급변하지 않고, 배당소득 분리과세에 맞춰 배당을 늘리며 배당 투자자에게 매력이 커졌다"],["그래서 앞으로","하락장에서는 피난처, AI 반도체 같은 성장 장세에서는 소외되는 업종이다. 제조업의 부채비율로 은행 위험을 재면 거꾸로 읽는다"]]);
 })();
 
 /* ---------- 11. 질문 5 ---------- */
@@ -692,7 +721,7 @@ function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=
    <tr><td>해소(KB) vs 그대로 (→9/2)</td><td class="r"><b>${fx(low.find(r=>r.name==="KB").ret_a)}%</b> vs ${fx(median(low.filter(r=>r.name!=="KB").map(r=>r.ret_a)))}%</td><td class="r">—</td></tr>`;
   set("q5-roe",`ROE가 음수인 은행이 <b>${Q.n_roe_neg}곳</b>이라 가이드의 양수·음수 비교는 할 수 없었다. 대신 2023년 ROE 중앙값(${Q.roe_median}%)으로 나누면 높은 ${Q.roe_hi.length}곳 평균 <b>${fx(Q.roe_hi_ret_b,0)}%</b>, 낮은 ${Q.roe_lo.length}곳 ${fx(Q.roe_lo_ret_b,0)}% (12/3까지).`);
   set("q5-answer",`시작 때 ${Q.n_low}곳(시총 ${Math.round(Q.cap_low_share)}%)이 PBR 1 미만. 주가는 중앙값 ${fx(median(low.map(r=>r.ret_b)),0)}% 올랐지만 1을 넘은 건 9월 초 KB뿐, 12월엔 0곳.`);
-  four("q5-four",[["관찰","저PBR 은행 9곳 PBR 평균 "+mean(low.map(r=>r.pbr0)).toFixed(2)+" → "+mean(low.map(r=>r.pbr_a)).toFixed(2)+" (9/2) → "+mean(low.map(r=>r.pbr_b)).toFixed(2)+" (12/3)"],["비교 기준","같은 기간 시장의 저PBR 종목 "+comma(m.n_low)+"개: 1 넘은 비율 "+m.resolved+"%, 수익률 중앙값 "+fx(m.median_ret)+"%"],["왜 그런가","ROE 8~9%로는 시장이 요구하는 수익률을 넘기 어려워 싸게 팔렸다. 주주환원으로 PBR은 올랐지만 ROE는 2년간 0~1.6%p만 올랐고, 가장 많이 오른 KB(8.4→10.0%)만 1을 넘었다"],["확인","끝을 9/2로 하면 KB 1곳 해소, 12/3으로 늘리면 0곳 (10~11월 급락)"]]);
+  four("q5-four",[["데이터가 보인 것","시작 때 9곳 PBR 1 미만(시총 89%), 주가 중앙값 +103%. 1을 넘은 건 ROE가 8.4→10.0%로 오른 KB뿐(9월 초), 지금은 0곳. 시장의 저PBR 종목은 "+fx(m.median_ret)+"%"],["왜 그런가","밸류업(2024) → 상법 개정·배당소득 분리과세(2025) → 자사주 소각 의무화로 환원율 50% 시대가 열렸다. 하지만 ROE는 2년간 0~1.6%p만 올라 시장이 요구하는 수익률을 넘지 못했다"],["그래서 앞으로","1을 넘으려면 ROE가 올라야 하는데 교육세 인상·가산금리 손질은 ROE를 누른다. 자본규제 완화로 CET1 여유가 생기면 환원은 늘 수 있다. 정책이 양쪽에서 당긴다"]]);
 })();
 
 /* ---------- 12. 보고서와 데이터 ---------- */
