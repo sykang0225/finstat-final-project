@@ -103,6 +103,13 @@ table.mini td,table.mini th{font-size:13px;padding:4px 6px}
 table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;line-height:1.4}
 </style>
 <style>.card svg{max-width:100%;height:auto} table.sum td{font-size:17px;padding:16px 6px}</style>
+<style>
+.gloss{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.gloss div{background:var(--grey-50);border-radius:var(--radius-l);padding:16px 16px;min-height:150px}
+.gloss .t{font-size:17px;font-weight:700;color:var(--grey-900);margin-bottom:4px}
+.gloss p{font-size:14px;line-height:1.55;color:var(--grey-800)}
+.gloss .ex{margin-top:4px;color:var(--blue-600);font-weight:600}
+</style>
 
 </head>
 <body>
@@ -120,6 +127,26 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
   <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end">
     <p style="font-size:16px;color:var(--grey-800)">통계학과 202346297 강승윤</p>
     <p class="src" style="margin:0">→ / 스페이스: 다음 장 · 버튼이 있는 그림은 눌러서 정의를 바꿔 볼 수 있음</p>
+  </div>
+</section>
+
+<!-- 1-1. 용어 -->
+<section class="slide" data-time="35">
+  <span class="chip grey">처음 보는 분을 위해 · 이 발표에 나오는 용어</span>
+  <h1>열두 개 용어만 알면 끝까지 따라올 수 있다</h1>
+  <div class="gloss">
+    <div><p class="t">장부가치 (순자산)</p><p>회사 장부의 자산에서 부채를 뺀 것. 오늘 회사를 정리하면 주주에게 돌아갈 몫.</p></div>
+    <div><p class="t">PBR</p><p>주가 ÷ 1주당 장부가치. <b>1보다 작으면 장부가치보다 싸게</b> 거래된다는 뜻.</p><p class="ex">KB 0.48 (2024.4) → 1.01 (2026.9)</p></div>
+    <div><p class="t">ROE</p><p>순이익 ÷ 자기자본. 주주가 맡긴 돈으로 1년에 몇 %를 벌었나.</p><p class="ex">2023년 JB 12.2%, 제주 1.0%</p></div>
+    <div><p class="t">영업이익률</p><p>영업이익 ÷ 매출액. 은행의 매출액은 이자·수수료 등을 더한 '영업수익'.</p><p class="ex">2023년 카카오뱅크 19.2%, 하나 6.7%</p></div>
+    <div><p class="t">부채비율</p><p>부채 ÷ 자기자본. 은행은 고객 예금이 부채라서 모두 1,000%가 넘는다.</p><p class="ex">2025년 우리 1,489%, 카카오뱅크 1,032%</p></div>
+    <div><p class="t">추정치 (E)</p><p>실적이 나오기 전 증권사들이 예상한 값. 실적 표에서 (E)가 붙은 칸이고, 실적이 나오면 실제치로 바뀐다.</p></div>
+    <div><p class="t">밸류업 프로그램</p><p>2024년 2월 정부가 내놓은 저PBR 해소 정책. 배당·자사주 소각 같은 주주환원을 늘리도록 유도했다.</p></div>
+    <div><p class="t">주주환원율</p><p>번 돈 중 배당과 자사주 매입·소각으로 주주에게 돌려준 비율. 보고서에 자주 나오는 '50%'가 이것.</p></div>
+    <div><p class="t">초과수익률</p><p>종목 수익률 − 코스피 수익률. 시장 전체가 움직인 만큼을 빼고 남은 그 종목만의 움직임 (%p).</p></div>
+    <div><p class="t">변동성 · 베타</p><p>변동성: 하루 수익률이 얼마나 출렁이나(표준편차). 베타: 코스피가 1% 움직일 때 몇 % 따라 움직이나.</p><p class="ex">은행 베타 평균 0.33</p></div>
+    <div><p class="t">순위상관 ρ</p><p>두 값의 순서가 얼마나 같이 가나. 1 = 순서가 똑같음, 0 = 상관없음, −1 = 정반대.</p></div>
+    <div><p class="t">무작위 기준선 (p)</p><p>값을 무작위로 섞어 수천~수만 번 다시 계산했을 때 지금만큼의 결과가 나올 확률. 작을수록 우연이 아니다.</p></div>
   </div>
 </section>
 
@@ -311,27 +338,51 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
   <p class="src" id="rep-src"></p>
 </section>
 
-<!-- 13. 정리 -->
-<section class="slide" data-time="40">
-  <span class="chip">정리 · 이 분석이 왜 유용한가</span>
-  <h1>날마다 저장한 실적 표는 '언제 알려졌나'를 알려 준다</h1>
+<!-- 13. 정리: 얻은 것 -->
+<section class="slide" data-time="45">
+  <span class="chip">정리 · 이 분석으로 얻은 것</span>
+  <h1>은행 주가는 '얼마나 버나'보다 '자본으로 얼마나 벌고, 얼마나 싸게 팔렸나'에 반응했다</h1>
   <div class="body" style="grid-template-columns:1fr 1fr;gap:16px">
     <div class="card">
-      <h3>얻은 것</h3>
+      <h3>질문을 이어 보면 보이는 것</h3>
       <ul class="plain">
-        <li>은행 주가는 이익률보다 <b>ROE와 PBR</b>, 즉 자본을 얼마나 잘 쓰고 얼마나 싸게 팔렸나에 반응했다.</li>
-        <li>좋은 실적은 <b>이틀</b>, 나쁜 실적은 <b>열흘 넘게</b> 주가에 반영된다. 표가 바뀐 날로 분석하면 반응이 없다는 틀린 결론이 나온다.</li>
-        <li>추정치의 정확도는 <b>종목마다 성격</b>이 있다. KB는 꾸준히 넘기고 BNK·iM은 자주 못 미친다.</li>
-        <li>제조업 지표(부채비율)를 은행에 그대로 쓰면 <b>반대 결론</b>이 나온다.</li>
+        <li><b>질문 1 + 5</b>: 이익률은 주가와 무관했고 ROE와 PBR이 주가와 함께 움직였다. 밸류업 시기 은행의 상승은 '너무 싸게 팔리던 것이 풀린 과정'이었고, PBR이 아직 1 아래라 그 과정은 끝나지 않았다.</li>
+        <li><b>질문 2 + 3</b>: 좋은 실적은 이틀, 나쁜 실적은 열흘 넘게 반영됐다. 추정치는 업종 전체로는 공정했지만 KB는 늘 넘기고 iM은 자주 못 미쳤다.</li>
+        <li><b>질문 4 + 업종 위치</b>: 은행은 코스피의 3분의 1만 따라 움직였다. 부채비율이 아니라 회사의 크기와 성격이 흔들림을 정했다.</li>
       </ul>
     </div>
     <div class="card soft">
+      <h3>왜 유용한가</h3>
+      <ul class="plain">
+        <li><b>은행주를 볼 때</b>: 제조업처럼 영업이익률·부채비율을 보면 틀린 결론이 나온다. ROE·PBR·베타를 본다.</li>
+        <li><b>실적 사건을 분석할 때</b>: 자료에 기록된 날과 실제로 일이 일어난 날은 다를 수 있다. 실적 표는 발표 6주 뒤에 바뀌었다. 날짜부터 확인해야 한다.</li>
+        <li><b>결과를 해석할 때</b>: 종목이 10개뿐이면 상관 하나가 한두 종목에 흔들린다. 무작위 기준선과 정의 바꾸기로 우연인지 먼저 확인한다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 14. 한계와 다음 -->
+<section class="slide" data-time="20">
+  <span class="chip grey">한계와 다음 단계</span>
+  <h1>확실하지 않은 것과, 자료를 더 모으면 확인할 수 있는 것</h1>
+  <div class="body" style="grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card soft">
       <h3>한계</h3>
       <ul class="plain">
-        <li>종목이 10개 안팎이라 상관 하나가 종목 한두 개에 크게 흔들린다. 그래서 무작위 기준선과 정의 바꾸기를 함께 봤다.</li>
-        <li>'통상 발표 시기'는 분기 말 +25일로 정한 근사값이다. 종목별 실제 발표일을 넣으면 더 정확해진다. 못 미친 경우의 하락 지속은 29건이라 확신하기 이르다.</li>
+        <li>종목이 10개 안팎이라 상관 하나가 종목 한두 개에 크게 흔들린다.</li>
+        <li>'통상 발표 시기'는 분기 말 +25일로 정한 근사값이다. 못 미친 경우의 하락 지속은 29건이라 확신하기 이르다.</li>
         <li>종가만 써서 배당이 빠졌다. 고배당인 은행의 실제 수익은 이보다 크다.</li>
         <li>9/3~10/12 코스피 종가가 없어 그 구간은 시장 대비 계산에서 빠졌다.</li>
+        <li>중간시험 보고서 대신 수집기가 모은 증권사 보고서 95건과 비교했다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>다음 단계</h3>
+      <ul class="plain">
+        <li>증권사 '실적 리뷰' 날짜로 종목별 실제 발표일을 만들어 질문 2·3을 다시 계산한다.</li>
+        <li>수집기를 계속 돌려 3분기 실적 표가 언제 바뀌는지 확인한다 (12/3까지 미반영).</li>
+        <li>배당을 넣은 총수익률로 질문 1·5를 다시 본다.</li>
       </ul>
     </div>
   </div>
@@ -620,7 +671,8 @@ function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=
    <tr><td>시작 때 PBR 1 미만</td><td class="r"><b>${Q.n_low}/${Q.n}</b> (시총 ${Q.cap_low_share}%)</td><td class="r">${m.share_low}%</td></tr>
    <tr><td>9/2까지 1을 넘은 비율</td><td class="r"><b>${Q.bank_resolved_a_pct}%</b> (KB)</td><td class="r">${m.resolved}%</td></tr>
    <tr><td>12/3에 1 이상</td><td class="r"><b>${Q.resolved_b.length}곳</b></td><td class="r">—</td></tr>
-   <tr><td>수익률 중앙값 (→9/2)</td><td class="r"><b>${fx(Q.bank_median_ret_a)}%</b></td><td class="r">${fx(m.median_ret)}%</td></tr>`;
+   <tr><td>수익률 중앙값 (→9/2)</td><td class="r"><b>${fx(Q.bank_median_ret_a)}%</b></td><td class="r">${fx(m.median_ret)}%</td></tr>
+   <tr><td>해소(KB) vs 그대로 (→9/2)</td><td class="r"><b>${fx(low.find(r=>r.name==="KB").ret_a)}%</b> vs ${fx(median(low.filter(r=>r.name!=="KB").map(r=>r.ret_a)))}%</td><td class="r">—</td></tr>`;
   set("q5-roe",`ROE가 음수인 은행이 <b>${Q.n_roe_neg}곳</b>이라 가이드의 양수·음수 비교는 할 수 없었다. 대신 2023년 ROE 중앙값(${Q.roe_median}%)으로 나누면 높은 ${Q.roe_hi.length}곳 평균 <b>${fx(Q.roe_hi_ret_b,0)}%</b>, 낮은 ${Q.roe_lo.length}곳 ${fx(Q.roe_lo_ret_b,0)}% (12/3까지).`);
   set("q5-answer",`시작 때 ${Q.n_low}곳(시총 ${Math.round(Q.cap_low_share)}%)이 PBR 1 미만. 주가는 중앙값 ${fx(median(low.map(r=>r.ret_b)),0)}% 올랐지만 1을 넘은 건 9월 초 KB뿐, 12월엔 0곳.`);
   four("q5-four",[["관찰","저PBR 은행 9곳 PBR 평균 "+mean(low.map(r=>r.pbr0)).toFixed(2)+" → "+mean(low.map(r=>r.pbr_a)).toFixed(2)+" (9/2) → "+mean(low.map(r=>r.pbr_b)).toFixed(2)+" (12/3)"],["비교 기준","같은 기간 시장의 저PBR 종목 "+comma(m.n_low)+"개: 1 넘은 비율 "+m.resolved+"%, 수익률 중앙값 "+fx(m.median_ret)+"%"],["그래서","밸류업 시기의 은행은 시장의 저PBR 종목과 달랐다. 그래도 '싸다'는 평가는 남아 있다"],["확인","끝을 9/2로 하면 KB 1곳 해소, 12/3으로 늘리면 0곳 (10~11월 급락)"]]);
