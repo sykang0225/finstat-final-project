@@ -127,6 +127,11 @@ table.sum3 th{font-size:12px;padding:10px 6px}
 table.sum3 td{font-size:16px;padding:13px 8px}
 table.sum3 td.q{width:200px}
 table.sum3 td:last-child{color:var(--blue-700);font-weight:600}
+.q1h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:4px}
+.q1h b{font-size:15px;color:var(--grey-900)}
+.q1h span{font-size:15px;font-weight:700}
+.q1v{margin:2px 0 0;font-size:12.5px;color:var(--grey-700);line-height:1.4}
+.q1note{margin:6px 2px 0;font-size:11.5px;color:var(--grey-600)}
 </style>
 
 </head>
@@ -226,24 +231,26 @@ table.sum3 td:last-child{color:var(--blue-700);font-weight:600}
 </section>
 
 <!-- 6. Q1 -->
-<section class="slide" data-time="50">
+<section class="slide" data-time="55">
   <span class="chip">재무 질문 1 · 이익률과 주가 수익률</span>
-  <h1>시장은 은행에 '얼마나 버나'가 아니라 '자본으로 얼마나 벌어 돌려주나'를 물었다</h1>
-  <div class="answer" style="margin-top:12px"><b>한 줄 결론</b><span>영업이익률은 수익률과 관계가 없었고(ρ=0.19), 이익률을 ROE로 바꾸면 ROE가 높은 은행이 더 올랐다(ρ=0.65).</span></div>
-  <div class="body two" style="grid-template-columns:1fr 330px;margin-top:12px">
-    <div class="card" style="padding:12px 16px">
-      <div class="ctl" id="q1-x"><span>가로축</span><button data-v="m23" class="on">영업이익률 2023</button><button data-v="dm">이익률 변화 23→25</button><button data-v="roe23">ROE 2023</button></div>
-      <div class="ctl" id="q1-y"><span>기간 끝</span><button data-v="ret_a" class="on">2026-09-02 (아카이브)</button><button data-v="ret_b">2026-12-03 (수집분까지)</button></div>
-      <div id="q1-chart"></div>
+  <h1>이익률이 똑같이 19%인데 JB는 두 배 반, 카카오뱅크는 마이너스. 둘을 가른 것은 ROE였다</h1>
+  <div class="answer" style="margin-top:10px"><b>한 줄 결론</b><span>영업이익률 순서와 주가 상승 순서는 관계가 없었다. ROE 순서로 바꾸면 ROE가 높은 은행이 더 올랐다.</span></div>
+  <div class="ctl" id="q1-y" style="margin-top:10px"><span>수익률 기간</span><button data-v="ret_a" class="on">2024-04-15 → 2026-09-02</button><button data-v="ret_b">2024-04-15 → 2026-12-03</button></div>
+  <div class="body two" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:6px">
+    <div class="card" style="padding:10px 14px">
+      <div class="q1h"><b>① 영업이익률로 줄 세우면</b><span id="q1-rho-l"></span></div>
+      <div class="ctl" id="q1-x"><span>가로축</span><button data-v="m23" class="on">2023년 이익률</button><button data-v="dm">이익률 변화 23→25</button></div>
+      <div id="q1-chart-l"></div>
+      <p class="q1v" id="q1-v-l"></p>
     </div>
-    <div class="card soft read">
-      <dl>
-        <dt>지금 고른 정의의 답</dt><dd id="q1-stat"></dd>
-        <dt>그림 읽는 법</dt><dd>점 하나 = 종목 하나. 오른쪽일수록 이익률이 높고, 위쪽일수록 2024-04-15 이후 많이 올랐다.</dd>
-        <dt>원래 높았던 종목 vs 올라간 종목</dt><dd id="q1-groups"></dd>
-      </dl>
+    <div class="card" style="padding:10px 14px">
+      <div class="q1h"><b>② ROE로 줄 세우면</b><span id="q1-rho-r"></span></div>
+      <div class="ctl"><span>가로축</span><button class="on">2023년 ROE</button></div>
+      <div id="q1-chart-r"></div>
+      <p class="q1v" id="q1-v-r"></p>
     </div>
   </div>
+  <p class="q1note">ρ(순위상관): 가로축 순서와 세로축 순서가 얼마나 같은지. 1이면 똑같고 0이면 무관. 점 = 10종목(케이뱅크는 2026년 상장이라 제외), 파란 점 = 4대 금융지주.</p>
   <div class="four three" id="q1-four"></div>
 </section>
 
@@ -618,16 +625,33 @@ function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=
 (()=>{
   const Q=D.q1, st={x:"m23",y:"ret_a"};
   const xl={m23:"2023년 영업이익률 (%)",dm:"영업이익률 변화 2023→2025 (%p)",roe23:"2023년 ROE (%)"};
-  const yl={ret_a:"2024-04-15 → 2026-09-02 수익률 (%)",ret_b:"2024-04-15 → 2026-12-03 수익률 (%)"};
+  const col=r=>r.name==="JB"?C.green:r.name==="카카오뱅크"?C.red:null;
+  const one=(side,xk)=>{
+    const pts=Q.rows.map(r=>({x:r[xk],y:r[st.y],label:r.name,hl:r.kind==="대형 금융지주",color:col(r)}));
+    const {s,X,Y}=scatter("q1-chart-"+side,pts,{w:540,h:205,pad:[10,24,36,54],xlab:xl[xk],ylab:"주가 수익률 (%)",yfmt:v=>v+"%"});
+    const c=Q.corr[xk+"|"+st.y], strong=c.rho>=0.5;
+    // 최소제곱 추세선: 기울기가 눈에 보이게
+    const n=pts.length,mx=mean(pts.map(p=>p.x)),my=mean(pts.map(p=>p.y));
+    const k=pts.reduce((a,p)=>a+(p.x-mx)*(p.y-my),0)/pts.reduce((a,p)=>a+(p.x-mx)**2,0);
+    const xa=Math.min(...pts.map(p=>p.x)),xb=Math.max(...pts.map(p=>p.x));
+    el("line",{x1:X(xa),y1:Y(my+k*(xa-mx)),x2:X(xb),y2:Y(my+k*(xb-mx)),stroke:strong?C.blue:C.grey3,"stroke-width":2,"stroke-dasharray":"6 4"},s);
+    const jb=Q.rows.find(r=>r.name==="JB"),kb=Q.rows.find(r=>r.name==="카카오뱅크");
+    if(xk==="m23"){ // 같은 이익률인데 수익률 차이
+      const xx=X(jb.m23)+26;
+      el("line",{x1:xx,x2:xx,y1:Y(jb[st.y]),y2:Y(kb[st.y]),stroke:C.red,"stroke-width":1.5,"marker-end":""},s);
+      text(s,xx-6,(Y(jb[st.y])+Y(kb[st.y]))/2,`차이 ${(jb[st.y]-kb[st.y]).toFixed(0)}%p`,{"font-size":12,fill:C.red,"font-weight":700,"text-anchor":"end"});
+    }
+    const lab=c.p<0.1?"높을수록 더 올랐다":strong?"방향은 같지만 약해짐":"관계 없음";
+    set("q1-rho-"+side,`<span style="color:${strong?C.blue:C.grey5}">ρ = ${c.rho.toFixed(2)} · ${lab}</span>`);
+    return c;
+  };
   const draw=()=>{
-    scatter("q1-chart",Q.rows.map(r=>({x:r[st.x],y:r[st.y],label:r.name,hl:r.kind==="대형 금융지주"})),{w:780,h:280,xlab:xl[st.x],ylab:"수익률 (%)",yfmt:v=>v+"%"});
-    const c=Q.corr[st.x+"|"+st.y];
-    set("q1-stat",`순위상관 <strong>ρ = ${c.rho.toFixed(2)}</strong> (종목 ${c.n}개)<br>${verdict(c)}`);
+    const cl=one("l",st.x), cr=one("r","roe23");
+    set("q1-v-l",st.x==="m23"?`JB와 카카오뱅크는 이익률이 둘 다 19%인데 수익률은 정반대다. ${verdict(cl)}.`:`이익률이 많이 오른 은행도 더 오르지 않았다. ${verdict(cl)}.`);
+    set("q1-v-r",`같은 두 은행이 ROE에서는 양 끝(JB 12.2%, 카카오뱅크 6.0%)으로 갈린다. ${verdict(cr)}.`);
   };
   toggle("q1-x",v=>{st.x=v;draw()}); toggle("q1-y",v=>{st.y=v;draw()}); draw();
-  const g=Q.groups;
-  set("q1-groups",`이익률이 원래 높았던 5곳(${g.level.join("·")}) 평균 <strong>${fx(g.level_ret_b,0)}%</strong>, 나머지 ${fx(g.rest_level_ret_b,0)}%.<br>이익률이 가장 많이 오른 5곳(${g.change.join("·")}) 평균 <strong>${fx(g.change_ret_b,0)}%</strong>, 나머지 ${fx(g.rest_change_ret_b,0)}%. 둘 다 더 오르지 않았다. (12/3 기준, 파란 점 = 4대 금융지주)`);
-  four("q1-four",[["데이터가 보인 것","이익률 1위권 카카오뱅크 −8%, 이익률이 중간인 4대 지주 +108~134%. 잣대를 ROE로 바꾸면 순위상관 0.19 → 0.65"],["왜 그런가","은행 이익의 90% 이상이 이자라 매출·이익률은 금리를 따라 출렁인다. 밸류업 이후 시장의 잣대가 외형 성장에서 자본효율(ROE)과 주주환원으로 옮겨 갔다"],["그래서 앞으로","금리가 올라 이자이익이 늘어도 주가로 바로 이어지지 않는다. ROE를 올려 더 돌려줄 수 있느냐가 은행 주가를 정한다"]]);
+  four("q1-four",[["데이터가 보인 것","9/2까지 이익률 1위 카카오뱅크는 −12%, 이익률이 중간인 4대 지주는 +144~162%. ROE로 줄 세우면 순위상관이 0.19에서 0.65로 올라간다(10종목이라 확정이 아닌 방향)"],["왜 그런가","은행 이익의 90% 이상이 이자라 이익률은 금리를 따라 오르내린다. 카카오뱅크처럼 이익률이 높아도 자본이 크면 ROE는 낮다. 밸류업 이후 시장은 자본효율과 주주환원을 보기 시작했다"],["그래서 앞으로","금리가 올라 이자이익이 늘어도 주가로 바로 이어지지 않는다. ROE를 올려 더 돌려줄 수 있느냐가 은행 주가를 정한다"]]);
 })();
 
 /* ---------- 7. 질문 2: 지연 ---------- */
