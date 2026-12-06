@@ -325,16 +325,15 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
 </section>
 
 <!-- 12. 보고서와 데이터 -->
-<section class="slide" data-time="50">
-  <span class="chip">보고서와 데이터 · 내 수집기가 모은 증권사 보고서 95건과 비교</span>
+<section class="slide" data-time="55">
+  <span class="chip">보고서와 데이터 · 중간시험 때 읽은 보고서 12편과 비교</span>
   <h1>보고서가 말한 것과 데이터가 보인 것: 맞은 곳, 절반만 맞은 곳, 어긋난 곳</h1>
-  <div class="body" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
-    <div class="card"><span class="tag bank">맞음</span><h3 style="margin-top:8px">"주주환원 확대가 은행 주가를 끌어올린다"</h3><p style="margin-top:8px;font-size:14px">7~11월 보고서 제목 다수가 '총주주환원율 50%'를 강조. 데이터에서도 주가와 함께 움직인 것은 이익률(질문 1)이 아니라 ROE와 PBR 해소(질문 5)였고, 저PBR 은행은 시장의 저PBR 종목(중앙값 −4%)과 전혀 다른 길(+144%)을 갔다.</p></div>
-    <div class="card"><span class="tag" style="background:oklch(0.96 0.05 85);color:oklch(0.5 0.12 75)">절반만 맞음</span><h3 style="margin-top:8px">"BNK 급락은 과민 반응, 낙폭 과대" (10/27, 3곳)</h3><p style="margin-top:8px;font-size:14px" id="rep-bnk"></p></div>
-    <div class="card"><span class="tag" style="background:oklch(0.95 0.04 30);color:oklch(0.5 0.15 30)">어긋남</span><h3 style="margin-top:8px">실적이 알려진 날 ≠ 실적 표가 바뀐 날</h3><p style="margin-top:8px;font-size:14px" id="rep-lag"></p></div>
+  <div class="body" style="grid-template-columns:1fr 1fr;gap:16px;align-content:start;margin-top:22px">
+    <div class="card"><span class="tag bank">맞음</span><h3 style="margin-top:8px">기업은행 주주환원: "CET1 11.65%라 매력 낮다" (하나증권 10/12)</h3><p style="margin-top:6px;font-size:14px" id="rep-ibk"></p></div>
+    <div class="card"><span class="tag" style="background:oklch(0.95 0.04 30);color:oklch(0.5 0.15 30)">어긋남</span><h3 style="margin-top:8px">"은행주의 하락 방어력은 일시적" (하나증권 10/19)</h3><p style="margin-top:6px;font-size:14px" id="rep-def"></p></div>
+    <div class="card"><span class="tag" style="background:oklch(0.96 0.05 85);color:oklch(0.5 0.12 75)">절반만 맞음</span><h3 style="margin-top:8px">"JB는 높은 마진과 수익성으로 평가받는다" (교보증권 7/24)</h3><p style="margin-top:6px;font-size:14px" id="rep-jb"></p></div>
+    <div class="card"><span class="tag" style="background:oklch(0.95 0.04 30);color:oklch(0.5 0.15 30)">어긋남</span><h3 style="margin-top:8px">실적이 알려진 날 ≠ 실적 표가 바뀐 날</h3><p style="margin-top:6px;font-size:14px" id="rep-lag"></p></div>
   </div>
-  <div class="card soft" style="margin-top:14px;padding:10px 16px"><p class="cap">보고서 제목 예 (주주환원·신뢰·낙폭 관련)</p><table class="tight" id="rep-titles"></table></div>
-  <div class="answer" style="margin-top:12px"><b>아직 판단 못 함</b><span id="rep-cons" style="font-size:16px"></span></div>
   <p class="src" id="rep-src"></p>
 </section>
 
@@ -374,7 +373,7 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
         <li>'통상 발표 시기'는 분기 말 +25일로 정한 근사값이다. 못 미친 경우의 하락 지속은 29건이라 확신하기 이르다.</li>
         <li>종가만 써서 배당이 빠졌다. 고배당인 은행의 실제 수익은 이보다 크다.</li>
         <li>9/3~10/12 코스피 종가가 없어 그 구간은 시장 대비 계산에서 빠졌다.</li>
-        <li>중간시험 보고서 대신 수집기가 모은 증권사 보고서 95건과 비교했다.</li>
+        <li>보고서가 중심으로 다룬 NIM(순이자마진)·CET1 비율은 실적 표에 없어 데이터로 확인하지 못했다.</li>
       </ul>
     </div>
     <div class="card">
@@ -383,6 +382,7 @@ table.tight td,table.tight th{padding:4px 6px;font-size:12px;vertical-align:top;
         <li>증권사 '실적 리뷰' 날짜로 종목별 실제 발표일을 만들어 질문 2·3을 다시 계산한다.</li>
         <li>수집기를 계속 돌려 3분기 실적 표가 언제 바뀌는지 확인한다 (12/3까지 미반영).</li>
         <li>배당을 넣은 총수익률로 질문 1·5를 다시 본다.</li>
+        <li>중간시험 때 모르던 'NIM 반등 시점'을 은행 공시의 분기 NIM으로 확인해 본다.</li>
       </ul>
     </div>
   </div>
@@ -680,13 +680,13 @@ function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=
 
 /* ---------- 12. 보고서와 데이터 ---------- */
 (()=>{
-  const R=D.reports, b=R.bnk_calc;
-  set("rep-bnk",`10/23→10/26 BNK <b>${fx(b.drop)}%</b>(코스피 ${fx(b.k_drop)}%). 사흘 뒤 10/29까지 ${fx(b.rebound)}% 회복했지만 같은 기간 코스피도 ${fx(b.k_rebound)}% 올랐다. 시장 대비로는 ${fx(b.ex_drop)}%p 빠지고 ${fx(b.ex_rebound)}%p만 되돌렸다.`);
-  set("rep-lag",`보고서는 2분기 실적을 <b>${R.q2_review_dates[0].slice(5).replace("-","/")}~${R.q2_review_dates[1].slice(5).replace("-","/")}</b>, 3분기 실적을 <b>${R.q3_review_dates[0].slice(5).replace("-","/")}~${R.q3_review_dates[1].slice(5).replace("-","/")}</b>에 리뷰했다. 네이버 실적 표는 9/2에도 2분기가, 12/3에도 3분기가 (E) 추정치였다. 아카이브 62건의 표 변경은 분기 말 50~79일 뒤.`);
-  const c=R.consensus, ups=c.map(x=>x[5]);
-  set("rep-cons",`12/2 기준 ${c.length}개 종목 모두 '매수' 의견(평균 ${mean(c.map(x=>x[3])).toFixed(1)}/5), 목표주가는 12/3 종가보다 ${Math.min(...ups).toFixed(0)}~${Math.max(...ups).toFixed(0)}% 위. 맞았는지는 이후 주가를 더 모아야 알 수 있다.`);
-  $("rep-titles").innerHTML=D.reports.titles.filter(r=>/주주환원|신뢰|낙폭/.test(r[3])).slice(0,6).map(r=>`<tr><td>${r[0].slice(5)}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
-  set("rep-src",`보고서: 내 수집기의 research.csv (Npay 종목별 리서치 목록) ${R.first}~${R.last}, 증권사 ${R.brokers}곳 ${R.n}건. 목표주가: consensus.csv. 주가: 수집분 종가.`);
+  const R=D.reports, q1=Object.fromEntries(D.q1.rows.map(r=>[r.name,r])), q5=Object.fromEntries(D.q5.rows.map(r=>[r.name,r])), q4=D.q4;
+  const ibk=q5["기업"], others=D.q5.rows.filter(r=>r.pbr0<1&&r.name!=="기업"&&r.name!=="제주");
+  set("rep-ibk",`유안타증권(7/9)은 'PBR 0.6배까지 회복 가능'으로 봤다. 데이터: 기업은행 PBR ${ibk.pbr0.toFixed(2)} → ${ibk.pbr_a.toFixed(2)} (9/2) → ${ibk.pbr_b.toFixed(2)} (12/3)로 0.6에 못 미쳤고, 수익률 ${fx(ibk.ret_a)}%로 다른 저PBR 은행(중앙값 ${fx(median(others.map(r=>r.ret_a)))}%)보다 낮았다. 중간시험에서 하나증권 쪽이 설득력 있다고 쓴 판단이 맞았다.`);
+  set("rep-def",`보고서 시점의 한 주(코스피 −14.5%, 은행 −2.9%) 이후에도 방어력은 이어졌다. 10/13~11/25 코스피 <b>${fx(q4.kospi_crash_win)}%</b>, 은행 평균 <b>${fx(mean(q4.rows.map(r=>r.crash_win)))}%</b>. 2년 반 전체로도 코스피 급락일에 은행은 평균 ${mean(q4.rows.map(r=>r.mean_crash)).toFixed(1)}%(코스피 ${q4.kospi_vol_crash}%)로 일시적이지 않았다 (질문 4).`);
+  set("rep-jb",`JB의 영업이익률(${q1.JB.m23}%)과 ROE(${q1.JB.roe23}%)는 은행 중 최상위이고, 수익률도 ${fx(q1.JB.ret_a)}%로 상위였다. 하지만 영업이익률이 같은 수준(${q1["카카오뱅크"].m23}%)인 카카오뱅크는 ${fx(q1["카카오뱅크"].ret_a)}%였다. 주가와 함께 간 것은 마진이 아니라 ROE였다 (질문 1).`);
+  set("rep-lag",`보고서는 2분기 실적을 <b>${R.q2_review_dates[0].slice(5).replace("-","/")}~${R.q2_review_dates[1].slice(5).replace("-","/")}</b>, 3분기를 <b>${R.q3_review_dates[0].slice(5).replace("-","/")}~${R.q3_review_dates[1].slice(5).replace("-","/")}</b>에 리뷰했다. 네이버 실적 표는 9/2에도 2분기가, 12/3에도 3분기가 (E)였다. 아카이브 62건의 표 변경은 분기 말 50~79일 뒤 (질문 2).`);
+  set("rep-src",`중간시험 보고서 12편: 하나증권 은행 Weekly(9/14, 10/19), 종목보고서 KB·신한·하나·우리·기업·BNK·iM(하나증권), 기업(유안타), JB·카카오뱅크(교보). 실적 리뷰 날짜: 내 수집기가 모은 증권사 보고서 ${R.n}건(${R.first}~${R.last}). 보고서 시점의 한 주 수치는 하나증권 10/19 원문.`);
 })();
 
 /* ---------- 부록 A. 정의 메모 ---------- */
