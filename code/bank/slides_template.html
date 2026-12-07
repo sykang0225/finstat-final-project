@@ -450,13 +450,19 @@ table.sum3 td:last-child{color:var(--blue-700);font-weight:600}
 
 <!-- 부록 D. 추정치 경로 (인터랙티브) -->
 <section class="slide" data-time="0">
-  <span class="chip grey">부록 D · 종목을 골라 추정치 수정 경로 보기</span>
-  <h1 style="font-size:28px">같은 분기의 영업이익 추정치가 발표 전 어떻게 바뀌었나</h1>
+  <span class="chip grey">부록 D · 질문 3 보충: 종목별로 추정치가 얼마나 빗나갔나</span>
+  <h1 style="font-size:28px">종목을 고르면, 분기마다 실제 영업이익이 추정치보다 얼마나 좋았는지(나빴는지) 보인다</h1>
   <div class="card" style="margin-top:12px;padding:12px 16px">
     <div class="ctl" id="q3-pick"></div>
+    <div class="legend" style="display:flex;gap:18px;font-size:13px;color:var(--grey-700);margin:4px 0 2px">
+      <span><b style="color:var(--green,#1a7f4b)">●</b> 실제가 추정보다 좋았던 분기</span>
+      <span><b style="color:#e5484d">●</b> 실제가 추정보다 나빴던 분기</span>
+      <span>○ 처음 저장된 추정치 기준 → ● 발표 직전 추정치 기준</span>
+    </div>
     <div id="q3-detail"></div>
+    <p id="q3-sum" style="margin:4px 0 0;font-size:14px;color:var(--grey-800)"></p>
   </div>
-  <p class="src">선: 날짜별로 저장된 실적 표의 (E) 값을 실제치로 나눈 비율. 0일에 실제치(0%)로 바뀜. 선 왼쪽 끝 숫자 = 분기(연.월).</p>
+  <p class="src">세로축 = (실제 영업이익 − 추정치) ÷ 추정치. 0보다 위면 실적이 기대보다 좋았다는 뜻. 추정치는 날짜별로 저장된 실적 표의 (E) 값. 빈 원과 꽉 찬 원이 가까우면 발표 전 몇 달 동안 추정치가 거의 고쳐지지 않았다는 뜻이다. 빠진 분기는 표가 바뀐 날을 특정하지 못해 제외했다(부록 C).</p>
 </section>
 
 <!-- 부록 E. 결함과 보고서 -->
@@ -792,24 +798,32 @@ function toggle(id,cb){const box=$(id);box.querySelectorAll("button").forEach(b=
   $("events").querySelectorAll("td,th").forEach(c=>{c.style.fontSize="11px";c.style.padding="1px 4px"});
 })();
 
-/* ---------- 부록 D. 추정치 경로 ---------- */
+/* ---------- 부록 D. 종목별 추정 오차 ---------- */
 (()=>{
   const P=D.q3.paths, names=Object.keys(P);
   $("q3-pick").innerHTML=`<span>종목</span>`+names.map((n,i)=>`<button data-v="${n}" class="${i?"":"on"}">${n}</button>`).join("");
+  const err=(a,est)=>(a/est-1)*100;
   const draw=n=>{
     $("q3-detail").innerHTML="";
-    const evs=P[n], w=1140,h=380,l=60,r=150,t=14,b=34, s=svg("q3-detail",w,h);
-    const pts=evs.flatMap(e=>e.hist.map(([d,v])=>[(Date.parse(d)-Date.parse(e.date))/864e5,(v/e.actual-1)*100]));
-    const x0=Math.min(-100,...pts.map(p=>p[0])), y0=Math.min(-20,...pts.map(p=>p[1])), y1=Math.max(20,...pts.map(p=>p[1]));
-    const X=v=>l+(v-x0)/(0-x0)*(w-l-r), Y=v=>t+(y1-v)/(y1-y0)*(h-t-b);
-    for(let v=Math.ceil(y0/10)*10;v<=y1;v+=10){el("line",{x1:l,x2:w-r,y1:Y(v),y2:Y(v),stroke:v===0?C.grey5:C.grey},s);text(s,l-8,Y(v)+4,(v>0?"+":"")+v+"%",{"text-anchor":"end","font-size":12,fill:C.grey5})}
-    for(let v=Math.ceil(x0/30)*30;v<=0;v+=30) text(s,X(v),h-b+18,v+"일",{"text-anchor":"middle","font-size":12,fill:C.grey5});
-    text(s,w-r+8,Y(0)+4,"실제치",{"font-size":12,fill:C.grey7,"font-weight":700});
-    const pal=[C.blue,C.red,C.green,C.orange,C.blueD,C.grey7,"oklch(0.55 0.15 300)"];
-    evs.forEach((e,i)=>{const p=e.hist.map(([d,v])=>[(Date.parse(d)-Date.parse(e.date))/864e5,(v/e.actual-1)*100]);
-      el("path",{d:p.map((q,j)=>(j?"L":"M")+X(q[0])+" "+Y(q[1])).join(" ")+` L${X(0)} ${Y(0)}`,fill:"none",stroke:pal[i%7],"stroke-width":2},s);
-      text(s,X(p[0][0])-4,Y(p[0][1])+4,e.period.slice(2).replace("-","."),{"text-anchor":"end","font-size":11,fill:pal[i%7],"font-weight":700});});
-    text(s,(l+w-r)/2,h-2,"표가 바뀐 날까지 남은 날 (달력)  ·  세로축: (그날의 추정치 ÷ 실제치 − 1)",{"text-anchor":"middle","font-size":12,fill:C.grey7});
+    const ev=P[n].map(e=>({q:`${e.period.slice(2,4)}년 ${+e.period.slice(5)/3}Q`,first:err(e.actual,e.hist[0][1]),last:err(e.actual,e.hist.at(-1)[1])}));
+    const w=1140,h=330,l=64,r=20,t=24,b=34, s=svg("q3-detail",w,h);
+    const vals=ev.flatMap(e=>[e.first,e.last]), lim=Math.max(20,Math.ceil((Math.max(...vals.map(Math.abs))+4)/10)*10);
+    const bw=(w-l-r)/ev.length, X=i=>l+bw*(i+0.5);
+    const stp=lim>40?20:10, L=Math.ceil(lim/stp)*stp, Y=v=>t+(L-v)/(2*L)*(h-t-b);
+    for(let v=-L;v<=L;v+=stp){el("line",{x1:l,x2:w-r,y1:Y(v),y2:Y(v),stroke:v===0?C.grey5:C.grey,"stroke-width":v===0?1.5:1},s);text(s,l-8,Y(v)+4,(v>0?"+":"")+v+"%",{"text-anchor":"end","font-size":12,fill:C.grey5})}
+    text(s,l+4,Y(L)+12,"기대보다 좋았다 ↑",{"font-size":12,fill:C.green,"font-weight":600});
+    text(s,l+4,Y(-L)-4,"기대보다 나빴다 ↓",{"font-size":12,fill:C.red,"font-weight":600});
+    ev.forEach((e,i)=>{
+      const c=e.last>=0?C.green:C.red;
+      el("rect",{x:X(i)-bw*0.18,width:bw*0.36,y:Math.min(Y(0),Y(e.last)),height:Math.abs(Y(e.last)-Y(0)),rx:4,fill:c,opacity:0.18},s);
+      el("line",{x1:X(i),x2:X(i),y1:Y(e.first),y2:Y(e.last),stroke:C.grey3,"stroke-width":1.5,"stroke-dasharray":"3 3"},s);
+      el("circle",{cx:X(i),cy:Y(e.first),r:6,fill:"white",stroke:C.grey5,"stroke-width":1.5},s);
+      el("circle",{cx:X(i),cy:Y(e.last),r:7,fill:c,stroke:"white","stroke-width":1.5},s);
+      text(s,X(i)+12,Y(e.last)+4,fx(e.last)+"%",{"font-size":13,fill:c,"font-weight":700});
+      text(s,X(i),h-b+20,e.q,{"text-anchor":"middle","font-size":13,fill:C.grey7,"font-weight":600});
+    });
+    const up=ev.filter(e=>e.last>=0).length, med=median(ev.map(e=>Math.abs(e.last)));
+    set("q3-sum",`<b>${n}</b>: ${ev.length}분기 중 실제가 추정보다 좋았던 분기 <b>${up}개</b>, 나빴던 분기 <b>${ev.length-up}개</b>. 빗나간 크기(절댓값) 중앙값 <b>${med.toFixed(1)}%</b>.`);
   };
   toggle("q3-pick",draw); draw(names[0]);
 })();
