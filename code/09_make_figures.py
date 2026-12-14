@@ -196,7 +196,7 @@ ax.plot(xs, pr["path_miss"], color=RED, lw=2.2, marker="o", ms=4, label=f"추정
 ax.axvline(0, color=DARK, lw=0.8, ls="--")
 ax.axhline(0, color=DARK, lw=0.8)
 ax.set_xticks(range(-10, 11, 2))
-ax.set_xlabel("발표일(분기 말 +25일, 4분기는 +38일)로부터 거래일")
+ax.set_xlabel("발표일(분기 말 +25일)로부터 거래일")
 ax.set_ylabel("누적 초과 수익률 (%, 코스피 차감)")
 ax.legend()
 ax.set_title("나쁜 실적은 발표 뒤에도 9거래일 동안 4.66%p 더 떨어졌다")

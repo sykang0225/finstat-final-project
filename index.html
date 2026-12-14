@@ -24,32 +24,27 @@ pre{background:var(--g1);border-radius:12px;padding:14px;overflow:auto;font-size
 <body><main>
 <div class="card">
   <span class="chip">금융통계 (2026-2) · 기말 프로젝트</span>
-  <h1>한국 주식시장 2년 반 (2024.04 ~ 2026.09)</h1>
-  <p>통계학과 강승윤 · 교수 아카이브의 네이버 금융 원본 HTML 2,403,074개를 직접 읽어 코스피·코스닥 전 종목을 WICS 10개 업종으로 분석</p>
-  <a class="btn" href="slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_2%EC%B0%A8.html">2차 발표 슬라이드 열기 (은행)</a>
-  <a class="btn sub" href="slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_1%EC%B0%A8.html">1차 발표 슬라이드 열기</a>
+  <h1>한국 주식시장 2년 반과 은행 업종</h1>
+  <p>전북대 통계학과 강승윤 · 네이버 금융 원본 HTML 2,403,074개로 코스피·코스닥 전 종목을 분석하고(1차), 직접 만든 Npay 일일 수집기 자료를 붙여 은행 업종 11개 종목의 실적과 주가를 분석했다(2차).</p>
+  <a class="btn" href="https://github.com/sykang0225/finstat-final-project/blob/main/report/report.md">최종 보고서</a>
+  <a class="btn sub" href="slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_2%EC%B0%A8.html">2차 발표 (은행)</a>
+  <a class="btn sub" href="slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_1%EC%B0%A8.html">1차 발표 (전체 시장)</a>
+  <a class="btn sub" href="dashboard/">수집기 대시보드</a>
   <a class="btn sub" href="https://github.com/sykang0225/finstat-final-project">코드·데이터 저장소</a>
 </div>
 <div class="card">
-  <h2>주요 결과</h2>
+  <h2>아홉 질문의 결론</h2>
   <table>
-    <tr><td>1. 시가총액</td><td>상장사 시총 2,572조 → 5,848조 원(+127%). 증가분의 73%가 IT, 삼성전자·SK하이닉스 두 종목이 61.5%. 상위 30 이탈 10개 중 4개는 시총이 늘었지만 시장보다 덜 올라 밀려남</td></tr>
-    <tr><td>2. 업종 수익률</td><td>업종 간 퍼짐 가운데값 12.7 → 39.0%p. 시총 가중 1위 IT(+180.9%)가 동일 가중으로는 5위(+19.6%)</td></tr>
-    <tr><td>3. 업종 동조</td><td>업종 간 평균 상관: 급변일 0.82 vs 보통일 0.36. 급변일 53일 중 48일이 2026년</td></tr>
-    <tr><td>4. 거래량</td><td>급증 전 5일 +1.8%, 급증 후 20일 −0.8%(가운데값). 급증 종목 최다일은 2026-03-04 폭락일</td></tr>
+    <tr><td>공통 1. 시총 순위</td><td>상위 30 중 20개 유지 = 무작위 기준선(20.2개) 수준. 새로 든 10개 중 8개가 IT·산업재</td></tr>
+    <tr><td>공통 2. 업종 격차</td><td>누적 수익률 표준편차 12.7 → 39.0%p. IT·산업재·에너지가 격차의 대부분. 동일 가중이면 1위가 산업재</td></tr>
+    <tr><td>공통 3. 업종 동조</td><td>급변일 상관 0.82 vs 보통일 0.36, 변동성 보정(Forbes·Rigobon) 뒤 급변일 0.29</td></tr>
+    <tr><td>공통 4. 거래량</td><td>급증은 상승 뒤에 나왔고(전 5일 +1.8%), 이후 20일 수익률은 기준선보다 낮음</td></tr>
+    <tr><td>재무 1. 이익률</td><td>영업이익률과 수익률 ρ=0.19, ROE와는 ρ=0.65</td></tr>
+    <tr><td>재무 2. 발표 반응</td><td>좋은 실적은 이틀(+1.69%p), 나쁜 실적은 열흘 넘게(추가 −4.66%p) 반영</td></tr>
+    <tr><td>재무 3. 추정 오차</td><td>BNK·우리·iM에서 가장 크게 빗나감, 방향 쏠림 없음(62건 중 33건 상회)</td></tr>
+    <tr><td>재무 4. 부채비율</td><td>부채비율 높은 은행이 덜 흔들림(ρ=−0.72). 은행 부채비율은 위험이 아니라 규모</td></tr>
+    <tr><td>재무 5. 저PBR</td><td>9곳 중 주가 두 배, PBR 1 넘은 곳은 ROE 10%에 닿은 KB 하나</td></tr>
   </table>
-</div>
-<div class="card">
-  <h2>저장소 구성과 재현</h2>
-  <table>
-    <tr><td><a href="https://github.com/sykang0225/finstat-final-project/tree/main/code">code/</a></td><td>원본 추출(extract), 1·2주차 분석(week1·week2), 기말 분석(final: wics.py, analysis.py, build_slides.py)</td></tr>
-    <tr><td><a href="https://github.com/sykang0225/finstat-final-project/tree/main/code/bank">code/bank/</a></td><td>2차 발표(은행): 아카이브 실적 표 추출, 재무제표 질문 1~5 분석(bank_analysis.py), 슬라이드 생성</td></tr>
-    <tr><td><a href="https://github.com/sykang0225/finstat-final-project/tree/main/data">data/</a></td><td>거래일별 종목 표 550개, 날짜 품질표, 실적 표 전환 목록, 분석 결과(final/analysis.json)</td></tr>
-    <tr><td><a href="https://github.com/sykang0225/finstat-final-project#readme">README</a></td><td>분석 규칙(정의 메모), 자료 결함 처리, 재현 명령</td></tr>
-  </table>
-  <pre>python code/final/analysis.py --daily data/enriched_daily --sessions data/week2/tables/sessions.csv \
-  --kospi data/week1/kospi_reference.csv --start 2024-04-15 --end 2026-09-02 --out data/final/analysis.json</pre>
-  <p>Python 3.10 이상, 표준 라이브러리만 사용.</p>
 </div>
 </main></body>
 </html>
