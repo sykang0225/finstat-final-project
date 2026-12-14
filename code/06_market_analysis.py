@@ -15,7 +15,7 @@ python code/06_market_analysis.py --daily data/processed/daily_stocks --sessions
 import argparse, csv, gzip, io, json, math, statistics as st, sys, tempfile
 from collections import defaultdict, Counter
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "lib"))
@@ -147,9 +147,9 @@ buf = io.StringIO()
 wr = csv.DictWriter(buf, fieldnames=list(sector_rows[0])); wr.writeheader(); wr.writerows(sector_rows)
 a.out.parent.mkdir(parents=True, exist_ok=True)
 sector_zip = a.out.with_name("wics_sector_daily.zip")
-with ZipFile(sector_zip, "w") as z:
-    z.writestr("sector_daily.csv", buf.getvalue())
-    z.writestr("sessions.csv", sessions_text)
+with ZipFile(sector_zip, "w") as z:   # 날짜를 고정해 다시 돌려도 같은 파일이 나오게 한다
+    for name, text in (("sector_daily.csv", buf.getvalue()), ("sessions.csv", sessions_text)):
+        z.writestr(ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0)), text)
 S = sector_summary(sector_zip)
 daily = defaultdict(dict)
 for r in sector_rows:
