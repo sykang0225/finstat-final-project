@@ -263,7 +263,7 @@ $$CR_{s,T} = \prod_{t \le T}(1 + R_{s,t}) - 1, \qquad D_T = \sqrt{\frac{1}{K}\su
 
 **3) 정의.**
 
-$$\bar\rho = \frac{2}{K(K-1)}\sum_{a<b}\rho_{a,b}, \qquad \rho^{*} = \frac{\rho}{\sqrt{1 + \delta\,(1-\rho^2)}}, \qquad \delta = \frac{\operatorname{Var}(R_m \mid \text{급변일})}{\operatorname{Var}(R_m \mid \text{보통일})} - 1$$
+$$\bar\rho = \frac{2}{K(K-1)}\sum_{a<b}\rho_{a,b}, \qquad \rho^{*} = \frac{\rho}{\sqrt{1 + \delta\,(1-\rho^2)}}, \qquad \delta = \frac{\mathrm{Var}(R_m \mid \text{급변일})}{\mathrm{Var}(R_m \mid \text{보통일})} - 1$$
 
 - $\rho_{a,b}$는 업종 $a, b$의 일간 시총가중 수익률(공통 2의 $R_{s,t}$) 피어슨 상관이다. $K = 10$이라 쌍은 45개다.
 - 급변일: 코스피 하루 수익률 절댓값이 524일 중 상위 10%(|$R_m$| ≥ 3.76%)인 53일. 보통일은 나머지 471일.
@@ -312,7 +312,7 @@ $$\bar\rho = \frac{2}{K(K-1)}\sum_{a<b}\rho_{a,b}, \qquad \rho^{*} = \frac{\rho}
 
 **3) 정의.**
 
-$$S_{i,t} = \mathbb{1}\!\left[\frac{V_{i,t}}{\operatorname{median}(V_{i,t-20}, \dots, V_{i,t-1})} \ge c\right], \qquad CR_{i,t+1:t+h} = \frac{P_{i,t+h}}{P_{i,t}} - 1, \qquad h = 5, 10, 20$$
+$$S_{i,t} = \mathbb{1}\!\left[\frac{V_{i,t}}{\mathrm{median}(V_{i,t-20}, \dots, V_{i,t-1})} \ge c\right], \qquad CR_{i,t+1:t+h} = \frac{P_{i,t+h}}{P_{i,t}} - 1, \qquad h = 5, 10, 20$$
 
 - $c = 2$를 기본, $c = 3$을 비교로 썼다. 직전 20일과 이후 20일이 모두 끊김 없이 이어진 종목-일만 썼다(중간에 결측일, 가격 불연속, $|r| > 35\%$가 있으면 제외).
 - 급증 전 5일 수익률 $P_{i,t-1}/P_{i,t-6} - 1$도 함께 보았다.
@@ -499,7 +499,7 @@ $$e_{i,q} = \frac{\text{실제}_{i,q} - E_{i,q}(t^{*}_{\text{표}} - 1)}{\left|E
 
 **3) 정의.**
 
-$$\text{부채비율}_i = \frac{\text{부채총계}_i}{\text{자본총계}_i} \times 100, \qquad \sigma_i = \operatorname{sd}(r_{i,t}), \qquad \sigma_i^{\text{급락}} = \operatorname{sd}(r_{i,t} \mid R_{m,t} \le q_{0.10})$$
+$$\text{부채비율}_i = \frac{\text{부채총계}_i}{\text{자본총계}_i} \times 100, \qquad \sigma_i = \mathrm{sd}(r_{i,t}), \qquad \sigma_i^{\text{급락}} = \mathrm{sd}(r_{i,t} \mid R_{m,t} \le q_{0.10})$$
 
 - 부채비율은 2025년 연간 값(비교로 2023년 값).
 - 변동성은 2024-04-15~12/3 일간 수익률의 표준편차다. 급락일은 코스피 하루 수익률이 하위 10%(−2.28% 이하)인 62일이다.
