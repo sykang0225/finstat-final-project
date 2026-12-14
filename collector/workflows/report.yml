@@ -1,0 +1,91 @@
+name: Daily bank report
+
+on:
+  workflow_run:
+    workflows: [Daily bank collect]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-bank-report
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE_WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install report dependency
+        run: python -m pip install -r requirements-report.txt -r requirements-dashboard.txt
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+      - name: Check archive and report handoff
+        run: python -m unittest discover -s tests -v
+      - name: Build Markdown and PNG report
+        run: python build_report.py
+      - name: Update README coverage
+        run: python update_readme.py
+      - name: Render Quarto dashboard
+        run: |
+          quarto render index.qmd
+          touch docs/.nojekyll
+      - name: Commit daily report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports README.md docs
+          if git diff --cached --quiet; then
+            echo "Report is already current."
+            exit 0
+          fi
+          git commit -m "Update daily bank report"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+      - name: Publish dashboard-only repository
+        env:
+          DASHBOARD_DEPLOY_KEY: ${{ secrets.DASHBOARD_DEPLOY_KEY }}
+        run: |
+          test -n "$DASHBOARD_DEPLOY_KEY"
+          install -d -m 700 "$RUNNER_TEMP/dashboard-ssh"
+          printf '%s\n' "$DASHBOARD_DEPLOY_KEY" > "$RUNNER_TEMP/dashboard-ssh/deploy_key"
+          chmod 600 "$RUNNER_TEMP/dashboard-ssh/deploy_key"
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/dashboard-ssh/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/dashboard-ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/dashboard-ssh/known_hosts"
+          public_dir="$RUNNER_TEMP/public-dashboard"
+          git clone git@github.com:sykang0225/bank-stock-dashboard.git "$public_dir"
+          mkdir -p "$public_dir/docs"
+          cp -a docs/. "$public_dir/docs/"
+          git -C "$public_dir" config user.name "github-actions[bot]"
+          git -C "$public_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$public_dir" add docs
+          if git -C "$public_dir" diff --cached --quiet; then
+            echo "Public dashboard is already current."
+            exit 0
+          fi
+          git -C "$public_dir" commit -m "Update public bank dashboard"
+          git -C "$public_dir" push origin HEAD:main
+      - name: Create a failure notification
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="은행주 보고서·대시보드 실패 · 실행 ${{ github.run_id }}"
+          body="@sykang0225 보고서 또는 대시보드 갱신 중 문제가 발생했습니다.
+
+          실행 기록: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh issue create --title "$title" --body "$body" || echo "::warning::Could not create failure issue; inspect this workflow run."

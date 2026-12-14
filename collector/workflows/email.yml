@@ -1,0 +1,49 @@
+name: Daily bank email
+
+on:
+  workflow_run:
+    workflows: [Daily bank collect]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: daily-bank-email
+  cancel-in-progress: false
+
+jobs:
+  send:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Send archived CSV ZIP through Gmail
+        env:
+          BANK_CRAWLER_EMAIL_TO: ${{ secrets.GMAIL_ADDRESS }}
+          BANK_CRAWLER_EMAIL_FROM: ${{ secrets.GMAIL_ADDRESS }}
+          BANK_CRAWLER_SMTP_HOST: smtp.gmail.com
+          BANK_CRAWLER_SMTP_PORT: '587'
+          BANK_CRAWLER_SMTP_USER: ${{ secrets.GMAIL_ADDRESS }}
+          BANK_CRAWLER_SMTP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          SOURCE_WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: python send_archive_email.py
+      - name: Create a failure notification
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="은행주 Gmail 발송 실패 · 실행 ${{ github.run_id }}"
+          body="@sykang0225 메일 발송에 문제가 발생했습니다. 수집된 자료와 보고서는 별도 작업에서 보관됩니다.
+
+          실행 기록: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh issue create --title "$title" --body "$body" || echo "::warning::Could not create failure issue; inspect this workflow run."

@@ -1,0 +1,121 @@
+---
+title: "Npay 코스피 은행업종 관측"
+format:
+  dashboard:
+    theme: cosmo
+    orientation: rows
+    scrolling: true
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+from pathlib import Path
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from dashboard_data import load_dashboard_data
+
+observations, manifest = load_dashboard_data(Path("data/bank"))
+history = pd.DataFrame(observations)
+latest_date = manifest["snapshot_date"]
+latest = history[history["trade_date"] == latest_date].copy()
+latest = latest.sort_values("market_cap_trillion", ascending=False)
+market_cap_sum = latest["market_cap_trillion"].sum()
+is_intraday = latest["market_status"].eq("OPEN").any()
+```
+
+**자료 거래일:** `{python} latest_date` · **최종 수집:** `{python} manifest["collection_finished"]`
+
+Npay 증권의 코스피 은행 업종 분류를 사용합니다. 은행·금융지주·인터넷은행이 함께 포함됩니다. `{python} "장중 관측값이므로 종가로 해석하지 마세요." if is_intraday else "마감 후 관측한 자료입니다."`
+
+## Row {height=18%}
+
+```{python}
+#| content: valuebox
+#| title: "분석 종목"
+#| icon: bank
+#| color: primary
+dict(value=f"{len(latest)}개")
+```
+
+```{python}
+#| content: valuebox
+#| title: "11종목 시가총액 합계 (조 원)"
+#| icon: graph-up
+#| color: info
+dict(value=f"{market_cap_sum:,.1f}조")
+```
+
+```{python}
+#| content: valuebox
+#| title: "보관한 거래일"
+#| icon: calendar3
+#| color: secondary
+dict(value=f"{history['trade_date'].nunique()}일")
+```
+
+## Row {height=47%}
+
+```{python}
+#| title: "종목별 시가총액 · 최신 거래일"
+fig = px.bar(
+    latest.sort_values("market_cap_trillion"),
+    x="market_cap_trillion", y="name", orientation="h",
+    hover_data={"code": True, "price_krw": ":,.0f", "change_pct": ":+.2f", "market_cap_trillion": ":.2f"},
+    labels={"market_cap_trillion": "시가총액 (조 원)", "name": "종목", "price_krw": "가격 (원)", "change_pct": "등락률 (%)", "code": "코드"},
+    color_discrete_sequence=["#087e82"],
+)
+fig.update_layout(margin=dict(l=8, r=8, t=12, b=8), showlegend=False)
+fig
+```
+
+```{python}
+#| title: "가격 추이 · 종목 선택"
+bank_names = latest["name"].tolist()
+fig = go.Figure()
+for index, name in enumerate(bank_names):
+    rows = history[history["name"] == name].sort_values("trade_date")
+    fig.add_trace(go.Scatter(
+        x=rows["trade_date"], y=rows["price_krw"], mode="lines+markers",
+        name=name, visible=index == 0,
+        hovertemplate="%{x}<br>%{y:,.0f}원<extra>" + name + "</extra>",
+    ))
+fig.update_layout(
+    updatemenus=[dict(
+        buttons=[dict(label=name, method="update", args=[{"visible": [i == j for i in range(len(bank_names))]}, {"title": name + " 가격 추이"}])
+                 for j, name in enumerate(bank_names)],
+        direction="down", x=0, y=1.18, showactive=True,
+    )],
+    title=bank_names[0] + " 가격 추이", yaxis_title="가격 (원)",
+    margin=dict(l=8, r=8, t=75, b=8), showlegend=False,
+)
+fig
+```
+
+## Row {height=35%}
+
+```{python}
+#| title: "외국인 보유율 · 최신 제공일"
+holding = latest.dropna(subset=["foreign_holding_pct"]).sort_values("foreign_holding_pct")
+fig = px.bar(
+    holding, x="foreign_holding_pct", y="name", orientation="h",
+    hover_data={"foreign_trade_date": True, "code": True},
+    labels={"foreign_holding_pct": "외국인 보유율 (%)", "name": "종목", "foreign_trade_date": "보유율 기준일", "code": "코드"},
+    color_discrete_sequence=["#486caa"],
+)
+fig.update_layout(margin=dict(l=8, r=8, t=12, b=8), showlegend=False)
+fig
+```
+
+::: {.card title="읽는 방법"}
+
+- 가격 추이 그래프의 메뉴에서 종목을 선택하고, 그래프 위에 마우스를 올려 값을 확인하세요. 차트의 확대·축소도 가능합니다.
+- 주말과 휴장일에 다시 수집한 자료는 **같은 거래일의 최신 실행 한 건**만 그래프에 사용합니다. 수집 당시 원본은 모두 저장소에 남습니다.
+- 외국인 보유율의 기준일은 가격 거래일과 다를 수 있습니다. 그래프의 말풍선에서 확인하세요.
+- 이 화면은 하루 한 번 수집한 Npay 증권 관측값이며, 실시간 거래소 시세나 투자 권유가 아닙니다.
+
+:::

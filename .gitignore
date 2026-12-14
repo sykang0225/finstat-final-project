@@ -1,0 +1,15 @@
+# 원자료(교수 아카이브 HTML, 서버 가공 sqlite)는 올리지 않는다
+/mnt/
+*.sqlite
+*.sqlite3
+raw/
+runtime_data/
+collector/data/
+# 개인 설정
+.env
+email.env
+# 파이썬 부산물
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.quarto/
