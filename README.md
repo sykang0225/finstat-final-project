@@ -21,7 +21,7 @@
 | 재무 2. 발표 뒤 반응 | 좋은 실적은 이틀 안에(0~1일 +1.69%p) 반응이 끝났고, 나쁜 실적은 2~10일에 −4.66%p 더 떨어졌다. |
 | 재무 3. 추정치 오차 | 추정치는 BNK(15.1%)·우리(14.2%)·iM(10.0%)에서 가장 많이 빗나갔고, 방향은 쏠리지 않았다(62건 중 33건 상회). |
 | 재무 4. 부채비율과 변동성 | 부채비율이 높은 은행이 오히려 덜 흔들렸다(ρ=−0.72). 은행 부채는 대부분 예금이라 부채비율이 높은 쪽이 큰 은행이다. |
-| 재무 5. 저PBR | 10곳 중 9곳이 PBR 1 미만에서 출발해 주가는 두 배 넘게 올랐지만(+143.5%), PBR 1을 넘은 곳은 ROE 10%에 닿은 KB 하나였다. |
+| 재무 5. 저PBR | 10곳 중 9곳이 PBR 1 미만에서 출발해 주가는 두 배 넘게 올랐지만(+143.5%), PBR 1을 넘은 곳은 KB 하나였고, PBR은 ROE 순서로 올라갔다(ρ=0.78). |
 
 ## 실행 방법
 
@@ -36,7 +36,7 @@ python code/06_market_analysis.py --daily data/processed/daily_stocks --sessions
   --kospi data/processed/kospi_reference.csv --start 2024-04-15 --end 2026-09-02 \
   --out data/processed/market_analysis.json          # 1차 공통 질문 1~4 (약 1분)
 python code/07_bank_analysis.py                       # 2차 은행 재무 질문 1~5 → data/processed/bank_analysis.json
-python code/08_robustness.py                          # 기준선·민감도 → data/processed/robustness.json
+python code/08_robustness.py                          # 기준선·민감도 → data/processed/robustness.json, tables/*.csv
 python code/09_make_figures.py                        # 보고서 그림 → figures/
 ```
 
