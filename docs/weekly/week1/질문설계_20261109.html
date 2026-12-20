@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>금융통계 기말 프로젝트 | 시장 급락 이후 업종별 회복</title>
+<style>
+  :root{--ink:#172837;--muted:#4d6470;--line:#d8e4e3;--paper:#fff;--wash:#eef4f3;--teal:#06695d;--blue:#506c8f;--rust:#a34837}
+  *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.75 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+  a{color:var(--teal);text-underline-offset:.18em} header{background:#12353a;color:#fff;padding:64px 24px 54px}
+  .wrap{width:min(100%,940px);margin:auto}.tag{font-size:.79rem;font-weight:750;letter-spacing:.08em;color:#9ee2d1;margin:0 0 12px}
+  h1{font-size:clamp(2rem,5vw,3.45rem);line-height:1.2;letter-spacing:-.055em;margin:0 0 18px;max-width:850px}
+  header p{max-width:720px;margin:0;color:#e1efed} nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:19px 0 6px;font-size:.9rem;font-weight:650}
+  main{padding:0 24px 36px}.paper{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,34px);margin-top:15px}
+  h2{font-size:1.52rem;line-height:1.35;letter-spacing:-.035em;margin:0 0 14px} h3{font-size:1.07rem;margin:19px 0 4px}
+  p{margin:.45em 0 .85em} p:last-child{margin-bottom:0}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.kpi div{background:#eaf5f2;border-radius:9px;padding:13px 15px}.kpi strong{display:block;color:var(--teal);font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.35}.kpi span{font-size:.83rem;color:var(--muted)}
+  .table-wrap{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:.93rem} caption{text-align:left;color:var(--muted);font-size:.82rem;margin-bottom:7px}
+  th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:9px 12px} thead th{background:#eff5f4} td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap} th.num{text-align:right}
+  .subtle,figcaption{color:var(--muted);font-size:.9rem} .note{border-left:4px solid var(--teal);padding:11px 15px;background:#edf6f3;margin:16px 0}
+  ol,ul{padding-left:1.4em;margin:.5em 0} li+li{margin-top:.38em}
+  figure{margin:17px 0}.bar-row{display:grid;grid-template-columns:10em 1fr 4.4em;gap:10px;align-items:center;margin:9px 0;font-size:.9rem}.track{height:16px;border-radius:4px;background:#e8efee;overflow:hidden}.fill{height:100%;background:var(--teal)}.fill.more{background:var(--blue)}.bar-value{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+  .events{display:flex;gap:4px;max-width:450px;margin:9px 0}.events span{height:10px;flex:1;border-radius:2px;background:var(--teal)}.events .reverse{background:var(--rust)}.events .tie{background:#899da3}
+  code{background:#edf3f3;padding:.08em .3em;border-radius:3px;overflow-wrap:anywhere;font-size:.87em} footer{font-size:.85rem;color:var(--muted);padding:15px 2px 0}
+  @media(max-width:560px){header{padding:38px 16px}main{padding:0 12px 24px}.kpi{grid-template-columns:1fr}.bar-row{grid-template-columns:7em 1fr 3.9em;gap:6px}.paper{border-radius:9px}th,td{padding:7px}}
+  @media print{body,main{background:white}header{background:white;color:var(--ink);padding:18px 0}header p,.tag{color:var(--muted)}nav{display:none}main{padding:0}figure,table,.kpi{break-inside:avoid}h2{break-after:avoid}.paper{border:none;padding:10px 0} .fill,.events span{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="tag">금융통계 기말 프로젝트 · 1차 발표 분석 기록</p>
+    <h1>시장 급락일에 덜 떨어진 업종이 더 빨리 회복할까?</h1>
+    <p>2024년 3월부터 2026년 9월까지의 주식 아카이브로 전체 업종의 급락과 회복을 비교하고, 그 결과 안에서 은행업의 위치를 살펴봤다.</p>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="보고서 목차"><a href="#question">주제 선정</a><a href="#data">자료와 정제</a><a href="#method">분석 방법</a><a href="#results">분석 결과</a><a href="#bank">은행업</a><a href="#limits">해석과 한계</a></nav>
+
+  <section class="paper" id="question">
+    <h2>1. 왜 이 질문을 골랐나</h2>
+    <p><a href="https://enook.jbnu.ac.kr/courses/393/#!/p/11">기말 프로젝트 가이드</a>는 1차에서 전체 주식을 분석하고, 2차에서 같은 질문을 자신이 고른 업종에 다시 던지도록 했다. 중간시험에서 고른 업종이 은행이므로, 전체 업종을 같은 기준으로 비교한 다음 은행과 은행주에 그대로 적용할 수 있는 질문을 골랐다.</p>
+    <p>급락 당일의 <strong>방어력</strong>과 급락 이후의 <strong>회복</strong>은 다른 지표다. 어느 업종이 덜 떨어졌는지뿐 아니라, 그 업종이 급락 전 수준을 더 자주 또는 더 일찍 되찾았는지 확인하고자 했다.</p>
+    <div class="kpi" aria-label="핵심 결과"><div><strong>9건</strong><span>관찰 기간이 겹치지 않는 급락 사건</span></div><div><strong>+11.07%p</strong><span>낙폭이 작은 그룹의 회복률 차이</span></div><div><strong>4건 / 7건</strong><span>은행업이 하락한 사건 중 10일 내 회복</span></div></div>
+  </section>
+
+  <section class="paper" id="data">
+    <h2>2. 원본을 읽고 분석용 표를 만들었다</h2>
+    <p>학교 서버의 <code>/mnt/data/stock</code>에서 교수 아카이브를 직접 읽었다. 원본 HTML은 그대로 두고, 실제 거래일·종목코드·시장·업종·장마감 가격·전일가를 추출했다. 보관 날짜와 거래일은 별도로 기록했다. 예를 들어 2025년 6월 6일 폴더의 KB금융 페이지에는 6월 5일 장마감 가격이 들어 있었다. 파일명도 <code>175330.html</code>과 <code>JB금융지주_175330.html</code> 두 형식을 처리했다.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">처리 단계</th><th class="num" scope="col">결과</th></tr></thead>
+      <tbody>
+        <tr><td>보관 날짜 폴더 · 실제 거래일 · 종목코드</td><td class="num">591개 · 550일 · 4,813개</td></tr>
+        <tr><td>읽은 HTML</td><td class="num">2,403,074개</td></tr>
+        <tr><td>종가 추출 성공 · 제외</td><td class="num">2,402,780건 · 294건</td></tr>
+        <tr><td>중복 관측 제거</td><td class="num">165,918건</td></tr>
+        <tr><td>중복 제거 후 종목 × 거래일 표</td><td class="num">2,236,862행</td></tr>
+        <tr><td>시장·업종·수익률이 확인된 관측</td><td class="num">1,458,062행</td></tr>
+      </tbody>
+    </table></div>
+    <p class="subtle">제외된 294건은 유효하지 않은 종가 293건과 시세 영역 미확인 1건이다. 중복은 가장 이른 보관 날짜의 관측을 사용하고, 같은 보관일 안에서는 더 늦은 시각을 우선했다. 중복 관측 사이에서 값이 있는 종가·전일가·시장·업종이 서로 다른 경우는 없었다.</p>
+    <div class="note"><strong>자료 공백을 확인한 사례.</strong> 2025년 7월에는 23거래일 중 7월 1일만 관측됐다. 8월 8일은 원본 2,723개가 모두 추출됐지만, 전날의 4,152개보다 원본 수 자체가 적었다. 비어 있는 날짜를 건너뛰고 다음 관측을 다음 거래일로 계산하면 회복 기간이 왜곡된다.</div>
+  </section>
+
+  <section class="paper" id="method">
+    <h2>3. 급락과 회복을 같은 기준으로 계산했다</h2>
+    <ol>
+      <li><strong>급락일 선별.</strong> <a href="https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&amp;requestType=1&amp;startTime=20240325&amp;endTime=20260902&amp;timeframe=day">Npay 증권의 코스피 일별 종가</a>로 거래일 순서와 시장 수익률을 정했다. 분석 기간 592거래일 중 일별 수익률 하위 5%인 30일을 급락 후보로 삼았다. 기준선은 약 <strong>−3.86%</strong>였다.</li>
+      <li><strong>관찰 구간 점검.</strong> 급락 직전 거래일(T−1)부터 급락 후 10거래일(T+10)까지 확인했다. 최근 20거래일 중 자료가 있는 날이 5일 이상일 때 그 중앙값을 기준으로 삼고, 전체 행 수나 시장·업종·수익률을 확인한 행 수가 기준의 80%에 못 미치면 그날을 자료 부족으로 표시했다. 이 점검에서 후보 3건을 제외했다. 남은 27건은 관찰 구간이 겹칠 경우 코스피 낙폭이 큰 사건을 우선해 <strong>9건</strong>을 남겼다.</li>
+      <li><strong>업종 수익률과 회복 측정.</strong> 코스피·코스닥에서 업종이 확인되고, 관찰 기간 내내 가격과 분류를 이어 비교할 수 있는 종목을 사건별로 고정했다. 당일 전일가와 직전 관측 종가가 맞지 않거나 일별 등락폭이 35%를 넘는 종목은 그 사건에서 제외했다. 업종마다 최소 5종목을 같은 초기 비중으로 묶고, T−1의 수준을 100으로 두어 T+1~T+10 중 처음 100 이상을 기록한 날을 회복일로 셌다.</li>
+      <li><strong>같은 급락일 안에서 비교.</strong> 급락 당일에 하락한 업종만 남겨, 해당 사건의 낙폭 중앙값을 기준으로 작은 그룹과 큰 그룹을 나눴다. 중앙값과 같은 업종은 작은 그룹에 넣었다. 그룹별 회복률과 최대 10일까지의 대기 기간을 먼저 사건별로 계산한 뒤, 9개 사건에 같은 비중을 주어 평균했다.</li>
+    </ol>
+    <p class="subtle">592거래일 중 42일은 아카이브 관측이 없었고, 7일은 자료가 적었으며, 10일은 직전 비교 기준을 만들 자료가 부족했다. 9개 사건에서 최종적으로 70개 업종의 사건별 관측 612건을 계산했다. 그중 급락 당일 하락한 589건이 회복 비교의 대상이다.</p>
+  </section>
+
+  <section class="paper" id="results">
+    <h2>4. 낙폭이 작은 업종이 대체로 더 빨리 회복했다</h2>
+    <figure aria-label="낙폭이 작은 그룹의 10거래일 내 회복률 73.47%, 큰 그룹 62.40%">
+      <div class="bar-row"><span>낙폭이 작은 그룹</span><div class="track" aria-hidden="true"><div class="fill" style="width:73.47%"></div></div><span class="bar-value">73.47%</span></div>
+      <div class="bar-row"><span>낙폭이 큰 그룹</span><div class="track" aria-hidden="true"><div class="fill more" style="width:62.40%"></div></div><span class="bar-value">62.40%</span></div>
+      <figcaption>10거래일 내 회복률. 막대의 전체 길이는 100%이며, 사건별 회복률을 같은 비중으로 평균했다.</figcaption>
+    </figure>
+    <p>낙폭이 작은 그룹의 평균 회복률이 <strong>11.07%p 높았다</strong>. 최대 10거래일까지 센 평균 대기 기간도 <strong>5.59일 대 6.83일</strong>로, 작은 그룹이 <strong>1.24거래일 짧았다</strong>. 미회복 사례는 관찰 종료 시점인 10일에서 계산을 끊었으므로, 그날 회복했다고 간주한 것은 아니다.</p>
+    <figure aria-label="9건 중 낙폭이 작은 그룹의 회복률 우세 6건, 큰 그룹 우세 2건, 동률 1건">
+      <div class="events" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span class="reverse"></span><span class="reverse"></span><span class="tie"></span></div>
+      <figcaption>급락 사건 9건의 비교 방향: 낙폭이 작은 그룹 우세 <strong>6건</strong> · 큰 그룹 우세 <strong>2건</strong> · 동률 <strong>1건</strong>. 왼쪽부터 방향별로 모아 표시했다.</figcaption>
+    </figure>
+  </section>
+
+  <section class="paper" id="bank">
+    <h2>5. 전체 분석에서 본 은행업</h2>
+    <p>은행업은 급락 사건 9건 중 7건에서 당일 하락했고, 이 중 <strong>4건(57.1%)</strong>에서 10거래일 내 급락 전 수준을 되찾았다. 9건 전체를 평균하면 급락 당일 <strong>−3.74%</strong>, 급락 직전 대비 10거래일 후 <strong>+4.03%</strong>였다. 평균이 플러스여도 각 사건에서 모두 회복한 것은 아니다.</p>
+    <p>이 값은 <strong>전체 업종 비교에서 계산한 은행업 집계</strong>다. 2차 발표에서는 같은 사건을 은행 종목별로 나눠, 어느 종목이 낙폭을 줄였고 어느 종목의 반등이 강했는지 비교할 수 있다. 그때는 본인 GitHub 수집분과 교수 아카이브의 날짜·가격 기준을 확인하고, 중간시험 때 읽은 보고서의 주장과 결과를 대조한다.</p>
+  </section>
+
+  <section class="paper" id="limits">
+    <h2>6. 결과를 어디까지 해석할 수 있나</h2>
+    <p><strong>이번에 분석한 9건에서</strong> 덜 떨어진 업종이 급락 전 수준을 더 자주, 더 일찍 되찾는 경향이 있었다. 처음 낙폭이 작으면 회복 기준까지 필요한 상승폭도 작기 때문에, 이 결과만으로 <strong>급락 이후 반등 자체가 더 강했다거나 낙폭이 회복의 원인이라고 말할 수는 없다.</strong> 반등 강도는 급락 당일 종가를 새 기준으로 둔 T+10 수익률로 별도 비교하는 것이 좋다.</p>
+    <p>또한 자료 공백이 있는 사건과 관찰 기간을 끝까지 비교할 수 없는 종목을 제외했으므로, 결과는 이 조건을 통과한 표본에 대한 기술적 비교다. 전일가와 종가의 불일치를 제외하는 방식은 가격 기준 변경의 영향을 줄이지만, 배당이나 모든 기업행사를 보정한 총수익률 분석은 아니다.</p>
+    <h3>재현 순서와 결과 파일</h3>
+    <p><code>archive_extract.py</code> → <code>deduplicate.py</code> → <code>screen_events.py</code> → <code>measure_recovery.py</code> → <code>compare_recovery.py</code> 순서로 실행했다. 주요 결과는 <code>coverage.csv</code>, <code>events.csv</code>, <code>sector_events.csv</code>, <code>within_event.csv</code>에 저장했다. 서버에서 생성한 상세 그림 <code>sector_day0.svg</code>, <code>sector_recovery.svg</code>, <code>within_event_recovery.svg</code>는 <code>~/bank-final/compare-20261109-172046/</code>에 있다. 이 HTML의 요약 그림은 확인된 집계값으로 구성했다.</p>
+  </section>
+  <footer>금융통계 기말 프로젝트 · 분석 기록 2026-11-09 · 자료: 교수 주식 HTML 아카이브, Npay 증권 코스피 일별 종가</footer>
+</main>
+</body>
+</html>

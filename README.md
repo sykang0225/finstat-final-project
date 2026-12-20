@@ -7,7 +7,7 @@
 - **최종 보고서: [report/report.md](report/report.md)**
 - 발표 슬라이드: [1차 (전체 시장)](https://sykang0225.github.io/finstat-final-project/slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_1%EC%B0%A8.html) · [2차 (은행)](https://sykang0225.github.io/finstat-final-project/slides/%EA%B8%B0%EB%A7%90%EB%B0%9C%ED%91%9C_2%EC%B0%A8.html) (→ 키로 넘김, 2차는 버튼으로 정의를 바꿔 볼 수 있음)
 - 은행 업종 일일 수집기: [collector/](collector/) · 마지막 대시보드 화면: [dashboard](https://sykang0225.github.io/finstat-final-project/dashboard/)
-- AI 사용 기록: [docs/ai_log.md](docs/ai_log.md)
+- AI 사용 기록: [docs/ai_log.md](docs/ai_log.md) · 주간 면담 제출물(1~3주차): [docs/weekly/](docs/weekly/)
 
 ## 아홉 질문의 결론
 
@@ -95,7 +95,5 @@ figures/                  보고서 그림(PNG)
 slides/                   발표 슬라이드(HTML, 대본 제외)
 collector/                Npay 은행 업종 일일 수집기(GitHub Actions, 2026-10-14~12-14 운영)
 dashboard/                수집기 대시보드의 마지막 화면
-docs/                     AI 사용 기록, 수집기 설계 기록
+docs/                     AI 사용 기록, 수집기 설계 기록, 주간 면담 제출물(docs/weekly)
 ```
-
-주차별 면담 자료(1·2주차 코드와 그림)는 커밋 기록에 남아 있다(`git log`, 2026-11-25 이전).
